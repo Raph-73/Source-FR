@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1795897178319,
+  "publishedAtMs": 1795901072865,
   "bundle": {
-    "version": 32,
+    "version": 33,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-32.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-32.zip",
-    "sha256": "f739fea71624d8cbc0468311682d7dd12a2e1059495d9e5f28a8a7d876744201",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-33.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-33.zip",
+    "sha256": "4a51dedaad0f3d59c856dd9de25c4c0566370749ece425c7e2b1bc75c97556ad",
     "signature": ""
   },
   "modules": [
@@ -204,13 +204,14 @@
       "moduleIdentity": "SP-IMG-9009-POSEIDON-SCAN",
       "moduleIdentityNumber": 9009,
       "contentType": "image",
-      "version": "1.0.0-beta.1",
+      "version": "1.0.0-beta.2",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/PoseidonScan/dist/PoseidonScan-1.0.0-beta.1.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/PoseidonScan/dist/PoseidonScan-1.0.0-beta.1.zip",
-      "sha256": "f5e0f2e3813df2010959cc5ea417c736d613a7515df13044d942bdc537a27c06",
-      "publishedAtMs": 1795897178319,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/PoseidonScan/dist/PoseidonScan-1.0.0-beta.2.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/PoseidonScan/dist/PoseidonScan-1.0.0-beta.2.zip",
+      "sha256": "cbd26ebca4b98fd91452c777014993de0d49381cb9f6426ca7c3f9adfd21f5d4",
+      "publishedAtMs": 1795901072865,
       "changelog": [
+        "1.0.0-beta.2: Fix missing catalogue covers by using the canonical /api/covers/<slug> route instead of fragile storage filenames. The previous filenames returned 404 for 153 titles with apostrophes or special characters. All 814 catalogue cards now use the slug route, every slug URL returned real image bytes in local checks, sampled formerly broken titles passed in search and details, and the reader regression suite still passed. Physical-device rendering remains unverified.",
         "1.0.0-beta.1: New Poseidon Scan image module for the public French manga/manhwa catalogue. Search pagination, JSON-LD synopsis and portrait covers, free chapters in ascending order, direct chapter images sorted by their published order, and catalogue discovery are implemented. Premium chapters still inside their premium window are excluded and extractImages repeats the access check from the chapter page before returning any page. Local checks passed on Pick Me Up (227 free chapters, chapters 1 and 2, real first/last image bytes, locked chapter 229 refused) and One Piece (1,207 currently free chapter entries, chapter 1 with 58 images); discovery and pagination had no duplicates. Physical-device reader rendering remains unverified."
       ],
       "presentation": {

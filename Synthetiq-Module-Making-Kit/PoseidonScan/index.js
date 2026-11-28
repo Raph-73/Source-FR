@@ -21,6 +21,7 @@ function absolute(raw) {
 function coverUrl(item) {
   if (!item) return '';
   if (item.coverUrl) return absolute(item.coverUrl);
+  if (item.slug) return BASE_URL + '/api/covers/' + encodeURIComponent(item.slug);
   const raw = clean(item.coverImage).split(/[?#]/)[0];
   if (!raw) return '';
   if (/^\/?storage\/covers\//i.test(raw)) {
