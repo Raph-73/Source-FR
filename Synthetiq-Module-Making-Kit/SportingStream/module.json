@@ -3,14 +3,14 @@
   "name": "SportingStream",
   "contentType": "video",
   "contractVersion": 4,
-  "moduleVersion": "1.0.0-beta.2",
-  "version": "1.0.0-beta.2",
+  "moduleVersion": "1.0.0-beta.3",
+  "version": "1.0.0-beta.3",
   "moduleFamilyId": "sportingstream_v1",
   "moduleIdentity": "SP-VID-9008-SPORTINGSTREAM",
   "moduleIdentityNumber": 9008,
   "releaseTrack": "beta",
   "moduleStatus": "trial",
-  "description": "Sport en direct sur sportingstream.site : 31 chaines sportives francaises (Canal+, beIN Sports, RMC Sport, Eurosport, L'Equipe, TF1, France 2...) et le guide des programmes publies par le site. Recherche par chaine, competition ou match, fiches par chaine et par programme, onglet Live de l'app (liveHome : une entree par chaine, guide du jour via extractEpisodes) et lecture en direct uniquement : le module demande un jeton au site puis lit les playlists HLS live qu'il publie, en repondant isLive pour garder une lecture sans reprise, sans telechargement, sans avance rapide et sans marqueurs. Aucune donnee de statistiques de match n'est exposee : le module ne dispose pas de fournisseur licencie. Aucun contournement de compte, de paywall, de restriction ou de DRM ; seuls les endpoints publics appeles par le site sont utilises.",
+  "description": "Sport en direct sur sportingstream.site : 31 chaines sportives francaises (Canal+, beIN Sports, RMC Sport, Eurosport, L'Equipe, TF1, France 2...) et le guide des programmes publies par le site. Recherche par chaine, competition ou match, fiches par chaine et par programme, onglet Live de l'app (liveHome : une entree par chaine et les programmes des prochaines 48 h en evenements dates, donc onglets Channels et Schedule ; liste des chaines disponible meme si le site ne repond pas) et lecture en direct uniquement : le module demande un jeton au site puis lit les playlists HLS live qu'il publie, en repondant isLive pour garder une lecture sans reprise, sans telechargement, sans avance rapide et sans marqueurs. Aucune donnee de statistiques de match n'est exposee : le module ne dispose pas de fournisseur licencie. Aucun contournement de compte, de paywall, de restriction ou de DRM ; seuls les endpoints publics appeles par le site sont utilises.",
   "presentation": {
     "category": "Live TV",
     "purpose": "Sport",
@@ -21,8 +21,7 @@
   "config": {
     "capabilities": {
       "discovery_v1": true,
-      "live_discovery_v1": true,
-      "live_sports_v1": true
+      "live_discovery_v1": true
     },
     "runtime": {
       "entry": "index.js",

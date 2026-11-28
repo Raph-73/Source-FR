@@ -1,0 +1,42 @@
+{
+  "id": "poseidon-scans-v1",
+  "name": "Poseidon Scan",
+  "contentType": "image",
+  "contractVersion": 4,
+  "moduleVersion": "1.0.0-beta.1",
+  "version": "1.0.0-beta.1",
+  "moduleFamilyId": "poseidon_scans_v1",
+  "moduleIdentity": "SP-IMG-9009-POSEIDON-SCAN",
+  "moduleIdentityNumber": 9009,
+  "releaseTrack": "beta",
+  "moduleStatus": "trial",
+  "description": "Lecture manga et manhwa francais depuis poseidon-scans.net : catalogue, recherche, fiches, chapitres gratuits et images directes dans l'ordre de lecture. Les chapitres premium encore verrouilles sont exclus, sans contournement de compte ou de paywall.",
+  "presentation": {
+    "category": "Manga",
+    "purpose": "Manga, manhwa & scans",
+    "recommended": false,
+    "language": "French",
+    "iconUrl": "https://poseidon-scans.net/logo-square.png"
+  },
+  "config": {
+    "capabilities": {
+      "discovery_v1": true
+    },
+    "runtime": {
+      "entry": "index.js",
+      "mode": "local"
+    },
+    "caps": {
+      "homeMaxResults": 24,
+      "maxResponseBytes": 5242880,
+      "timeoutMs": 30000,
+      "maxConcurrentRequests": 4
+    },
+    "baseUrl": "https://poseidon-scans.net",
+    "streamHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+      "Referer": "https://poseidon-scans.net/",
+      "Origin": "https://poseidon-scans.net"
+    }
+  }
+}

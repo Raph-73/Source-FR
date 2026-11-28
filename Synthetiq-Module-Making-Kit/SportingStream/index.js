@@ -67,7 +67,12 @@
   }
 
   async function fetchJson(url, deadline, cap) {
-    var res = await fetchv2(url, JSON_HEADERS, 'GET', null, { timeoutMs: left(deadline, cap) });
+    /* maxBytesHint is required: the runtime keeps its own default response cap,
+     * and the 172 KB snapshot is above it (live modules must opt in). */
+    var res = await fetchv2(url, JSON_HEADERS, 'GET', null, {
+      timeoutMs: left(deadline, cap),
+      maxBytesHint: 3145728
+    });
     var status = num(res && (res.status || res.statusCode));
     var data = null;
     if (res && typeof res.json === 'function') {
@@ -97,17 +102,69 @@
     return data;
   }
 
+  /* The Live tab must list the channels even when the site is slow, rate-limiting
+   * or offline, so the published channel table is kept as a fallback. Only the
+   * catalogue is embedded; programmes and stream tokens always come from the
+   * site. */
+  var STATIC_CHANNELS = [
+    [1, 'CANAL FOOT', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-foot-fr.png'],
+    [18, 'L1 +', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/ligue-1plus-fr.png'],
+    [31, 'L1 + 2', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/ligue-1plus-2-fr.png'],
+    [2, 'CANAL + SPORT', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-fr.png'],
+    [3, 'CANAL + SPORT 360', 'Sport', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-sport-360-fr.png'],
+    [14, 'CANAL +', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/canal-plus-fr.png'],
+    [4, 'BEIN SPORT 1', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-1-french-fr.png'],
+    [5, 'BEIN SPORT 2', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-2-french-fr.png'],
+    [6, 'BEIN SPORT 3', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/bein-sports-3-french-fr.png'],
+    [7, 'BEIN SPORT 4', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-4-mea.png'],
+    [8, 'BEIN SPORT 5', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-5-mea.png'],
+    [9, 'BEIN SPORT 6', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-6-mea.png'],
+    [10, 'BEIN SPORT 7', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/world-middle-east/bein-sports/bein-sports-7-mea.png'],
+    [11, 'BEIN SPORT 8', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/bein-sports-8-us.png'],
+    [22, 'BEIN SPORT 9', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/beinsports/old/stacked/bein-sports-9-int.png'],
+    [23, 'BEIN SPORT 10', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/beinsports/old/stacked/bein-sports-10-int.png'],
+    [12, 'EUROSPORT', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/eurosport-1-fr.png'],
+    [13, 'EUROSPORT 2', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/eurosport-2-fr.png'],
+    [15, 'RMC SPORT 1', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-1-fr.png'],
+    [16, 'RMC SPORT 2', 'Football', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Logo_RMC_Sport_2_2018.svg/3840px-Logo_RMC_Sport_2_2018.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail'],
+    [26, 'RMC SPORT 3', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-3-fr.png'],
+    [27, 'RMC SPORT 4', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-4-fr.png'],
+    [28, 'RMC SPORT 5', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-live-5-fr.png'],
+    [29, 'RMC SPORT 6', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-live-6-fr.png'],
+    [30, 'RMC SPORT 7', 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/rmc-sport-live-7-fr.png'],
+    [17, "L'EQUIPE", 'Football', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/lequipe-fr.png'],
+    [19, 'AUTOMOTO', 'Moto', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/automoto-la-chaine-fr.png'],
+    [20, 'TF1', 'Multisport', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/tf1-fr.png'],
+    [21, 'FRANCE 2', 'Multisport', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/france-2-fr.png'],
+    [32, 'INFOSPORT+', 'Sport', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/infosport-plus-fr.png'],
+    [33, 'EQUIDIA', 'Sport', 'https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/france/equidia-fr.png']
+  ];
+
+  function staticData() {
+    var channels = [], i;
+    for (i = 0; i < STATIC_CHANNELS.length; i++) {
+      var row = STATIC_CHANNELS[i];
+      channels.push({ id: row[0], name: row[1], category: row[2], logo: row[3], has_url: 1, order: i });
+    }
+    return { categories: [], channels: channels, streams: [], programs: [] };
+  }
+
+  async function dataOrStatic(deadline) {
+    try { return await publicData(deadline); } catch (_) { return staticData(); }
+  }
+
   /* ------------------------------------------------------------ identities */
   /* Accepted: sportingstream:<channelId>, sportingstream:<channelId>:p<programId>,
-   * a site hash (#ch-<id>), a plain channel id, or a channel name. */
+   * ch/<channelId>[/p<programId>], a site hash (#ch-<id>), a plain channel id,
+   * or a channel name. The app resolves ids against config.baseUrl before some
+   * handlers, so any https://host/ prefix is stripped first. */
   function parseRef(input) {
     var raw = String(input == null ? '' : input).trim();
     if (!raw) return null;
-    var m = raw.match(/^sportingstream:(?:channel[-/:]?)?(\d+)(?::p(\d+))?/i);
-    if (m) return { id: num(m[1]), programId: num(m[2]) };
-    m = raw.match(/(?:#|\/)(?:ch|channel)[-/_]?(\d+)/i);
-    if (m) return { id: num(m[1]), programId: 0 };
-    m = raw.match(/^(\d+)$/);
+    var s = raw.replace(/^https?:\/\/[^/]+\/?/i, '');
+    var m = s.match(/^(?:sportingstream:|(?:ch|channel)[-_/]?)?(\d+)(?::p(\d+)|[\/]p(\d+))?\/?$/i);
+    if (m) return { id: num(m[1]), programId: num(m[2] || m[3]) };
+    m = s.match(/^#?(?:ch|channel)[-/_]?(\d+)\/?$/i);
     if (m) return { id: num(m[1]), programId: 0 };
     return { name: raw, id: 0, programId: 0 };
   }
@@ -152,6 +209,7 @@
 
   function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
 
+  /* Day label only; the hour comes from timeRangeOf so callers never repeat it. */
   function whenLabel(p, at) {
     var r = rangeOf(p);
     if (!r.start) return '';
@@ -160,11 +218,17 @@
     if (diff <= 0) return 'Termine';
     if (diff < 3600000) return 'Dans ' + Math.max(1, Math.round(diff / 60000)) + ' min';
     var days = Math.round((dayStart(r.start) - dayStart(at)) / 86400000);
-    if (days <= 0) return "Aujourd'hui " + p.start;
-    if (days === 1) return 'Demain ' + p.start;
+    if (days <= 0) return "Aujourd'hui";
+    if (days === 1) return 'Demain';
     var dd = String(r.start.getDate()); if (dd.length < 2) dd = '0' + dd;
     var mm = String(r.start.getMonth() + 1); if (mm.length < 2) mm = '0' + mm;
-    return dd + '/' + mm + ' ' + p.start;
+    return dd + '/' + mm;
+  }
+
+  function whenTimeOf(p, at) {
+    var day = whenLabel(p, at);
+    var time = timeRangeOf(p);
+    return (day + ' ' + time).trim();
   }
 
   function timeRangeOf(p) {
@@ -248,8 +312,7 @@
     var sport = clean(p.sport) || clean(ch.category);
     if (sport) card.genres = [sport];
     var bits = [clean(ch.name)];
-    if (whenLabel(p, at)) bits.push(whenLabel(p, at));
-    if (timeRangeOf(p)) bits.push(timeRangeOf(p));
+    if (whenTimeOf(p, at)) bits.push(whenTimeOf(p, at));
     card.description = bits.join(' - ');
     return card;
   }
@@ -267,9 +330,9 @@
    * one channel; the app opens it through extractDetails/extractEpisodes with
    * the same id, and playback stays on extractStreamUrl. */
   async function liveHome() {
-    var deadline = now() + 7000;
-    var data = await publicData(deadline);
+    var data = await dataOrStatic(now() + 7000);
     var channels = channelsSorted(data);
+    var at = new Date();
     var items = [], i, ch, logo;
     for (i = 0; i < channels.length; i++) {
       ch = channels[i];
@@ -277,13 +340,43 @@
       var item = {
         id: channelHref(ch),
         title: clean(ch.name),
-        category: clean(ch.category) || 'Direct',
+        category: clean(ch.category) || 'Sport',
         kind: 'channel',
         language: 'Français',
         status: 'unknown'
       };
       if (logo) item.imageUrl = logo;
       items.push(item);
+    }
+
+    /* Schedule tab: the site publishes a seven-day guide. The app accepts
+     * up to 1000 entries mixing channels and events, so the next 48 hours are
+     * offered as events (ISO start, sorted) and open the channel's live feed. */
+    var horizon = at.getTime() + 48 * 3600000;
+    var upcoming = [], p, c, r;
+    for (i = 0; i < data.programs.length; i++) {
+      p = data.programs[i];
+      c = p ? channelByName(data, p.channel) : null;
+      if (!c) continue;
+      r = rangeOf(p);
+      if (!r.start || r.start <= at || r.start.getTime() > horizon) continue;
+      upcoming.push({ channel: c, program: p, start: r.start });
+    }
+    upcoming.sort(function (a, b) { return a.start.getTime() - b.start.getTime(); });
+    for (i = 0; i < upcoming.length && i < 36; i++) {
+      var entry = upcoming[i];
+      var eventLogo = httpsUrl(entry.channel.logo);
+      var ev = {
+        id: programHref(entry.channel, entry.program),
+        title: clean(entry.program.title) || clean(entry.channel.name),
+        category: clean(entry.program.sport) || clean(entry.channel.category) || 'Sport',
+        kind: 'event',
+        language: 'Français',
+        status: 'upcoming',
+        startsAt: entry.start.toISOString()
+      };
+      if (eventLogo) ev.imageUrl = eventLogo;
+      items.push(ev);
     }
     return { items: items };
   }
@@ -354,7 +447,7 @@
     var ref = parseRef(urlOrId);
     if (!ref || (!ref.id && !ref.name)) throw new Error('SportingStream : identifiant invalide.');
     var deadline = now() + 15000;
-    var data = await publicData(deadline);
+    var data = await dataOrStatic(deadline);
     var ch = channelOf(data, ref);
     if (!ch) throw new Error('SportingStream : chaine inconnue.');
     var at = new Date();
@@ -368,7 +461,7 @@
       var picked = null, i;
       for (i = 0; i < programs.length; i++) if (num(programs[i].id) === ref.programId) picked = programs[i];
       if (picked) {
-        var when = whenLabel(picked, at) + (timeRangeOf(picked) ? ' - ' + timeRangeOf(picked) : '');
+        var when = whenTimeOf(picked, at);
         var lines = [
           when,
           clean(ch.name) + (category ? ' (' + category + ')' : ''),
@@ -394,7 +487,7 @@
     else if (liveStream) desc.push('En direct maintenant : ' + clean(liveStream.title) + '.');
     if (soon.length) {
       desc.push('A suivre : ' + soon.map(function (p) {
-        return whenLabel(p, at) + ' ' + clean(p.title);
+        return whenTimeOf(p, at) + ' ' + clean(p.title);
       }).join(' ; ') + '.');
     } else if (!live && !liveStream) {
       desc.push('Aucun programme annonce pour cette chaine.');
@@ -415,7 +508,7 @@
   async function extractEpisodes(seriesId) {
     var ref = parseRef(seriesId);
     if (!ref || (!ref.id && !ref.name)) throw new Error('SportingStream : identifiant invalide.');
-    var data = await publicData(now() + 15000);
+    var data = await dataOrStatic(now() + 15000);
     var ch = channelOf(data, ref);
     if (!ch) throw new Error('SportingStream : chaine inconnue.');
     var at = new Date();
@@ -424,8 +517,11 @@
     var logo = httpsUrl(ch.logo);
 
     var out = [{
-      number: 1,
+      id: channelHref(ch),
       href: channelHref(ch),
+      seriesId: channelHref(ch),
+      number: 1,
+      episodeNumber: 1,
       title: (live ? 'En direct : ' : 'Direct : ') + clean(live ? live.title : ch.name)
     }];
     if (logo) out[0].image = logo;
@@ -439,8 +535,11 @@
     var i;
     for (i = 0; i < soon.length; i++) {
       var entry = {
-        number: i + 2,
+        id: programHref(ch, soon[i]),
         href: programHref(ch, soon[i]),
+        seriesId: channelHref(ch),
+        number: i + 2,
+        episodeNumber: i + 2,
         title: (clean(soon[i].start) || '') + ' - ' + (clean(soon[i].title) || clean(ch.name))
       };
       if (logo) entry.image = logo;

@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1795255856811,
+  "publishedAtMs": 1795897178319,
   "bundle": {
-    "version": 30,
+    "version": 32,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-30.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-30.zip",
-    "sha256": "a33b0fab0812212ea681d65235f4e8ded387e88eaf8cfb0426324a00b8e38ca5",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-32.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-32.zip",
+    "sha256": "f739fea71624d8cbc0468311682d7dd12a2e1059495d9e5f28a8a7d876744201",
     "signature": ""
   },
   "modules": [
@@ -180,15 +180,14 @@
       "moduleIdentity": "SP-VID-9008-SPORTINGSTREAM",
       "moduleIdentityNumber": 9008,
       "contentType": "video",
-      "version": "1.0.0-beta.2",
+      "version": "1.0.0-beta.3",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.2.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.2.zip",
-      "sha256": "dbd97b2030acf9940725f606f451770117ba6a17c93378ff98b9b1f86da84712",
-      "publishedAtMs": 1795255856811,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.3.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.3.zip",
+      "sha256": "2f279b9b56e269c246fdb1b2cfbe4d568c6efffbe8f1e1c65adcf4c58975c124",
+      "publishedAtMs": 1795897178319,
       "changelog": [
-        "1.0.0-beta.2: The app Live tab can now load the module. The Live tab asks modules with config.capabilities.live_discovery_v1 for liveHome(); the module now exports it and returns one entry per channel (id sportingstream:<id>, title, category, kind=channel, logo imageUrl, language, status) for all 31 channels, using the same ids extractDetails/extractEpisodes/extractStreamUrl already accept. The manifest category is now Live TV (purpose Sport), the way the app groups live sources, and the stream response now also carries url and type next to streams/streamType so the live player can take the default route directly. Measured locally: liveHome 369 ms for 31 channels, search 17 ms, details 1 ms, channel stream 119 ms returning url + isLive=true. The token flow, EPG and playback logic are unchanged; device confirmation of the Live tab still has to be done.",
-        "1.0.0-beta.1: New SportingStream module (sportingstream.site), a live sport source. Search by channel, competition or match; channel and programme fiches; the site seven-day EPG with a day guide per channel; and discovery rows (live now, next 24 hours, one row per channel category, all channels). Playback asks the site for its short-lived token, then reads the one to three proxied HLS playlists it publishes and answers isLive=true, so the app keeps live-safe playback (no resume, no download, no seek, no markers). No stats provider is involved, so no liveEvent is exposed. Local checks: search, details, episodes, stream and discovery passed on CANAL FOOT and CANAL + SPORT, and one sampled segment of each of the three routes answered as mpeg-ts. Channels with a single source and channels with three both resolve; nothing is cached, so an expired token is refreshed by the next call. Device playback, the app Live tab routing and the source lifetime over a full day remain unverified."
+        "1.0.0-beta.3: The Live tab now accepts the URL-resolved channel and programme ids used by the app, opts in to the response-size cap required by the 172 KB public snapshot, and keeps a 31-channel embedded fallback when the source is unavailable. Channels and Schedule are populated together: up to 36 upcoming programmes in the next 48 h are returned as dated events, time labels no longer repeat the hour, and live episode rows carry the fuller id/href/seriesId schema. Locally liveHome returned 31 channels plus upcoming events, all tested resolved-id forms opened their fiche, a programme fiche resolved its stream, the offline fallback returned 31 channels, and 3/3 sampled HLS routes carried mpeg-ts. Physical-device Live-tab rendering and playback remain unverified."
       ],
       "presentation": {
         "category": "Live TV",
@@ -196,6 +195,54 @@
         "recommended": false,
         "language": "French",
         "iconUrl": "https://sportingstream.site/logo.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "poseidon-scans-v1",
+      "moduleFamilyId": "poseidon_scans_v1",
+      "moduleIdentity": "SP-IMG-9009-POSEIDON-SCAN",
+      "moduleIdentityNumber": 9009,
+      "contentType": "image",
+      "version": "1.0.0-beta.1",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/PoseidonScan/dist/PoseidonScan-1.0.0-beta.1.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/PoseidonScan/dist/PoseidonScan-1.0.0-beta.1.zip",
+      "sha256": "f5e0f2e3813df2010959cc5ea417c736d613a7515df13044d942bdc537a27c06",
+      "publishedAtMs": 1795897178319,
+      "changelog": [
+        "1.0.0-beta.1: New Poseidon Scan image module for the public French manga/manhwa catalogue. Search pagination, JSON-LD synopsis and portrait covers, free chapters in ascending order, direct chapter images sorted by their published order, and catalogue discovery are implemented. Premium chapters still inside their premium window are excluded and extractImages repeats the access check from the chapter page before returning any page. Local checks passed on Pick Me Up (227 free chapters, chapters 1 and 2, real first/last image bytes, locked chapter 229 refused) and One Piece (1,207 currently free chapter entries, chapter 1 with 58 images); discovery and pagination had no duplicates. Physical-device reader rendering remains unverified."
+      ],
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga, manhwa & scans",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://poseidon-scans.net/logo-square.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "novelfrance-v1",
+      "moduleFamilyId": "novelfrance_v1",
+      "moduleIdentity": "SP-TXT-9010-NOVELFRANCE",
+      "moduleIdentityNumber": 9010,
+      "contentType": "text",
+      "version": "1.0.0-beta.1",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/NovelFrance/dist/NovelFrance-1.0.0-beta.1.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/NovelFrance/dist/NovelFrance-1.0.0-beta.1.zip",
+      "sha256": "8851027bf8cb03fb8f112551a96e6d20033aa94b6960bdd10377400ce6335533",
+      "publishedAtMs": 1795897178319,
+      "changelog": [
+        "1.0.0-beta.1: New NovelFrance text module for the public French web/light-novel catalogue. Search pagination, novel details and covers, complete free chapter lists, ordered paragraph text and catalogue discovery are implemented. Premium chapters are omitted until freeAt has passed, and extractText repeats that access check before reading paragraphs; the site advertising paragraph is removed. NovelFrance is declared as text because its public chapter API returns paragraphs rather than page images. Local live checks passed on Solo Leveling (270 chapters, chapters 1 and 2, real cover bytes, clean ordered text) and Shadow Slave (3,257 paginated chapters from source chapter 0); discovery had no seed duplicates, mocked null/future/past freeAt cases behaved correctly, and direct explicit-metadata access was refused. Physical-device text reading remains unverified."
+      ],
+      "presentation": {
+        "category": "Romans",
+        "purpose": "Web novels & light novels",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://novelfrance.fr/icons/apple-touch-icon.png"
       },
       "signature": ""
     }
