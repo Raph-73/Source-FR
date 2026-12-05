@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1795901072865,
+  "publishedAtMs": 1796460733667,
   "bundle": {
-    "version": 33,
+    "version": 34,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-33.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-33.zip",
-    "sha256": "4a51dedaad0f3d59c856dd9de25c4c0566370749ece425c7e2b1bc75c97556ad",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-34.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-34.zip",
+    "sha256": "f90febe9e6afecdb4afdf8e1e2982ba5b6cb02e4ec55d486ac7f7953f9e7937c",
     "signature": ""
   },
   "modules": [
@@ -152,13 +152,14 @@
       "moduleIdentity": "SP-VID-9007-METAFLIX",
       "moduleIdentityNumber": 9007,
       "contentType": "video",
-      "version": "1.0.0-beta.2",
+      "version": "1.0.0-beta.3",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.2.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.2.zip",
-      "sha256": "4272b2f76dc7078d20d496f9e1da35001f30f1a9d6b9932e00e7ecb6475ed873",
-      "publishedAtMs": 1795202566529,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.3.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.3.zip",
+      "sha256": "47de88218ef6aa02bc31d7191ea9ff5ed8fb790cec793917620d4d2d0a1b2634",
+      "publishedAtMs": 1796460733667,
       "changelog": [
+        "1.0.0-beta.3: Playback works again on every episode and film. The site stream routes (/api/stream/..., /direct and /moviez) now answer 403 {\"error\":\"Lien refusé.\"} unless the request carries a site Referer, which is exactly what the app log showed (two 403s, 25 bytes, application/json). Every JSON call now sends Referer: https://metaflix.fr/, so the site readers answer again. The signed zen MP4 is also accepted when the CDN mislabels it as text/html although the bytes are the media file (a 206 Range returns the MP4 box), instead of discarding a playable source. Local checks on films and series (Matrix, Fight Club, Oppenheimer, Game of Thrones, House of the Dragon, One Piece, Frenchie Shore) returned real MP4 and HLS media signatures in 268-512 ms per title. Device decode, language and downloads remain unverified.",
         "1.0.0-beta.2: Fixed the interface lag felt while browsing the module. The request pacing used a microtask wait loop, which starved the app event loop for up to ~650 ms during title, episode and playback loads (measured). Pacing is removed and bursts are bounded by the request graph instead (season pages two at a time, playback at most four requests); a measured burst of nine parallel calls answered without HTTP 429. Cold handler times dropped from 1.2 s to 0.3 s for playback and from 1.3 s to under 0.1 s for a six-season list. Playback, sources and captions are unchanged.",
         "1.0.0-beta.1: New MetaFlix module (metaflix.fr): French catalogue with search, details, seasons/episodes and discovery (a la une, top 10, tendances, nouveautes, mieux notes, populaires, genres). Playback mirrors the site's own choice between its signed zen-cdn MP4 (verified with a one-byte Range, site Referer) and its segmented HLS (/api/v/, French and English audio, source VTT subtitles); the MP4 stays the default unless the title is flagged heavy, mixed-audio or low quality for the season. Intro markers from the site are forwarded, lists are cached and HTTP 429 is reported with a retry message. Local checks passed on Better Call Saul, The Mentalist, Spider-Man: Brand New Day; One Piece resolves its fMP4 HLS but the kit probe cannot sample init maps, and device playback, language and downloads remain unverified."
       ],

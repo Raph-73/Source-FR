@@ -34,9 +34,13 @@
   var MOVIEZ = 'https://api.moviez.ac';
   var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
 
+  /* The stream routes (`/api/stream/...`, `/direct`, `/moviez`) answer
+   * 403 {"error":"Lien refusé."} to a request without a site Referer/Origin.
+   * The catalogue routes do not care, so the header is sent on every JSON
+   * call; it is harmless there and keeps playback working. */
   var JSON_HEADERS = {
     'User-Agent': UA, 'Accept': 'application/json, text/plain, */*',
-    'Accept-Language': 'fr-FR,fr;q=0.9'
+    'Accept-Language': 'fr-FR,fr;q=0.9', 'Referer': SITE + '/'
   };
   var HTML_HEADERS = {
     'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml',
@@ -592,7 +596,15 @@
       if (/\.m3u8(?:$|[?#])/i.test(cur)) return readerAt(cur);
       if (!/\.mp4(?:$|[?#])/i.test(cur)) return null;
       var ct = String(headers['content-type'] || '');
-      if (ct && !/video|octet-stream/i.test(ct)) return null;
+      /* The zen proxy now labels the signed MP4 as text/html even though the
+       * response is the media file (a 206 Range returns the MP4 box bytes).
+       * Reject only a body that actually starts like an HTML error page. */
+      if (ct && /text\/html/i.test(ct)) {
+        var peek = res && typeof res.body === 'string' ? res.body.replace(/^\uFEFF/, '') : '';
+        if (/^\s*</.test(peek)) return null;
+      } else if (ct && !/video|octet-stream/i.test(ct)) {
+        return null;
+      }
       return readerAt(cur);
     }
     return null;
