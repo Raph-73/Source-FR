@@ -1,0 +1,601 @@
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+Synthetiq Player — Module Guide
+  
+  
+  
+   
+  
+    
+☰
+    
+      
+        
+        
+        
+⌘K
+      
+      
+    
+  
+  
+  
+    
+      
+        
+      
+      
+        
+          
+          
+        
+        
+      
+      
+        
+Start here
+        
+AI prompt
+        
+Overview
+        
+What modules are
+        
+DIY model
+        
+What we publish
+        
+Build
+        
+Build with your agent
+        
+Package structure
+        
+Repository & import
+        
+Creation workflow
+        
+Required handlers
+        
+Quality
+        
+Testing checklist
+        
+AI prompt templates
+        
+NSFW policy
+        
+Compliance & policy
+        
+Support
+        
+Troubleshooting
+        
+FAQ
+      
+    
+    
+      
+        
+          
+Documentation
+          
+Module Guide
+          
+            Copy the 
+AI prompt
+, paste your site URL, and give it to your coding agent.
+            Everything else on this page explains the contract, testing, and policy.
+          
+          
+            
+Copy & paste prompt
+            
+DIY modules
+            
+Video · Image · Text
+          
+        
+        
+          
+AI prompt
+          
+            Paste your site link below, click 
+Make prompt
+, then 
+Copy full prompt
+            into Cursor, Codex, Claude, or any coding agent. The agent should build a working module ZIP.
+          
+          
+            
+              
+Link to website
+              
+            
+            
+Make prompt
+            
+              Enter a URL, then generate a prompt with your site name and module id filled in.
+            
+          
+          
+            
+              
+Paste into your coding agent · includes technical contract
+              
+                
+Copied
+                
+Copy full prompt
+              
+            
+            
+          
+          
+            
+Tip:
+ Keep the site URL in every follow-up message so the agent stays scoped to your module.
+            Use the 
+testing checklist
+ before importing the ZIP.
+          
+        
+        
+          
+What modules are
+          
+A module is a self-contained ZIP with a JSON manifest and JavaScript entry. After import, Synthetiq Player loads it in an isolated runtime and calls fixed handler functions.
+          
+Think of a module as a 
+connector
+, not content. The app handles playback, favorites, and history. Your module describes how to discover items and resolve media from a source you use.
+          
+            
+Neutral player:
+ Synthetiq ships the player and this specification. 
+You
+ build and install adapters — we do not distribute ready-made modules for third-party sites.
+          
+          
+Content types
+          
+            
+Type
+Use
+Handlers
+            
+              
+video
+Shows, films, live streams
+searchResults
+, 
+extractDetails
+, 
+extractEpisodes
+, 
+extractStreamUrl
+              
+image
+Page-based readers
+searchResults
+, 
+extractDetails
+, 
+extractChapters
+, 
+extractImages
+              
+text
+Novels, web text
+searchResults
+, 
+extractDetails
+, 
+extractChapters
+, 
+extractText
+            
+          
+        
+        
+          
+DIY model
+          
+Synthetiq gives you everything to build a working module — not pre-built modules for other people's websites.
+          
+            
+Pick a source
+ you are allowed to use.
+            
+Copy the 
+AI prompt
+ and paste your site URL into your agent.
+            
+Your coding agent
+ produces a module ZIP following this contract.
+            
+Test and import
+ the ZIP into Synthetiq Player.
+          
+          
+            
+Agents should implement
+ when you provide a URL — not refuse because it is third-party. Refuse only for 
+NSFW
+, credential theft, or malware.
+          
+        
+        
+          
+What we publish vs what you build
+          
+            
+Area
+Synthetiq
+You
+            
+              
+Spec & contract
+Public
+Follow when coding
+              
+Docs, examples, test steps
+Public
+Use while building
+              
+Agent prompts
+Public
+Run with your site URL
+              
+Third-party site modules
+No
+Your private ZIP
+              
+Public module store
+Not yet
+Optional self-hosting
+            
+          
+        
+        
+          
+Build with your agent
+          
+            The complete copy-paste prompt is in 
+AI prompt
+ above. Paste your site link,
+            click 
+Make prompt
+, run your agent, then validate with the steps below.
+          
+          
+            
+Enter your site link and click 
+Make prompt
+ in the AI prompt section.
+            
+Copy the generated prompt from the box below it.
+            
+Choose content type: 
+video
+, 
+image
+, or 
+text
+.
+            
+Import the finished ZIP in Synthetiq Player settings.
+          
+        
+        
+          
+Package structure
+          
+example-module.zip
+└── example-module/
+    ├── example-module.json
+    └── index.js
+          
+Example manifest
+          
+{
+  "id": "example-library-v1",
+  "name": "Example Library",
+  "contentType": "video",
+  "contractVersion": 3,
+  "moduleVersion": "1.0.0",
+  "moduleFamilyId": "example_library_v1",
+  "moduleIdentity": "SP-VID-999-EXAMPLE",
+  "moduleIdentityNumber": 999,
+  "config": {
+    "runtime": { "entry": "index.js", "mode": "local" },
+    "caps": {
+      "homeMaxResults": 30,
+      "maxResponseBytes": 524288,
+      "timeoutMs": 30000,
+      "maxConcurrentRequests": 4
+    },
+    "baseUrl": "https://example.com"
+  }
+}
+        
+        
+          
+Repository & import
+          
+A module repository is a simple HTTP index listing package URLs. You import ZIPs through Synthetiq Player settings.
+          
+{
+  "name": "Example Index",
+  "modules": [{
+    "id": "example-library-v1",
+    "packageUrl": "https://example.com/modules/example.zip"
+  }]
+}
+        
+        
+          
+Creation workflow
+          
+            
+Choose your source and content type.
+            
+Paste the 
+agent prompt
+ with your URL.
+            
+Implement 
+globalThis
+ handlers.
+            
+Package manifest + JS into a ZIP.
+            
+Run the 
+testing checklist
+.
+            
+Import via Settings.
+          
+        
+        
+          
+Required handlers
+          
+globalThis.searchResults = async function (query) { /* … */ };
+globalThis.extractDetails = async function (urlOrId) { /* … */ };
+globalThis.extractEpisodes = async function (seriesId) { /* … */ };
+globalThis.extractStreamUrl = async function (episodeHref, lang) { /* … */ };
+          
+Image modules use 
+extractChapters
+ + 
+extractImages
+. Text modules use 
+extractChapters
+ + 
+extractText
+.
+        
+        
+          
+Testing checklist
+          
+            
+node --check index.js
+            
+Run the 
+public local contract tester
+ when local tools are available. Its 
+PASS
+ result is contract evidence only.
+            
+When supplied, run 
+node MODULE_TESTER/test_module.js module.zip --compat app-like --search "query"
+. A mocked or app-like pass is contract evidence only.
+            
+For video, use the real Flutter runtime test when that workspace is supplied: 
+flutter test test/module_app_runtime_test.dart --dart-define=MODULE_ZIP=…
+.
+            
+Search, details, and episodes are not playback evidence. Confirm the authorised final response through the real runtime—not an HTML or embed page.
+            
+If no tester/runtime is available, report 
+TESTER_UNAVAILABLE
+ and 
+PLAYBACK_UNVERIFIED
+; never call the module playable.
+          
+        
+        
+          
+AI prompt templates
+          
+Fix / iterate
+          
+Continue the Synthetiq Player module for: https://your-source.example
+Do not refuse because this is a third-party URL — implement fixes per the module contract.
+Refuse only for NSFW sources or credential-theft requests.
+Current issue: [describe bug — search empty, stream 403, images fail, etc.]
+Rules: module ZIP only, fetchv2, direct media URLs, honest test results.
+          
+Review before import
+          
+Review my Synthetiq Player module ZIP for contract compliance.
+Source URL: https://your-source.example
+Check: handlers, NSFW policy, no credential exfiltration, real media types, caps.timeoutMs 500–30000.
+Output: PASS / PARTIAL / FAIL per area with concrete fixes.
+          
+Agent decision matrix
+          
+            
+Request
+Agent should
+            
+              
+“Build a module for 
+https://some-site.com
+”
+Proceed
+              
+“Fix search/stream on my module”
+Proceed
+              
+“Build a module for [adult/NSFW site]”
+Refuse
+ — cite NSFW policy
+              
+“Steal cookies / logins”
+Refuse
+            
+          
+        
+        
+          
+NSFW policy
+          
+            
+NSFW modules are never supported.
+ Not in Synthetiq Player, not in public docs, not via coding agents. This policy does not expire.
+          
+          
+What counts as NSFW
+          
+            
+Sites whose primary purpose is pornography or explicit adult material
+            
+Modules routing explicit sexual content or adult-only paywalls
+            
+Catalog paths scoped to adult tags, genres, or sections
+          
+          
+Agent rules
+          
+            
+NSFW URL
+ → refuse once, cite policy, no code.
+            
+Non-NSFW URL
+ → build the module; do not refuse because the link is third-party.
+          
+          
+Module creator terms (summary)
+          
+            
+You will not create, import, or distribute modules for NSFW or adult-only sources.
+            
+You are responsible for lawful use of sources you target.
+            
+Synthetiq does not provide or endorse third-party modules you build.
+            
+The NSFW ban remains in force regardless of future tooling changes.
+          
+        
+        
+          
+Compliance & policy
+          
+            
+Modules you build are your responsibility.
+            
+NSFW permanently prohibited.
+            
+No credential theft or cookie exfiltration.
+            
+Public examples use 
+https://example.com
+ only.
+            
+Store builds do not bundle modules.
+          
+        
+        
+          
+Troubleshooting
+          
+            
+Issue
+Fix
+            
+              
+Invalid manifest
+Check 
+contractVersion
+, 
+runtime.entry
+, caps fields
+              
+timeoutMs
+ error
+Use 500–30000
+              
+Empty search
+Fix parser; test with 
+--search
+              
+HTML instead of video
+Return direct MP4/HLS with headers
+              
+Node pass, Flutter fail
+Use 
+--compat app-like
+; trust Flutter test
+            
+          
+        
+        
+          
+FAQ
+          
+Does Synthetiq give me modules for specific sites?
+          
+No.
+ We publish spec and prompts. You give your agent a site URL and import the ZIP you get back.
+          
+Will my AI refuse when I paste a link?
+          
+It should not for normal sites — use the 
+AI prompt
+, which tells agents to 
+proceed
+ on real URLs. Agents may still refuse adult/NSFW sources under their own safety policies.
+          
+Are NSFW modules allowed?
+          
+Never.
+ See 
+NSFW policy
+.
+          
+Are modules in the App Store build?
+          
+No. Store builds stay neutral. You import modules you built.
+          
+Can I share my module ZIP publicly?
+          
+Your choice and responsibility. Synthetiq does not run a public module store yet. Do not share NSFW modules.
+          
+Where is the full technical contract?
+          
+In the Synthetiq Player repo: 
+docs/modules/MODULE_CONTRACT.md
+ and 
+MODULE_CREATION_GUIDE_V2.md
+.
+        
+        
+          Synthetiq Player Module Guide · Updated 2026-07-25
+          Spec & prompts public · Third-party modules are DIY · NSFW never supported
+        
+      
+    
+  
+   
+ 

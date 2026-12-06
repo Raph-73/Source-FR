@@ -1,0 +1,37 @@
+HTTP/1.1 302 Found
+Date: Fri, 20 Nov 2026 18:09:02 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Location: https://falzey.lol/api/video_proxy.php?file=/series/VF/Better-Call-Saul-2015/S01/better-call-saul-2015-S01-E01.mp4&cdn=cdn81.zen-cdn.store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=lhlQfmnSFk5RBEtI4itA%2BTsWMv0xrXC1NATKtl8Zoz69jXWS4Jw3%2BkmJSdOfoH%2FLnum06uDjEvZSl2DFYElSE6Jz4cBU0E14lIXeiLaNnfKHR57uOFn%2BNu%2B37U%2BZjNJyWhs5xkGd"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5d96748ae79ad93-MRS
+
+HTTP/1.1 302 Found
+location: https://cdn81.zen-cdn.store/series/VF/Better-Call-Saul-2015/S01/better-call-saul-2015-S01-E01.mp4?ff=1795212542.7k4F10GIx4E9fjbCF7SsgljF
+cache-control: no-store, no-cache
+content-type: text/html; charset=UTF-8
+content-length: 0
+date: Fri, 20 Nov 2026 18:09:02 GMT
+server: LiteSpeed
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+connection: Keep-Alive
+
+HTTP/1.1 206 Partial Content
+Date: Fri, 20 Nov 2026 18:09:03 GMT
+Content-Length: 1024
+Connection: keep-alive
+ETag: "3755518c187286751380f6c0e9355be4-4"
+Last-Modified: Mon, 16 Nov 2026 20:21:14 GMT
+Vary: Origin
+Age: 325017
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+content-range: bytes 0-1023/337844190
+Cache-Control: max-age=86400
+cf-cache-status: HIT
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=TUron%2BT002KmCeOT5f1IBTA2TI0zaeYl%2BF5LUZDDIoj3m%2BtHucNcK9IvY206pQEq6nCjA5Txw%2BXmllF4Ck%2FeZjJfGJzEm8ngWus67UscCZEhukw8UAeAMH5UDyHd5K6gOEIZfpDF"}]}
+CF-RAY: a5d96749e973ad93-MRS
+

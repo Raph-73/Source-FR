@@ -1,0 +1,15 @@
+HTTP/1.1 206 Partial Content
+Date: Fri, 20 Nov 2026 18:09:56 GMT
+Content-Type: text/vtt
+Content-Length: 401
+Connection: keep-alive
+etag: "a30941eb31a4c2c7a3c0ca4b7bd3b16d"
+Last-Modified: Fri, 03 Jul 2026 21:59:10 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+content-range: bytes 0-400/126343
+Cache-Control: max-age=3600
+cf-cache-status: HIT
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bGg9u1GZbKN%2F5JILf0c9AOxz6RlsADWVp8f6nJTNfl%2B0LJ7g4a2%2FuKa8q7kXjlG2larhMOnMiXb0siHTC%2FAhQ%2FpAfCP8A5%2Bh66EBn4ncVxOeYezNYadSvCLBGHGN%2BHo%3D"}]}
+CF-RAY: a5d9689a0e5de183-MRS
+

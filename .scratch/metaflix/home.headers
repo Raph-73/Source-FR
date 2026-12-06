@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Date: Fri, 20 Nov 2026 18:07:35 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+content-security-policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://image.tmdb.org; media-src 'self' https: blob:; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com https://api.moviez.ac https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+cross-origin-opener-policy: same-origin-allow-popups
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=oGK43%2BLc%2F3ycB8y0ebTVUEV7c%2FY9bGjaqB8YpEf74TEVrKQOZz6Y%2BX4%2BEvLVGOhCtkDLWA8IwmOdhGLRjEOSh7CGnbQHD3NNNKMHYDocybIS1xGMXbFOoVl074GipQ%3D%3D"}]}
+link: </api/home>; rel=preload; as=fetch; crossorigin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000
+vary: User-Agent, Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+cf-cache-status: DYNAMIC
+Speculation-Rules: "/cdn-cgi/speculation"
+Server: cloudflare
+CF-RAY: a5d96524481a4a32-MRS
+alt-svc: h3=":443"; ma=86400
+

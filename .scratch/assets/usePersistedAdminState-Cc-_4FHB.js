@@ -1,0 +1,1 @@
+import{r as a}from"./vendor-DJL8qUfr.js";function u(o,r){const t=`streamflix-admin:${o}`,[e,c]=a.useState(()=>{try{const s=localStorage.getItem(t);return s?JSON.parse(s):r}catch{return r}});return a.useEffect(()=>{try{localStorage.setItem(t,JSON.stringify(e))}catch{}},[t,e]),[e,c]}export{u};

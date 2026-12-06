@@ -1,0 +1,27 @@
+{
+  "id": "serienstream-v1",
+  "name": "SerienStream",
+  "contentType": "video",
+  "contractVersion": 3,
+  "moduleVersion": "0.2.0-beta.1",
+  "moduleFamilyId": "serienstream_v1",
+  "moduleIdentity": "SP-VID-086-SERIENSTREAM",
+  "moduleIdentityNumber": 86,
+  "releaseTrack": "beta",
+  "moduleStatus": "trial",
+  "description": "German/English series catalogue. Playback solves the site's Altcha gate locally and decodes the VOE player payload to its HLS master.",
+  "config": {
+    "language": "de",
+    "runtime": {
+      "entry": "index.js",
+      "mode": "local"
+    },
+    "baseUrl": "https://serienstream.to",
+    "caps": {
+      "homeMaxResults": 40,
+      "maxResponseBytes": 8388608,
+      "timeoutMs": 60000,
+      "maxConcurrentRequests": 3
+    }
+  }
+}

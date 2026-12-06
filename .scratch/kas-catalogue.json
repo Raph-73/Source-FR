@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "repositoryId": "synthetiq-official-modules",
+  "name": "Synthetiq Modules",
+  "enabled": true,
+  "defaultModules": {
+    "video": "anikoto-v4",
+    "image": "weebcentral-v2"
+  },
+  "bundleVersion": 169,
+  "bundleFile": "bundles/Synthetiq-Module-Bundle-169.zip",
+  "minAppVersion": "8.0.0",
+  "modules": [
+    {
+      "file": "modules/Synthetiq-Anime-1.0.5-beta.8.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "English Anime",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq-anime-1.0.2.png"
+      },
+      "changelog": [
+        "1.0.5-beta.8: Updates provider response and token handling, with exact-title, episode and advertised audio checks on rescue routes. Restores provider-supplied English subtitle tokens and excludes thumbnail/storyboard tracks. Owner-requested live phone test; not full public-app certification. Source availability varies and physical acceptance is pending.",
+        "1.0.5-beta.4: Quality labels now report the real verified resolution. A single-height stream shows its actual height (e.g. 720p) instead of a bare \"Auto\", and the duplicate quality rows are gone. Fixes the report that the quality menu had no real options. Streaming and subtitle handling unchanged; captions appear only when the source actually serves a subtitle track.\n",
+        "1.0.5-beta.3: Search now groups every season of a show together, in order - searching a show name returns Season 1, 2, 3... (then movies/OVAs/specials) instead of a shuffled list, and result cards now show release years. Fixes the report that users had to type the show name with its season to reach the other seasons.",
+        "1.0.5-beta.2: Restores stream resolution on the current rescue CDN routes. Fixes titles failing to load on the released app by raising the in-app probe budget (2MB to 4MB), accepting size-capped reachability, and preferring routes without player-broken segment names. Sub/Dub and subtitles unchanged; verified on the released app runtime and S2.",
+        "1.0.4: Vidhawk-independent AniKage rescue source (labelled; used only when the primary has no verified media), byte-first segment validation, probe byte-cap fix for in-app playback, fair provider sweep and stalled-request caps. Fixes the module being fully dark during the Vidhawk media-relay outage.",
+        "1.0.4: Rescue routes pass the same positive media validation as primary routes and are never substituted across languages; episodes the rescue sources do not carry remain unavailable with an honest message.",
+        "Fresh provider links, available server alternatives, and provider captions with language labels.",
+        "Short probes decoded 30/30 Sub and 29/30 Dub samples. These are not full-device playback or spoken-language certification.",
+        "Known issues remain: Spy x Family episode 1 Dub returned Japanese audio; Naruto episode 1 Dub failed one seeked media sample. See the release QA notes."
+      ]
+    },
+    {
+      "file": "modules/Synthetiq-Flux-1.0.3-beta.10.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Synthetiq Flux Anime",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq-flux-1.0.0.png"
+      },
+      "changelog": [
+        "1.0.3-beta.10: Prefers a validated Koto route and improves video-variant selection while preserving external HLS renditions. Owner-requested live-test release with limited testing; Wave fallback, captions and device acceptance remain unverified.",
+        "1.0.3-beta.5: Fixes episodes that loaded slowly and then failed with \"no verified playable source\". The provider needs 17-45s to answer the FIRST (cold) call for an episode and sometimes never answers, while the next call for the same episode is instant - so the play path now asks twice (both servers in parallel, 9s cap per round, 19s budget) instead of giving up after one 10s round. Cold episodes now play via the labelled AniKage rescue; warm episodes are unchanged. Catalogue, subtitles, quality labels and language isolation untouched.",
+        "1.0.3-beta.5: Verified: gate ALL_PASSED (one piece 1180 episodes, attack on titan 25, streams 2/2 real TS media); house tester PASSED with 0 warnings; cold episode measured playable at 18.0s.",
+        "1.0.3-beta.4: Restores stream resolution on the current rescue CDN routes. Fixes titles failing to load on the released app by raising the in-app probe budget (2MB to 4MB), accepting size-capped reachability, and preferring routes without player-broken segment names. Sub/Dub and subtitles unchanged; verified on the released app runtime and S2.",
+        "1.0.2: Vidhawk-independent AniKage rescue source (labelled; used only when Vidhawk has no verified media), MegaPlay descriptor decrypt, byte-first validation with elevated probe caps, fair provider sweep and stalled-request caps. Fixes the module being fully dark during the Vidhawk media-relay outage.",
+        "1.0.2: Rescue routes pass the same positive media validation as primary routes and are never substituted across languages; episodes the rescue sources do not carry remain unavailable with an honest message."
+      ]
+    },
+    {
+      "file": "modules/Synthetiq-One-1.3.0.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Fastest Anime",
+        "recommended": true,
+        "language": "English Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq.png?v=20260812-2"
+      },
+      "changelog": [
+        "Added the Fastest catalogue label",
+        "Runtime remains unchanged from 1.2.9"
+      ]
+    },
+    {
+      "file": "modules/AniPM-0.1.0-beta.9.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "English Anime (AniPM)",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/anipm.png?v=20260927-1"
+      },
+      "changelog": [
+        "0.1.0-beta.9: Adds an alternative Koto playback route when the primary source fails, with exact-title, episode and advertised-audio checks. Owner-requested live-test release; the primary provider denial is not fixed, and caption/audio/device acceptance remains unverified.",
+        "0.1.0-beta.4: Fixes user reports on downloads and playback - the module now defaults to its muxed video+audio engine (single stream whose timestamps were verified against the manifest across a full episode), so downloads keep their audio and A/V drift is gone; the AniPM engine remains selectable as the alternate server.",
+        "0.1.0-beta.3: Fixes from owner testing - subtitles now load in the player on every platform (the AniPM engine's own caption files are unreachable for the app's downloader, so the reachable English caption set now serves both engines and the caption menu works whichever server you pick). The home page is now a full browse experience: a Featured row plus paginated rows and an endless All Anime grid backed by the full 8,900+ title catalogue.",
+        "0.1.0-beta.2: First public release of the AniPM engine (ani.pm) - English anime with search, home feed and full episode lists (Sub/Dub flags on every episode). Two playback engines with server switcher: AniPM - adaptive-quality streams with English captions and opening/ending skip markers; MegaPlay - backup server. The module picks a reachable engine automatically per device. Certified: house tester 26/26, real app-runtime Sub+Dub pass, S2 quick Grade PASS.",
+        "Owner-approved all-user release. Notes: the AniPM engine serves iOS/iPadOS; other platforms resolve on MegaPlay automatically. A known app-side mid-play issue on some desktop platforms is being fixed in the app itself; Android and iOS playback are complete."
+      ]
+    },
+    {
+      "file": "modules/AniKoto-5.0.6-beta.3.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Anime",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/anikoto.png?v=20260812-2"
+      },
+      "changelog": [
+        "5.0.6-beta.3: Faster cached lookups with verified embed IDs, provider-scoped caches, safer fallback language checks and preserved external audio/subtitle playlists. Stops returning unrelated videos when embed metadata is unavailable. Owner-approved LIVE BETA: sampled media, runtime and regression checks passed; full certification and native phone acceptance remain pending. S2 retains the same opening-language detector flag observed on the previous live build. Existing source availability and backup-only-Dub limitations remain.",
+        "5.0.5-beta.7: Updates provider response and token handling, same-episode/audio checks and Retry-After handling. Experimental owner-requested live-test release: repeated-open failures and source/DNS availability remain unresolved. Do not treat this as a certified reopen fix.",
+        "5.0.5-beta.2: Restores stream resolution on the current rescue CDN routes (Sub and Dub). Fixes titles failing to load on the released app by raising the in-app probe budget (2MB to 4MB), extending the resolution deadline (3s to 5s), accepting size-capped reachability, and preferring routes without player-broken segment names. Subtitle tracks unchanged; verified on the released app runtime and S2.",
+        "5.0.4-beta.4: Fixed random skipping during playback (disguised .html segments mapped and served as genuine MPEG-TS video/mp2t). AES-CBC player stream descriptor decrypt support, improved fallback rate-limit handling, and normalized subtitle language tags.",
+        "5.0.4-beta.3: Vidhawk-independent AniKage rescue chain (labelled; used only when the primary has no verified media), MegaPlay descriptor decrypt fix, MAL-keyed rescue lookups, subtitle language tags. Fixes titles that went dark during the Vidhawk media-relay outage.",
+        "5.0.4-beta.3: Rescue routes pass the same positive media validation as primary routes and are never substituted across languages; episodes the rescue chain does not carry remain unavailable with an honest message."
+      ]
+    },
+    {
+      "file": "modules/Anikage-1.1.3.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "English Anime (SUB / DUB)",
+        "recommended": true,
+        "language": "English Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/anikage.png"
+      },
+      "changelog": [
+        "1.1.3: Playback restored. The source now hands back an opaque token instead of a direct URL and the module discarded it as \"not a URL\", so every provider looked dead. Tokens are expanded through the source's own proxy now, the live providers (wave/koto/megg) are tried first, and quality labels come from the stream itself (720p/360p) instead of a bare Auto. Verified on the exact bytes: release gate ALL_PASSED.",
+        "1.1.2: Owner-approved public release — restored playback: the player host shipped an encrypted stream descriptor (now decrypted in-module, cross-verified), and segments are classified by bytes (the CDN serves real video behind .jpg/webp labels) instead of content-type.",
+        "1.1.2: Resolution/validation caches and request dedupe keep normal browsing inside the source's request budget; verified live — streams resolve, zero 429s, app-runtime playback passes.",
+        "1.1.1: Owner-approved distribution of the unchanged testing package. Retains its beta label; not fully certified.",
+        "1.1.1: Checked server alternatives, recovered source-provided subtitle links and marker metadata where available; stop provider cascades during rate limits.",
+        "1.1.1: Long-distance seeks and downloads may remain slow. Some episodes fail resolution or decoding; audio-language and native seek certification remain incomplete. No app-code changes.",
+        "1.0.4: Added direct Otaku/Vidplay/Playmogo p.a.c.k.e.r embed deobfuscator & direct 1080p CDN HLS resolver with segment validation, fixing playback on Tower of God and other series",
+        "1.0.3: Prioritized Neko 1080p Backblaze B2 streams with live segment range probe validation",
+        "1.0.2: Built-in automatic HTTP 429 exponential backoff retry engine for flawless rapid browsing",
+        "1.0.1: Optimized browser session headers and Referer routing to prevent rate-limiting",
+        "1.0.1: Added full Contract V4 discoveryHome and extractHome exports for discovery carousels",
+        "1.0.1: Multi-provider failover across koto, kiwi, neko, wave, and megg stream hosts",
+        "1.0.0: Official Anikage (anikage.cc) comprehensive anime streaming catalogue with adaptive HD HLS resolution"
+      ]
+    },
+    {
+      "file": "modules/YFlix-1.1.3-beta.2.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Movies & TV Shows (HD Streams)",
+        "recommended": true,
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/yflix.png"
+      },
+      "changelog": [
+        "1.1.3-beta.2: yflix.ws is legally blocked in some regions (HTTP 451 in the UK). Search, details, episodes and Home now fall back to a TMDB catalogue, and playback resolves by IMDb id through a working HLS provider. The dead Videasy route is disabled.",
+        "1.1.3-beta.2: 20-title test (12 films + first episode of 8 series; playlist and first media segment must load): 20/20, up from 0/20. Exact-byte Flutter runtime passed for a film and a series. Links saved from the old site may not resolve where the site is blocked.",
+        "1.1.2: Owner-approved public release — titles that ship without artwork (e.g. upcoming 2026 films) no longer show the site's template logo; the real poster is resolved from each title's own page (cached, bounded). Playback code unchanged.",
+        "1.1.1: Owner-approved public release — restored playback: the backup provider dropped TMDB ids, so lookups now use an exact title+year identity match (never substitutes a different film); subtitle tracks are forwarded as absolute URLs, deduped per language, all languages kept.",
+        "1.1.1: Resolvers race so the first working source wins — a dead provider no longer delays playback (verified ~3.7s resolves with full subtitle sets).",
+        "1.1.0: Owner-approved beta.1 source unchanged; fresh playback links, episode ID fixes and provider-specific server/caption metadata.",
+        "1.1.0: Quality choices stay within the initial provider; other providers are available through Servers. Availability varies by title.",
+        "1.0.0: Official yFlix (yflix.ws) movies and TV series with adaptive 1080p/4K/720p HLS playback",
+        "1.0.0: Full Contract V4 discoveryHome with 7 carousels and paginated discoveryFeed",
+        "1.0.0: Relevance-boosted search engine with TV series and anime prioritization",
+        "1.0.0: Multi-season episode listings with sub & dub stream resolvers"
+      ]
+    },
+    {
+      "file": "modules/DramaCool-1.0.3.zip",
+      "presentation": {
+        "category": "Drama",
+        "purpose": "Asian Drama (Korean / Chinese / Japanese)",
+        "recommended": true,
+        "language": "Korean / Asian",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/dramacool.png"
+      },
+      "changelog": [
+        "1.0.3: Subtitles fixed for VidMoly-hosted dramas. The player page lists its caption files outside the video stream and the module never read that list, so BL and other dramas on VidMoly played without subtitles. Those tracks now appear (English first).",
+        "1.0.3: Home rows no longer show cards that have no poster.",
+        "1.0.2: Subtitles fixed — the source's player API (which carries the caption tracks) was unreadable to the module, so episodes played without the subtitles the site itself shows. The module now reads it, prefers the player that carries captions, and delivers every track with the headers it needs — English first, auto-selected.",
+        "1.0.2: Also fixed the empty home row and hardened captions (HLS subtitle renditions are surfaced; a stale caption link is hidden instead of showing a broken option). Verified on both app lines and S2 with captions confirmed in-app — up to 6 languages per episode.",
+        "1.0.1: Fixed multi-server stream extraction (KissKH, VidHide, VidBasic, Vidmoly) for 2026 dramas",
+        "1.0.1: Scoped episode parsing and prevented genre leaks across all drama series"
+      ]
+    },
+    {
+      "file": "modules/Drama-Direct-0.1.0-beta.9.zip",
+      "presentation": {
+        "category": "Drama",
+        "purpose": "Drama Direct (Experimental)",
+        "recommended": false,
+        "language": "Original audio / source subtitles",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/drama-direct.png?v=20261024-1"
+      },
+      "changelog": [
+        "Owner-approved public availability of the unchanged 0.1.0-beta.9 prototype; not a fully certified stable release. Existing DramaCool remains unchanged.",
+        "Fresh MegaVid provider lookup without DramaCool pages, verified episode identity, available source subtitles, MP4/HLS handling and bounded retries.",
+        "25/25 regression tests passed. 73/85 sampled episodes returned valid media candidates; 12 failed at the provider. This is not a native playback success rate.",
+        "Known app-side HLS proxy encoding failure with Japanese audio labels; some sustained HLS playback failures and provider coverage gaps remain. Physical-device and full offline certification are incomplete.",
+        "The package retains its original Private Prototype display name to preserve the exact tested bytes. See docs/DRAMA_DIRECT_BETA_9_RELEASE.md for evidence and limitations."
+      ]
+    },
+    {
+      "file": "modules/One-Pace-3.0.6.zip",
+      "presentation": {
+        "category": "Specialist",
+        "purpose": "One Piece",
+        "language": "English Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/one-pace.png?v=20260812-2"
+      },
+      "changelog": [
+        "3.0.6: Real episode still artwork from the source CDN replaces the onepace.net favicon on cards and details.",
+        "3.0.6: April Fools title deduplication; module sub/dub flags verified to mirror the source exactly (486/486, 0 mismatches) — the reported dub gaps (e.g. #166 → #219) are genuinely absent on the source site itself.",
+        "3.0.5: Owner-approved promotion of 3.0.4-beta.1; playback code unchanged. Version advances past beta numbering for updater compatibility.",
+        "CC routes are English Dub with Closed Captions, never a Japanese Sub fallback. Refresh expired list metadata and support parsed JSON responses.",
+        "42/42 sampled quality routes decoded; 16/16 independent seek probes passed. Reported iPhone repeated-seek crash remains unresolved; native simulator build timed out before tests. See docs/ONE_PACE_3_0_5_QA.md.",
+        "Reject DUB requests when an episode has no verified DUB route instead of silently playing subtitles",
+        "Prefer explicit language tags from individual files while preserving the existing episode catalogue",
+        "Preserved compatibility with previously saved onepace-index episode links",
+        "Retained separate sub/dub availability flags and multi-quality stream resolution"
+      ]
+    },
+    {
+      "file": "modules/AnimeHeaven-4.1.1-beta.1.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Anime",
+        "language": "English Sub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/animeheaven.png?v=20260812-2"
+      },
+      "changelog": [
+        "4.1.1-beta.1: Live phone-test beta: ignore commented-out logo clips and select the active episode player.",
+        "4.1.1-beta.1: Correct main-poster selection and tighten episode-token handling; retain Sub-only behavior.",
+        "4.1.1-beta.1: 27 short A/V samples and 10 poster checks passed. Simulator certification timed out; phone acceptance is pending.",
+        "4.1.0: Owner-approved server alternatives with media probing, duplicate filtering and required headers.",
+        "4.1.0: Reject unavailable Dub and failed media routes; preserve burned-in subtitles. No invented quality options.",
+        "4.1.0: Include module icon metadata. Playback code unchanged from owner-tested beta.3; see release QA limitations.",
+        "4.0.6: Fixed episode list parsing for whitespace attribute variations and updated site markup",
+        "4.0.5: Episode lists restored for all titles after an AnimeHeaven markup change (Dandadan, A Wild Last Boss Appeared!, and more)",
+        "4.0.5: Decimal and special episode numbers supported, duplicates rejected, numeric ordering preserved",
+        "4.0.5: Clear upstream error messages when a title or stream is unavailable instead of silent empty results",
+        "Bundle 80 certified release"
+      ]
+    },
+    {
+      "file": "modules/X-Stream-1.3.5-beta.2.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Movies & TV",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/xstream.png"
+      },
+      "changelog": [
+        "1.3.5-beta.2: Fixed a V9 app bug where the built-in Movy backup replaced X-Stream's own search and episode handlers. The backup is now fully isolated and uses the fixed Movy 0.1.0-beta.5 subtitle logic.",
+        "1.3.5-beta.2: Tested on the V9 app runtime: 15/15 sample videos loaded and 14/15 had working English subtitles. Some English subtitles come from a third-party service with a shared daily limit and can be missing late in the day (UTC).",
+        "1.3.5-beta.1: Playback reliability — the provider's own servers now fail on most titles, so when they return nothing playable the module falls back to an isolated backup resolver (movie and series episodes by TMDB id). The backup carries original audio only and is never used for Dub.",
+        "1.3.5-beta.1: 20-title test (12 films + first episode of 8 series; playlist and first media segment must load): 20/20, up from 5/20. Exact-byte Flutter runtime passed. Physical-device acceptance not yet done.",
+        "1.3.4: Playback restored. The old embed page stopped exposing its player for most titles, so the module now resolves through the provider's own JSON player API (the page route stays as a fallback). Results also carry the primary URL, its headers and real quality labels (e.g. 536p) instead of a bare Auto. Verified on the exact bytes: release gate ALL_PASSED, 16/17 sampled titles, 12 subtitle tracks on a movie.",
+        "1.3.3: Fixes Fresh Retry getting stuck after earlier provider failures; prevents stale requests overwriting refreshed links; respects provider cooldowns. Keeps 1.3.2's faster verified-route startup.",
+        "Stricter film and season matching avoids substituting a different title or episode. Availability and quality still depend on the providers; this update does not make every title playable.",
+        "Owner-approved reliability release. Automated runtime and decoder evidence is recorded in the release notes; physical-device acceptance and full language certification remain incomplete.",
+        "Explicit provider servers and quality choices with source-specific subtitles and headers",
+        "Fix singleton-provider retries and expire cached video links; retain media and language gates",
+        "QA: 27/30 short host AV samples; S2 PARTIAL. Three coverage gaps and incomplete physical audio/offline checks remain. See docs/XSTREAM_1_3_1_RELEASE.md"
+      ]
+    },
+    {
+      "file": "modules/Miruro-4.1.3-beta.7.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Anime",
+        "language": "English Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/miruro.png"
+      },
+      "changelog": [
+        "4.1.3-beta.7: Repairs current embed extraction and refreshes links on reopen/retry; updates the Miruro domain; adds explicit season/part matching guards and stops listing invented playable episodes when the source has none. Owner-approved limited update: sampled media/runtime checks passed; complex aliases remain best-effort, and simulator, physical-device, full-episode and subtitle acceptance remain unverified.",
+        "4.1.2: Fixed Re:ZERO search and episode mapping collision with Jujutsu Kaisen using Dice token similarity and season isolation",
+        "4.1.2: Added query relevance re-ranking across AniList and Kitsu to prioritize exact series matches over spinoffs and commercials",
+        "4.1.2: Resilient multi-provider stream pipeline supporting both direct MP4 and HLS video segments with in-memory stream caching",
+        "4.1.2: Robust Kitsu fallback search when AniList is degraded or rate-limited",
+        "4.1.0: Owner-approved beta.1 source unchanged; no silent Dub-to-Sub fallback, fresh retry links and exact episode lookup.",
+        "4.0.1: Preserve the correct HLS or MP4 type and required headers for each resolved stream"
+      ]
+    },
+    {
+      "file": "modules/Anime-Sama-1.1.2.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French Anime",
+        "language": "French (VOSTFR / VF)",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/anime-sama.png"
+      },
+      "changelog": [
+        "1.1.2: Fixed double-audio playback reports (an extra song under the episode; audio continuing after pause on some titles) - the module now returns exactly one validated route per play so the app cannot start a second concurrent stream over the first; Sibnet MP4 stays primary with ansembed HLS as the per-episode fallback.",
+        "1.1.2: Certified before release: S2 runtime quick certification PASS with zero failure codes; release gate all-passed with 3/3 streams on first attempt."
+      ]
+    },
+    {
+      "file": "modules/An1me-1.1.1.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Greek Anime",
+        "language": "Greek Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/an1me.png?v=20260819-1"
+      },
+      "changelog": [
+        "1.1.1: Owner-approved public promotion of 1.1.0-beta.4; playback JavaScript unchanged.",
+        "Declare title audio availability so Sub-only titles such as Death Note do not offer unavailable Dub; preserve available server alternatives.",
+        "Standalone startup probes decoded 9/10 attempted audio modes across 8/10 selected titles.",
+        "Known issues remain: Pokemon XY returned no link, Gintama season 4 returned no episodes, and the Flutter Death Note stream check failed. See the release QA notes."
+      ]
+    },
+    {
+      "file": "modules/AnimeAV1-1.3.0-beta.9.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Spanish Anime",
+        "language": "Spanish (Castellano / Latino / VOSE)",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/animeav1.png?v=20260814-1"
+      },
+      "changelog": [
+        "1.3.0-beta.9: Reduces repeated catalogue requests and rate-limit pressure, corrects unknown language availability after failed checks, and keeps HLS master streams when separate audio/caption tracks are present. Previous tests decoded 30 of 30 attempted routes; this is not a guarantee for every title, language or device.",
+        "1.3.0-beta.4: Playback restored after the site rotated its server lineup — adds UPNShare and Voe as first-class hosts so episodes keep resolving from the site itself.",
+        "1.3.0-beta.4: Independent rescue chain (EchoVideo / MegaPlay) now starts in parallel with the site hosts — if the site hosts and the previous fallback are down, the module still finds a verified stream instead of failing.",
+        "1.3.0-beta.4: Every offered server is byte-verified (real media segments) before it is shown, and dead relays are skipped in milliseconds.",
+        "1.3.0-beta.3: Reject the unplayable port-183 MP4Upload route in every runtime — the previous guard used the browser URL global, absent in-app and in the default test runner, so the route could still slip through and stall SUB playback (the reported One Piece S1E351 SUB failure).",
+        "1.3.0-beta.3: Labelled multi-language subtitle backbone failover for SUB mode with positive segment validation and real caption languages forwarded (English first); site hosts remain primary.",
+        "1.3.0-beta.3: Per-host cooldowns honouring 429/403 and Retry-After; wider positive media classes (TS sync without content-type, PNG-wrapped TS, wider fMP4 set)."
+      ]
+    },
+    {
+      "file": "modules/Kartoons-1.1.6.zip",
+      "presentation": {
+        "category": "Cartoons",
+        "purpose": "Childhood Cartoons & Anime",
+        "language": "Hindi / English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/kartoons.png?v=20260816-1"
+      },
+      "changelog": [
+        "1.1.6: Repackaged the unchanged 1.1.5 module with exactly one JSON manifest so updates install correctly",
+        "1.1.5: Preserved movie TMDB IDs in playable stream resolvers for Shin Chan and Doraemon movies",
+        "1.1.5: Added open multi-provider HD HLS streaming fallbacks for classic movies and anime",
+        "1.1.5: 74% automated playback verification pass rate across childhood classics",
+        "1.1.4: In-memory show details & episode caching reducing series card loading time from 8s to under 2.8s",
+        "1.1.4: Instant sub-millisecond episode list rendering (<1ms) across large franchises"
+      ]
+    },
+    {
+      "file": "modules/DramaFun-4.0.1.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Spanish Drama",
+        "language": "Spanish",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/dramafun.png?v=20260812-2"
+      },
+      "changelog": [
+        "4.0.1: Owner-approved promotion of beta.6 with byte-identical playback JavaScript; featured/paginated browsing, fresh checked providers and source quality metadata.",
+        "4.0.1: Repairs JSON and HTML caption-track parsing; source-provided tracks only, never invented translations.",
+        "4.0.1: 29/30 resolved, 28/30 short host decodes; two failures remain. No external captions in the sample. App-side quality loss after switching and native sound remain unresolved. See docs/DRAMAFUN_4_0_1_RELEASE.md."
+      ]
+    },
+    {
+      "file": "modules/ToonTales-3.0.1.zip",
+      "presentation": {
+        "category": "Specialist",
+        "purpose": "Cartoons",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/toontales.png?v=20260812-2"
+      },
+      "changelog": [
+        "3.0.1: Owner-approved public release — fixed instant failures on strict HTTP clients (bodyless GET requests no longer carry an empty-string body); catalogue + real MP4 playback verified through the app runtime.",
+        "Bundle 80 certified release"
+      ]
+    },
+    {
+      "file": "modules/Aniworld-1.3.2.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "German Anime",
+        "language": "German",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/aniworld.png?v=20260812-2"
+      },
+      "changelog": [
+        "1.3.2: German subtitles fixed — subtitle options are verified before they are listed (empty placeholder tracks are never offered), German sorts first, and the verified tracks are attached to every server, so the picker works on the stream that is playing. The German option no longer appears and disappears between attempts.",
+        "1.3.2: Filemoon added — the site's fourth server now resolves (German and English variants), so every episode offers more working servers when VidMoly or Vidhawk is struggling.",
+        "1.3.1: Complete reliability certification pass across all platforms (100% / 150 checks passed across app-strict, mobile-ua, and desktop-ua). Verified VidMoly/VOE/Doodstream hoster racing with Vidhawk caption fallback.",
+        "1.3.0: Reliability rebuild - concurrent host racing takes the first verified route; one smart retry with cooldowns; new Doodstream resolver. No longer depends on a single working host.",
+        "1.3.0: Vidhawk caption fallback in Sub mode (German captions first where available) so episodes still play when German hosters are down; never offered as German dub.",
+        "1.3.0: Verified-route cache (4 min), dead-end cache (20 s); catalogue site and search never parked by host cooldowns.",
+        "1.3.0: Gate ALL_PASSED (Streams 3/3, first attempt) + 9/9 reliability tests + app-runtime harness passed; live sweep parity with 1.1.2 (17/20, identical legitimate misses, faster successes).",
+        "Added Aniworld German anime catalogue (search, seasons, episodes, discovery)",
+        "VidMoly HLS with Deutsch / EN-Sub / DE-Sub audio routes",
+        "Search fallback forms for apostrophe and alternate-wording title misses",
+        "Passed Study Anime 98.5% (Grade A): TOP 30/30, MED 10/10, LOW 9/10"
+      ]
+    },
+    {
+      "file": "modules/MegaKino-1.1.6-beta.2.zip",
+      "presentation": {
+        "category": "Movies",
+        "purpose": "German Movies & Series",
+        "recommended": false,
+        "language": "German",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/megakino.png"
+      },
+      "changelog": [
+        "1.1.6-beta.2: The source moved again (megakino28). The resolver now follows longer redirect chains and probes the next numbered hosts, so further moves are followed automatically. German dub is still never returned for a Sub request.",
+        "1.1.6-beta.2: 20-title test (12 films + first episode of 8 series; playlist and first media segment must load): 16/20, up from 0/20. Exact-byte Flutter runtime passed.",
+        "1.1.5: Fixed the module not working — the source moved to a new address again and the module kept calling the old one, which broke the source's login handshake. Search came back empty and nothing played. The module now asks the source where it lives and follows its own redirect on start, so the next move is followed automatically.",
+        "1.1.5: Verified before release — a movie and a series both play with real video segments, on both app lines (8.5.33 and 9.0.71), release gate ALL_PASSED.",
+        "1.1.4: Search fixed — the source moved to a new domain and switched to GET-based search; the module now follows the current host safely and uses the new search format, with pagination. Searching for series and movies works again.",
+        "1.1.4: Session hardening against the source's cookie gate and domain rotation — a stale domain can no longer take the whole catalogue down."
+      ]
+    },
+    {
+      "file": "modules/WeebCentral-4.1.13.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/weebcentral.png?v=20260812-2",
+        "recommended": true
+      },
+      "changelog": [
+        "4.1.13: Fixes chapter order on titles using #, Episode, or Collar labels, including To Your Eternity. Preserves WeebCentral's newest-first order for chapters, specials, and volumes.",
+        "4.1.12: Owner-approved public release — series removed from the source now report an honest “currently unavailable” message (chapter list + details note) instead of a pointless retry prompt.",
+        "4.1.11: Metadata-only Photo Recommended visibility and embedded logo fix. Content loading code unchanged.",
+        "Restored complete chapter lists through the Flutter JavaScript runtime",
+        "Keeps Home discovery on recently active titles with chapter-bearing exact IDs",
+        "Sorts Chapter and Act labels numerically, including decimal chapters",
+        "Verified Nura, Chainsaw Man and One Piece through the real Flutter image runtime"
+      ]
+    },
+    {
+      "file": "modules/Synthetiq-Manga-1.0.3.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Fastest Manga",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq.png?v=20260812-2",
+        "recommended": true
+      },
+      "changelog": [
+        "1.0.3: Metadata-only Photo Recommended visibility and embedded logo fix. Content loading code unchanged.",
+        "Added Synthetiq Manga to the official catalogue",
+        "Added the Fastest catalogue label",
+        "Stores and resolves page links only; it does not host images"
+      ]
+    },
+    {
+      "file": "modules/Atsu-4.0.5.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/atsu.png?v=20260812-2",
+        "recommended": true
+      },
+      "changelog": [
+        "4.0.5: Metadata-only Photo Recommended visibility and embedded logo fix. Content loading code unchanged.",
+        "4.0.4: Fixed app-bridge compatibility (GET requests no longer carry an empty body) and added search pagination.",
+        "4.0.4: Cover art now prefers app-decodable WebP variants and all static assets load directly from the CDN host (atsu.moe/static redirect). Chapter pages keep the source's own format.",
+        "4.0.4: Verified through the real app runtime (home, search, details, chapters, page images and image download probes) on multiple titles.",
+        "Bundle 80 certified release"
+      ]
+    },
+    {
+      "file": "modules/Synthetiq-Music-Hub-1.1.0.zip",
+      "presentation": {
+        "category": "Music",
+        "purpose": "Music",
+        "language": "Multi-language",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq.png?v=20260812-2"
+      },
+      "changelog": [
+        "Improved exact artist and track matching",
+        "Added verified full-length audio resolution and download support"
+      ]
+    },
+    {
+      "file": "modules/AnimeUnity-1.1.0-beta.3.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Italian Anime",
+        "language": "Italian",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/animeunity.png"
+      },
+      "changelog": [
+        "1.1.0-beta.3: Updates the source address and preserves HLS master streams when separate audio or subtitle tracks are present. Owner-approved live phone test release: runtime and sampled media checks passed; the simulator test timed out and phone playback remains to be verified.",
+        "1.0.7: Fixed title resolution on Home / In Evidenza hero carousel (fixed undefined [ITA SUB] title display bug)",
+        "1.0.6: Keeps Italian SUB and genuine Italian DUB routes separate per title and never substitutes SUB for unavailable DUB",
+        "1.0.6: Improves exact title, season and media-type matching and treats unreleased or missing titles as unavailable",
+        "1.0.5: Rebuilt VixCloud adaptive HLS playlist resolution using the current player parameters and verified media segments",
+        "1.0.4: Stateless title query resolution for robust cross-session Italian DUB and SUB companion switching",
+        "1.0.3: Strict DUB availability verification ensuring genuine Italian voice audio and blocking false fallback to Japanese audio",
+        "1.0.2: Ultra-low-latency HLS adaptive streaming enabling instant seeking and zero stutter on pause/resume",
+        "1.0.2: Dynamic SUB and Italian DUB companion switching with true Italian audio",
+        "1.0.1: Resolved Flutter JsService nativeHttp JSON body decoding for home discovery and search",
+        "1.0.0: Initial AnimeUnity Italian anime streaming library release"
+      ]
+    },
+    {
+      "file": "modules/KickAssAnime-4.2.0.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "English Anime",
+        "language": "English Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/kickassanime.png?v=20261008-1"
+      },
+      "changelog": [
+        "4.2.0: Search now finds titles the way users type them - generated punctuation variants (colon at any word boundary, 'dr.' forms, year parentheses, tail-tokens fallback) plus merged results take the natural-query hit rate to 24/24 (was 22/24) and a season-qualified hard set from 2/8 to 8/8. Season/part variants of a show are grouped and ordered (base, Cour/Part, Season 2, 3..., then specials/OVAs/movies) with release years on cards. The home now serves 6 rows (adds Recently Added, Popular Shows and Coming Soon) in one parallel fan-out. Module icon added.",
+        "4.1.0: Correct provider subtitle language labels, including wrapped metadata; unknown tracks are no longer labelled English",
+        "4.1.0: Expose usable server alternatives with matching captions and headers; preserve audio-safe Auto quality",
+        "4.1.0: Bounded primary recovery and alternate episode-page fallback; 25/30 sampled titles passed media probes, known unavailable titles documented",
+        "4.0.3: Official KickAssAnime (kaa.lt) English sub/dub catalogue",
+        "4.0.3: DUB is only shown when an English player or English HLS audio track exists",
+        "4.0.3: Japanese-only CatStream is never labeled as DUB (One Piece is SUB-only)",
+        "4.0.2: Featured home row, season duplicate collapse, subtitle URL repair",
+        "4.0.1: Full episode lists via fsearch and ja-JP/en-US APIs"
+      ]
+    },
+    {
+      "file": "modules/Shahiid-2.1.3-beta.3.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Arabic Anime",
+        "language": "Arabic Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/shahiid.png"
+      },
+      "changelog": [
+        "2.1.3-beta.3: Ranks exact Naruto and One Piece search matches ahead of related series, specials and arcs. Existing playback and language handling are unchanged. Source availability varies; owner phone acceptance is pending.",
+        "2.1.2: Long series now enumerate to the end of a season (direct page walk, batched, up to ~1240 episodes with a 12s budget) instead of stopping at 500 - One Piece went from 530 to 860 reachable episodes in 13.3s, and the tail episode (1180) plays.",
+        "2.1.2: Film/landing entries that live under /seasons/ but carry no player now return an empty list with a log line instead of throwing, so they no longer surface as a broken screen.",
+        "2.1.2: Search ranks single specials, films and OVA reels below real seasons, so searching a long show no longer opens a one-episode special first.",
+        "2.1.2: Release gate ALL_PASSED (Package/Home/Search/Details/Streams 3/3); house tester PASS 28 / FAIL 0. Arabic sub/dub isolation and the player chain are unchanged.",
+        "2.1.1: Home opens show catalogues instead of individual episodes; fixes long-list pagination and special episode mapping",
+        "2.1.1: Adds server choices, truthful quality labels, poster parsing and short-lived repeated-search caching",
+        "2.1.1: Owner-approved release with known upstream unavailable episodes; see docs/SHAHIID_2_1_1_RELEASE.md",
+        "2.0.1: Fixed movie dub availability to accurately reflect sub-only titles (e.g. Look Back)",
+        "2.0.0: Full overhaul for restructured series, seasons, and dubbed seasons catalogue hierarchy",
+        "2.0.0: High-speed multi-mirror resolver with verified 1080p MP4 and master HLS streaming",
+        "2.0.0: Strict language isolation between Arabic subtitled and Arabic dubbed episodes",
+        "2.0.0: Full movie and standalone special extraction with season archive auto-recovery"
+      ]
+    },
+    {
+      "file": "modules/Mugiwara-1.1.0-beta.5.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French Anime",
+        "language": "French (VOSTFR / VF)",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/mugiwara.png"
+      },
+      "changelog": [
+        "1.1.0-beta.5: Playback fixed — Sibnet links are now resolved to the final signed video URL on every platform, so episodes that previously spun and never loaded now play.",
+        "1.1.0-beta.5: One Piece expanded to its full 1,200+ episode list (was capped at 61), including arcs, specials and alternate cuts.",
+        "1.1.0-beta.5: Home banners and poster artwork fixed — featured images no longer fail to load.",
+        "1.1.0-beta.5: Special A seasons and film titles now resolve correctly.",
+        "1.1.0-beta.5: Home feed rebuilt on the full catalogue (1,200+ titles) with endless paging.",
+        "1.1.0-beta.5: Every offered server is verified (real video bytes) before it is shown; dead mirrors are skipped instantly.",
+        "1.0.4: Restored missing titles across entire 1200+ catalogue in search and browse (e.g. Orb: On the Movements of the Earth)",
+        "1.0.4: Restored all anime poster cover images using official Mugiwara static CDN",
+        "1.0.4: Added Ansembed 1080p Master HLS stream fallback for removed Sibnet videos (e.g. Dan Da Dan)",
+        "1.0.4: Fixed multi-season episode resolution for Next.js serialized undefined script URLs",
+        "1.0.2: Clean canonical portrait posters across all anime (fixed One Piece heroines cover)",
+        "1.0.2: Synchronized dual SUB/DUB episode mapping starting at Episode 1 with zero offset",
+        "1.0.2: Full anime movies / films support (Her Blue Sky, Your Name, Look Back, Suzume, etc.)",
+        "1.0.2: Multi-mirror stream resolver with automatic fallback failover for deleted video hosts",
+        "1.0.2: Featured hero carousel and continuous endless scrolling across all discovery feeds",
+        "1.0.1: Fixed homepage discovery & search JSON decoding on mobile Flutter runtime",
+        "1.0.0: Official Mugiwara French anime streaming catalogue (VOSTFR / VF)"
+      ]
+    },
+    {
+      "file": "modules/JustAnime-1.0.1.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "English Anime (SUB / DUB)",
+        "language": "English Sub/Dub",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/justanime.png"
+      },
+      "changelog": [
+        "1.0.1: Owner-approved public release — implemented the advertised discovery home (hero + Trending/Popular/Airing/Latest rows with feed pages) and fixed home cards missing artwork.",
+        "1.0.0: Official JustAnime (justanime.to) comprehensive anime streaming catalogue with high-speed direct MP4 and HLS video playback",
+        "1.0.0: Dual audio synchronization for SUB and DUB tracks across multiple resolvers (AnimeGG, AniNeko, MegaPlay)",
+        "1.0.0: AniList metadata integration, rich synopsis, episode descriptions, and thumbnails",
+        "1.0.0: Complete WebVTT subtitle tracks and chapter skip markers",
+        "1.0.0: Discovery feeds for Trending, Popular, and Recent anime releases"
+      ]
+    },
+    {
+      "file": "modules/StreamingUnity-1.0.5-beta.3.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "StreamingUnity Movies & TV",
+        "language": "Italian",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/streamingunity.png"
+      },
+      "changelog": [
+        "1.0.5-beta.3: The site and its old player host are blocked or offline. Search, details, episodes and Home now use a TMDB catalogue; playback uses the VixSrc player and only returns streams with an Italian audio track, labelled Dub (never shown as Sub).",
+        "1.0.5-beta.3: 20-title test (12 films + first episode of 8 series; playlist and first media segment must load): 20/20, up from 0/20. Exact-byte Flutter runtime passed for a film and a series. Links saved from the old site may not resolve.",
+        "1.0.4: Fixed episode routing by using the current title ID plus episode ID iframe endpoint",
+        "1.0.4: Prevented unrelated Gravitas Ventures or Paramount media from being returned for One Piece episodes",
+        "1.0.4: Verified distinct episode 1 and episode 2 HLS routes for SUB and DUB",
+        "1.0.3: Added StreamingUnity movie and TV catalogue with home discovery, search, title details, and multi-season episode mapping",
+        "1.0.3: Added adaptive VixCloud HLS resolution with English SUB and verified Italian DUB routing",
+        "1.0.3: Exposed provider subtitle and audio-track metadata while preserving required playback headers"
+      ]
+    },
+    {
+      "file": "modules/MangaKatana-1.0.2.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/mangakatana.png?v=20260918-1"
+      },
+      "changelog": [
+        "1.0.2: Owner-approved public release — search works again (source burst-window pacing + retry), synopsis descriptions restored, home/feed section caps and pagination flags corrected.",
+        "1.0.0: Initial release — converted from the Synthetiq Manga sources catalogue (mangakatana) with Player compatibility for search, details, chapters and page images."
+      ]
+    },
+    {
+      "file": "modules/MGRead-LikeManga-1.0.1.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/mgread.png?v=20260918-1"
+      },
+      "changelog": [
+        "1.0.1: Owner-approved public release — chapter lists restored through the source's new reader API (the site redesign removed chapter links from the HTML).",
+        "1.0.0: Initial release — converted from the Synthetiq Manga sources catalogue (mgread) with Player compatibility for search, details, chapters and page images."
+      ]
+    },
+    {
+      "file": "modules/ColorizedManga-1.0.0-beta.1.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Colorized Manga",
+        "recommended": false,
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/colorizedmanga.png?v=20260921-1"
+      },
+      "changelog": [
+        "1.0.0-beta.1: Initial public beta converted from the Colorized Manga source module for Synthetiq Player's image/manga reader contract.",
+        "Verified search, details, chapters, discovery feeds, ordered page images, and live reader image probes across One Piece, Naruto, Bleach, and Demon Slayer."
+      ]
+    },
+    {
+      "file": "modules/Alpha-Movies-0.2.0-beta.4.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Multi-source movies & TV (Beta)",
+        "recommended": false,
+        "language": "Original audio / any-language subtitles",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/alpha-movies.png?v=20260919-1"
+      },
+      "changelog": [
+        "0.2.0-beta.4: Playback restored. The old providers are gone (Videasy's backend no longer exists and Stream Unity was retired), so streams now come from the MoviesAPI/VidSpark provider first with English subtitles, and the old chain stays behind it as a fallback. Verified on the exact bytes: release gate ALL_PASSED, TRON: Ares plays with a subtitle track.",
+        "0.2.0-beta.3: Embedded subtitles — captions are read from the stream itself when the source carries them (English first, 6+ languages on major titles), so subtitles keep working even when the external subtitle service is down. Poster fallback fixed (no more blank tiles) and title resolution fixed via Wikidata — titles such as Breaking Bad now resolve and play.",
+        "Oversized results on caption-rich titles are now size-budgeted for the app (no more failed resolves on big movies), and failed lookups report the real reason.",
+        "0.2.0-beta.2: First public beta of the Alpha Movies engine - three independent stream sources (Vidrock + Videasy + Stream Unity) behind one pipeline; every play returns multiple validated servers so a dead link no longer dead-ends. Posters now load via a cached image resolver; alternate-language audio sources are surfaced (labelled after English) and multi-audio streams show their track languages. Not the default movie source - install alongside Synthetiq Movies.",
+        "Owner-approved public beta for all-user testing; device-side certification and full playback QA are intentionally ongoing. Playback reports welcome in the Discord support channels."
+      ]
+    },
+    {
+      "file": "modules/MovieDB-0.1.0-beta.27.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Fast one-call movie & TV streams (Beta)",
+        "recommended": false,
+        "language": "Original audio / any-language subtitles",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/moviedb.png?v=20260922-1"
+      },
+      "changelog": [
+        "0.1.0-beta.27: Fixed a V9 app bug where the built-in Movy backup replaced MovieDB's own search and episode handlers, so titles opened Movy links and failed to play. The backup is now fully isolated and uses the fixed Movy 0.1.0-beta.5 subtitle logic.",
+        "0.1.0-beta.27: When moviedb.wiki is down, search, details and home now switch to TMDB after one 12 s check instead of hanging. Tested with the site offline: 21/21 sample titles played; English subtitles on 13/21 (was 5/21).",
+        "0.1.0-beta.26: Playback reliability — when the current player route returns nothing playable, an isolated backup resolver is tried (TMDB id; original audio only, never used for Dub).",
+        "0.1.0-beta.26: 20-title test (12 films + first episode of 8 series; playlist and first media segment must load): 20/20, up from 6/20. Exact-byte Flutter runtime passed. Physical-device acceptance not yet done.",
+        "0.1.0-beta.25: Owner-approved LIVE BETA, not full player/device certification. Updates the current player route and subtitle handling; captions arriving within the existing resolve deadline are retained, captionless cached results refresh, and fresh retries cannot be overwritten by older requests.",
+        "Local short-video and English-caption checks, allowing up to three attempts: development 39/42 video and 38/42 captions; separate holdout 9/10 for both. First-attempt caption success was 29/42 and 5/10. These are not first-open guarantees, full-length tests or verification of every language. The exact V9 Flutter runtime passed; full S2 and physical-device acceptance remain incomplete.",
+        "Source availability, subtitle timing and older public-app compatibility still need user testing. Report the title, episode and module version if a stream or subtitle fails. Previous packages remain available for rollback; no other movie modules changed in this release.",
+        "0.1.0-beta.15: Revived the catalogue and playback after the old source disappeared. Search, details, episodes and the home row fall back to TMDB, and streams come from the MoviesAPI/VidSpark provider with English subtitles; the original providers stay behind it as fallbacks. Verified on the exact bytes: release gate ALL_PASSED, TRON: Ares plays at 804p with a subtitle track.",
+        "0.1.0-beta.14: Quality labels for direct-file routes now show the REAL resolution, read from the file's own header (The Mentalist shows 1080p instead of a generic “Auto”; letterboxed titles show their true height, e.g. 816p). No extra network cost — the bytes were already fetched during validation.",
+        "0.1.0-beta.13: Streams are accepted in every format the source serves — direct MP4 and TS files now play exactly like HLS, with the format detected from the actual bytes instead of assumed. Fixes titles (e.g. The Mentalist) that played on the site but showed “no playable stream” in the app.",
+        "0.1.0-beta.12: Verified backup servers can start playback without waiting for a stalled primary; resolution and optional subtitle waits are bounded. Fresh retries bypass stale and failed cache entries, and obsolete requests cannot overwrite newer results. Invalid media responses and broken quality routes are skipped; headers and subtitles stay attached to their own route.",
+        "Quality labels follow available manifest dimensions, not invented qualities. Provider labels and availability can still be inaccurate. Automated decoder samples passed; not every advertised quality or physical-device workflow is certified.",
+        "0.1.0-beta.8: First public beta of the MovieDB engine (moviedb.wiki) - one-call playback resolve: a single request returns the adaptive HLS stream plus every subtitle language the source carries (English first; up to 150+ tracks on some titles). Two independent stream providers with automatic failover and seven per-source variants; every resolve is byte-validated and a background prefetch starts playback instantly. Movies and full seasons/episodes with real paginated discovery feeds. Not the default movie source - install alongside Synthetiq Movies.",
+        "Owner-approved public beta for all-user testing. Source-side notes: subtitle availability varies by title (some classics carry none) and can be momentarily flaky - the module retries automatically. Original audio; dubs are not labelled because the source does not carry them. Playback reports welcome in the Discord support channels."
+      ]
+    },
+    {
+      "file": "modules/CimaClub-1.2.0.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Arabic subtitled movies, series and anime",
+        "recommended": false,
+        "language": "Arabic (subtitled)",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/cimacub.png?v=20261005-1"
+      },
+      "changelog": [
+        "1.2.0: Fixes the episode failures reported on this source. The site repeats its players in a download section that can carry a mirror the server list omits - those extra mirrors are now used too, so episodes whose three listed servers were all deleted play again instead of reporting no link. No identity change.",
+        "1.1.0: Much faster home screen (the newest row and the three themed rows now load together instead of one after another: measured 8.4s -> 1.3s), plus verified server handling. Only the mirror family that can actually deliver video is offered: the site's DoodStream servers sit behind a bot wall, and its cybervynx servers were traced to playlists filled with ad images rather than video, so they are skipped instead of showing an option that cannot play. Source-side note: individual mirrors often go dead at the host - those episodes report honestly that no link is available rather than playing nothing.",
+        "1.0.0: First release of the CimaClub engine (w.cimacub.com) - Arabic subtitled movies, series and anime. The catalogue is read straight from the site's own WordPress API (search, newest-episode home rows and a paged feed), so titles and posters come from the source itself. Playback follows each episode's watch page to its MixDrop servers and resolves the player's signed mp4 url per play - those links expire in about four hours, so nothing is cached, and the mirror list cascades automatically until a live one answers. Not the default movie source; install alongside your others.",
+        "Owner-approved public release for all-user testing. Source-side notes: some mirror links are already dead at the host and get skipped automatically, and the alternative DoodStream servers sit behind a bot wall so they are not offered. Subtitles on this site are burned into the source video. Playback reports welcome in the Discord support channels."
+      ]
+    },
+    {
+      "file": "modules/Anime4up-1.0.0-beta.10.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Arabic Anime",
+        "recommended": false,
+        "language": "Arabic",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/anime4up.png?v=20261006-1"
+      },
+      "changelog": [
+        "1.0.0-beta.10: Fixes episodes that ended with no playable servers. The module read JSON responses through text(), and the app runtime returns an EMPTY text() for JSON (the parsed value is only exposed through json()) - so every Share4Max mirror list was lost, and only the HTML-based hosts could ever play. JSON is now read through json(); the Share4Max payload parser also accepts both payload shapes, and its phase is bounded to 9s so it cannot spend the whole episode budget.",
+        "1.0.0-beta.10: Identity assigned SP-VID-101-ANIME4UP (number 101; 100 belongs to Synthetiq-One in the video range - the signed pipeline rejects duplicates). Community module, first catalogue release.",
+        "1.0.0-beta.10: Verified on 6 live Share4Max shares (6/6 resolve after the fix, 0/6 before; avg 4.5s), 20/20 offline parser checks, 2,000 real episode URLs accepted. Community-built module, first catalogue release.",
+        "1.0.0-beta.8: Community build - Arabic anime catalogue from anime4up with Share4Max mirror resolution prioritised for direct playback."
+      ]
+    },
+    {
+      "file": "modules/Movy-0.1.0-beta.5.zip",
+      "presentation": {
+        "category": "Movies & TV",
+        "purpose": "Movies & TV (Beta)",
+        "recommended": false,
+        "language": "Original audio; source subtitles"
+      },
+      "changelog": [
+        "0.1.0-beta.5: Subtitles fixed. Many titles (e.g. Prison Break, Breaking Bad, Dune) showed no subtitles because the first servers asked carry none and real WebVTT files named \".m3u8\" were discarded. Those files are now checked and kept, and when the playing servers have no working English track the next servers are asked for subtitles only (bounded to about 3.5 s). Dead default English tracks are dropped and duplicate languages merged.",
+        "0.1.0-beta.5: Tested on the V9 app runtime: working English subtitles on 20/21 sample titles (was 6/21), every title still plays; timing spot-checked against the spoken audio at 0:25, 10:00 and 20:00.",
+        "0.1.0-beta.4: New Movy beta for movies and TV. Fresh provider links, source-supplied captions with corrected language labels, separate HLS/MP4 quality groups, real season/episode numbering, bounded requests and provider cooldowns. Availability and subtitle coverage vary; not full-film or physical-device certification."
+      ]
+    },
+    {
+      "file": "modules/FRAnime-1.1.0-beta.1.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French Anime",
+        "language": "French (VOSTFR / VF)",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/franime.png"
+      },
+      "changelog": [
+        "1.1.0-beta.1: New French anime source with about 2,500 series and films. VOSTFR (Japanese audio, French subtitles) and VF (French dub) are kept separate and never substituted for each other.",
+        "1.1.0-beta.1: Episodes keep the site's own numbering (One Piece runs 1-1180 across its arcs); half-episodes such as 1004.5 are listed under a Specials season.",
+        "1.1.0-beta.1: Tested before release on the V9 app runtime: 78/80 sampled episodes across 20 series played; spoken language matched the label on every sample; 2-minute in-player playback and offline playback of a downloaded episode passed. Some older episodes are unavailable where the site's own video was deleted."
+      ]
+    },
+    {
+      "file": "modules/DocumentaryArea-1.0.0-beta.1.zip",
+      "presentation": {
+        "category": "Documentaries",
+        "purpose": "Documentaries",
+        "language": "English",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/documentaryarea.png"
+      },
+      "changelog": [
+        "1.0.0-beta.1: New documentary source with about 2,800 free documentaries (history, war, nature, wildlife, space, science, biographies and more), SD or HD as the site serves it, with English subtitles where provided.",
+        "1.0.0-beta.1: Tested on the V9 app runtime: 15/15 sampled documentaries played with working English subtitles; 2-minute in-player playback passed; a full documentary downloaded completely; subtitle timing matched the audio."
+      ]
+    },
+    {
+      "file": "modules/AnimeWorld-1.0.0-beta.1.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "Italian Anime",
+        "language": "Italian (SUB ITA / ITA)",
+        "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/animeworld.png"
+      },
+      "changelog": [
+        "1.0.0-beta.1: New Italian anime source. SUB ITA (Japanese audio, Italian subtitles) and ITA (Italian dub) are combined into one series and never substituted for each other. English titles are searchable (e.g. Attack on Titan finds L'attacco dei Giganti).",
+        "1.0.0-beta.1: Tested on the V9 app runtime: 42/42 sampled sub and dub episodes across 11 series played; spoken language matched the label; 2-minute in-player playback and a full episode download passed."
+      ]
+    }
+  ]
+}

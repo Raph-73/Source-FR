@@ -1,0 +1,3712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex">
+    <meta name="csrf-token" content="">
+    <title>Zenix Player</title>
+    <link rel="preconnect" href="https://fluxora.sbs" crossorigin>
+    <link rel="preconnect" href="https://fluxora.sbs/api/hls-proxy.php" crossorigin>
+    <link rel="preconnect" href="https://stream.fluxora.sbs" crossorigin>
+    <link rel="dns-prefetch" href="//player.zxcstream.xyz">
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="icon" href="https://fluxora.sbs/static/favicon.ico" type="image/x-icon">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { width: 100%; height: 100%; overflow: hidden; background: #030304; }
+    </style>
+</head>
+<body>
+    
+<script defer src="/static/js/celyntor-reader-design.js?v=growth-20261018-r1"></script>
+<link rel="preload" as="image" href="https://image.tmdb.org/t/p/original/yBDxqDB29kpH9VojTytjGWBgmdJ.jpg">
+
+<link rel="stylesheet" id="fluxora-builder-film-style" href="/static/css/fluxora-builder-film-v2.css">
+<style>
+html #zx-integration-start .zx-gate__play-icon svg { color: #fff !important; }
+html #zx-integration-start .zx-gate__backdrop { filter: saturate(1); }
+html #zx-integration-start .zx-gate__txt--help[hidden] { display: none; }
+/* Neutral default. Only a reader's own theme can add its accent. */
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start .zx-gate__veil {
+  background: linear-gradient(90deg, #070707f5 0%, #0a0a0adc 40%, #08080860 78%),
+    linear-gradient(0deg, #050505eb, transparent 64%);
+}
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start .zx-gate__meta::before,
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start .zx-gate__txt--help {
+  color: #e5e5e5;
+}
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start .zx-gate__play {
+  background: var(--cn-accent, #111) !important;
+  color: var(--cn-text, #fff) !important;
+  border: 1px solid #ffffff45 !important;
+  border-radius: var(--cn-radius, 11px) !important;
+  box-shadow: 0 7px 20px #0008 !important;
+}
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start .zx-gate__play-icon,
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start .zx-gate__play svg {
+  color: var(--cn-text, #fff) !important;
+}
+html #zx-embed:not(.zx-embed--partner) #zx-integration-start:hover .zx-gate__play {
+  background: var(--cn-accent, #242424) !important;
+}
+</style>
+<div id="zx-embed" class="zx-embed zx-embed--revealed" data-ok="1" data-authorized="1" data-vf="1" data-vo="1" data-autostart="1">
+            <div class="zx-player is-playing" id="zx-player">
+                                                    <div class="zx-brand">ZENIX</div>
+            
+            <div id="zx-scan" class="zx-scan is-hidden">
+                <p class="zx-scan__msg" id="zx-scan-msg"></p>
+            </div>
+
+            
+            <div id="zx-gate" class="zx-gate is-hidden" aria-hidden="true"
+                 data-content-title="Fall 2 : Deadpoint"
+                 data-poster="https://image.tmdb.org/t/p/w600_and_h900_face/ckKAdEz49bJ10jCLbCYIzVHJGEu.jpg"
+                 data-backdrop="https://image.tmdb.org/t/p/original/yBDxqDB29kpH9VojTytjGWBgmdJ.jpg"
+                 data-logo="https://image.tmdb.org/t/p/w500/opPdGuLDf5QAlStEXozX9iQr6zG.png">
+                                <img class="zx-gate__backdrop" src="https://image.tmdb.org/t/p/original/yBDxqDB29kpH9VojTytjGWBgmdJ.jpg" alt="" aria-hidden="true" decoding="async">
+                                                <img class="zx-gate__poster" src="https://image.tmdb.org/t/p/w600_and_h900_face/ckKAdEz49bJ10jCLbCYIzVHJGEu.jpg" alt="" aria-hidden="true" decoding="async" loading="lazy">
+                                                <img class="zx-gate__logo" src="https://image.tmdb.org/t/p/w500/opPdGuLDf5QAlStEXozX9iQr6zG.png" alt="" aria-hidden="true" decoding="async" loading="lazy">
+                
+                <p class="zx-gate__title">Fall 2 : Deadpoint</p>                <button type="button" id="zx-gate-btn" class="zx-gate__play" aria-label="Réessayer">
+                    <svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                </button>
+                <p class="zx-gate__txt">Réessayer la lecture</p>
+            </div>
+
+            <div id="zx-frame-host" class="zx-frame-host">
+                                <iframe id="zx-frame" class="zx-frame" title="Zenix"
+                    allowfullscreen webkitallowfullscreen mozallowfullscreen
+                    loading="eager" fetchpriority="high"
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="about:blank"></iframe>
+                <div id="zx-preload" class="zx-preload" aria-live="polite">
+                    <div class="zx-preload__orb">
+                        <div class="zx-preload__ring"></div>
+                        <div class="zx-preload__core">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                    <div class="zx-preload__track"><span class="zx-preload__bar"></span></div>
+                    <p class="zx-preload__txt" id="zx-preload-msg">Connexion au flux…</p>
+                </div>
+                
+                <div class="zx-lang" id="zx-lang" role="tablist">
+                    <button type="button" class="zx-lang__btn is-on" data-lang="vf" >VF</button>
+                    <button type="button" class="zx-lang__btn " data-lang="vo" >VO</button>
+                </div>
+                <label class="zx-source-picker" for="zx-source-select">
+                    <span class="zx-source-caption">Source</span>
+                    <select id="zx-source-select" aria-label="Choisir la source vidéo">
+                                                    <option value="s4"  >S4 · BlinkFlux</option>
+                                                    <option value="s2"  disabled>S2 · Non référencé</option>
+                                                    <option value="s1" selected >S1</option>
+                                            </select>
+                </label>
+                <div id="zx-source-status" role="status" aria-live="polite" class="zx-source-status"></div>
+            </div>
+
+                        <div id="zx-promo" class="zx-promo is-dismissed" aria-live="polite">
+                <div class="zx-promo__card">
+                    <p class="zx-promo__kicker">Intégration gratuite</p>
+                    <p class="zx-promo__text">N'hésitez pas à utiliser le lecteur sur votre site de streaming&nbsp;:</p>
+                    <a href="https://fluxora.sbs/api#builder" target="_blank" rel="noopener noreferrer" class="zx-promo__link">https://fluxora.sbs/api#builder</a>
+                    <div class="zx-promo__timer" aria-hidden="true"><span id="zx-promo-count">5</span>s</div>
+                </div>
+            </div>
+            
+            <div id="zx-integration-block" class="zx-integration-block is-hidden" role="alert">
+                <div class="zx-integration-block__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                </div>
+                <h3 class="zx-integration-block__title">Intégration iframe invalide</h3>
+                <p class="zx-integration-block__msg" id="zx-integration-msg"></p>
+            </div>
+        </div>
+    </div>
+
+<style>
+.zx-v2-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: #08090c;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+.zx-v2-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.zx-v2-gate::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #06070b40, #06070bc0),
+              linear-gradient(180deg, #08090c20 20%, #08090ce8 100%);
+  pointer-events: none;
+}
+.zx-v2-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(8px, 3cqh, 18px);
+  width: min(100%, 660px);
+  max-height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(8px, 3cqh, 24px) 16px;
+  text-align: center;
+}
+.zx-v2-poster {
+  display: block;
+  width: auto;
+  height: clamp(0px, 34cqh, 200px);
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #ffffff28, 0 14px 40px #0009;
+}
+.zx-v2-content { min-width: 0; }
+.zx-v2-label {
+  color: #e4e4ed;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.zx-v2-card h1 {
+  margin: 6px 0 14px;
+  color: #fff;
+  font-size: clamp(18px, 7cqh, 42px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 3px 16px #000;
+}
+#zx-v2-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 20px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: #fff;
+  color: #111216;
+  box-shadow: 0 10px 28px #0006;
+  font: 750 14px/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+#zx-v2-open::before {
+  content: '';
+  width: 10px;
+  height: 12px;
+  flex: 0 0 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+#zx-v2-open:hover:enabled { background: #e8e9ef; transform: translateY(-1px); }
+#zx-v2-open:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+#zx-v2-open:disabled { opacity: .72; cursor: wait; }
+#zx-v2-copy, #zx-v2-status {
+  margin: 9px 0 0;
+  color: #dfdfe6;
+  font-size: 12px;
+  line-height: 1.4;
+  text-shadow: 0 1px 6px #000;
+}
+#zx-v2-status:empty { display: none; }
+@container (max-height: 300px) {
+  .zx-v2-card:has(.zx-v2-poster) {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    width: fit-content;
+    max-width: 100%;
+    text-align: start;
+  }
+  .zx-v2-poster { height: min(62cqh, 100px); max-width: 20cqw; }
+  .zx-v2-card h1 { margin-bottom: 8px; }
+  #zx-v2-open { padding-inline: 12px; font-size: 13px; }
+  #zx-v2-copy, #zx-v2-status { margin-top: 5px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #zx-v2-open { transition: none; }
+}
+.zx-embed--v2{--zx-accent:#67dce8;--zx-accent-dark:#3492c3;--zx-glow:#67dce840}
+.zx-embed--v2 .zx-lang{border-color:#67dce840}
+.zx-embed--pk-mobile #zx-gate {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.zx-mobile-tap {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  background: rgba(0,0,0,.72);
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.zx-mobile-tap.is-hidden { display: none !important; }
+.zx-mobile-tap__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--zx-accent), var(--zx-accent-dark));
+  box-shadow: 0 8px 28px var(--zx-glow);
+}
+.zx-mobile-tap__txt { font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.zx-embed--pk-mobile.zx-embed--external .zx-frame-host,
+.zx-embed--pk-mobile .zx-frame-host {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+.zx-source-picker {
+  z-index: 55;
+  pointer-events: auto !important;
+}
+.zx-lang {
+  z-index: 55;
+  pointer-events: auto !important;
+}
+
+.is-hidden { display: none !important; }
+.zx-embed { position: fixed; inset: 0; width: 100%; height: 100%; min-height: 0; color: #fff; --zx-accent: #fe0000; --zx-accent-dark: #c80000; --zx-glow: rgba(254,0,0,.45); }
+.zx-embed--partner { --zx-accent: #a855f7; --zx-accent-dark: #7c3aed; --zx-glow: rgba(168,85,247,.45); background: radial-gradient(ellipse at 50% 0%, #0f0f1a, #030304); }
+.zx-source-picker {position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:46;display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(20,16,28,.88);color:#fff;box-shadow:0 3px 15px rgba(0,0,0,.25);font-size:11px;backdrop-filter:blur(10px)}
+.zx-source-picker select {appearance:auto;min-height:32px;min-width:56px;background:transparent;color:#fff;border:0;border-radius:7px;font-weight:800;cursor:pointer;outline-offset:3px}
+.zx-source-picker option {background:#19151f;color:#fff}
+.zx-embed .zx-source-picker {border-color:#ffffff26;background:#111e;box-shadow:0 8px 28px #0006;font-family:system-ui,sans-serif;color-scheme:dark}
+.zx-embed .zx-source-picker.is-enhanced{padding:0;height:auto!important;border-radius:10px;display:block}
+.zx-source-picker.is-enhanced > .zx-source-caption,.zx-source-picker.is-enhanced > select{display:none!important}
+.zx-source-trigger{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;color:#eee;background:transparent;border:0;border-radius:9px;font:600 12px/1.4 system-ui,sans-serif;cursor:pointer;max-width:min(250px,70vw)}
+.zx-source-trigger:disabled{opacity:.65;cursor:default}.zx-source-trigger:hover:not(:disabled){background:#ffffff0c}.zx-source-trigger:focus-visible,.zx-source-option:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zx-source-trigger-caption{color:#a0a0a0;font-size:10px;font-weight:500}.zx-source-trigger-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zx-source-chevron{width:14px;height:14px;flex:none;transition:transform .15s}.zx-source-trigger[aria-expanded="true"] .zx-source-chevron{transform:rotate(180deg)}
+.zx-source-menu{position:absolute;right:0;top:calc(100% + 8px);width:max-content;min-width:100%;max-width:min(260px,80vw);max-height:min(280px,60vh);overflow:auto;box-sizing:border-box;padding:6px;border:1px solid #ffffff26;border-radius:12px;background:#111;box-shadow:0 16px 40px #0009;color:#eee}
+.zx-source-menu[hidden]{display:none!important}.zx-source-menu-title{display:block;padding:7px 9px;color:#888;font:600 9px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.zx-source-option{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;min-height:40px;text-align:left;padding:9px 10px;border:0;border-radius:7px;color:#c4c4c4;background:transparent;font:500 12px/1.4 system-ui,sans-serif;cursor:pointer}
+.zx-source-option:hover:not(:disabled){background:#ffffff12;color:white}.zx-source-option[aria-checked="true"]{background:#ffffff16;color:white}.zx-source-option:disabled{opacity:.35;cursor:not-allowed}.zx-source-check{width:14px;height:14px;flex:none}.zx-source-option[aria-checked="false"] .zx-source-check{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.zx-source-chevron{transition:none}}
+.zx-source-status {position:absolute;top:65px;right:12px;z-index:46;max-width:240px;background:rgba(0,0,0,.85);border-radius:8px;padding:8px 12px;font-size:12px;pointer-events:none}
+.zx-source-status:empty {display:none}
+.zx-source-caption {opacity:.7}
+.zx-player { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #000; }
+.zx-player.is-playing .zx-player__bg, .zx-player.is-playing .zx-player__shade, .zx-player.is-playing .zx-brand, .zx-player.is-playing .zx-badge-pro { opacity: 0; pointer-events: none; transition: opacity .45s; }
+.zx-player__bg { position: absolute; inset: 0; background-size: cover; background-position: center 22%; filter: blur(22px) brightness(.35); transform: scale(1.12); }
+.zx-player__shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 28%, color-mix(in srgb, var(--zx-accent) 16%, transparent), transparent 58%), linear-gradient(180deg, transparent, rgba(3,3,4,.95)); }
+.zx-brand { position: absolute; top: 14px; left: 14px; z-index: 20; font-size: 10px; font-weight: 900; letter-spacing: .32em; color: rgba(255,255,255,.22); pointer-events: none; transition: opacity .45s; }
+.zx-badge-pro { position: absolute; top: 12px; right: 88px; z-index: 20; background: linear-gradient(135deg, var(--zx-accent), var(--zx-accent-dark)); color: #fff; font-weight: 700; font-size: 10px; padding: 4px 8px; border-radius: 6px; box-shadow: 0 2px 8px var(--zx-glow); transition: opacity .45s; }
+
+.zx-preload { position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0,0,0,.78); pointer-events: none; }
+.zx-preload.is-hidden { display: none; }
+.zx-preload__orb { position: relative; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
+.zx-preload__ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,.12); border-top-color: var(--zx-accent, #e50914); border-right-color: rgba(255,106,0,.8); animation: zx-spin .65s linear infinite; }
+.zx-preload__core { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(145deg, var(--zx-accent, #e50914), var(--zx-accent-dark, #b30000)); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(254,0,0,.14), 0 8px 22px rgba(254,0,0,.35); animation: zx-preload-pulse 1.3s ease-in-out infinite; }
+.zx-preload__core svg { width: 22px; height: 22px; color: #fff; margin-left: 2px; }
+.zx-preload__track { width: min(200px, 58vw); height: 3px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+.zx-preload__bar { display: block; height: 100%; width: 42%; border-radius: 99px; background: linear-gradient(90deg, var(--zx-accent, #e50914), #ff6a00 60%, #fff); animation: zx-preload-shimmer .8s linear infinite; }
+.zx-preload__txt { margin: 0; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.82); letter-spacing: .04em; animation: zx-preload-text 1.4s ease-in-out infinite; }
+@keyframes zx-spin { to { transform: rotate(360deg); } }
+@keyframes zx-preload-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes zx-preload-shimmer { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+@keyframes zx-preload-text { 0%,100% { opacity: .78; } 50% { opacity: 1; } }
+
+.zx-frame-host { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: #000; width: 100%; height: 100%; }
+.zx-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; display: block; }
+.zx-lang { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); right: auto; top: auto; bottom: max(56px, calc(12px + env(safe-area-inset-bottom, 0px))); z-index: 30; display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+.zx-embed .zx-lang { left: max(12px, env(safe-area-inset-left, 0px)); right: auto; top: auto; bottom: max(56px, calc(12px + env(safe-area-inset-bottom, 0px))); }
+.zx-embed--partner .zx-lang { left: max(12px, env(safe-area-inset-left, 0px)); right: auto; top: auto; bottom: max(56px, calc(12px + env(safe-area-inset-bottom, 0px))); }
+.zx-lang__btn { border: 0; background: transparent; color: rgba(255,255,255,.55); font-size: 10px; font-weight: 800; letter-spacing: .1em; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.zx-lang__btn.is-on { background: linear-gradient(135deg, var(--zx-accent), var(--zx-accent-dark)); color: #fff; box-shadow: 0 4px 16px var(--zx-glow); }
+.zx-lang__btn:disabled { opacity: .35; cursor: not-allowed; }
+.zx-embed.zx-embed--s3 .zx-lang { display: none !important; }
+.zx-gate {
+  position: absolute; inset: 0; z-index: 40; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  overflow: hidden; isolation: isolate; color: #fff;
+  background: #050507;
+}
+.zx-gate__backdrop {
+  position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px);
+  object-fit: cover; filter: blur(18px) brightness(.42) saturate(.9);
+  opacity: .55; pointer-events: none; z-index: 0;
+}
+.zx-gate__poster, .zx-gate__logo { display: none; }
+.zx-gate__veil {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 65% at 50% 45%, rgba(5,5,7,.15) 0%, rgba(5,5,7,.62) 55%, rgba(5,5,7,.92) 100%),
+    linear-gradient(180deg, rgba(5,5,7,.45) 0%, rgba(5,5,7,.18) 40%, rgba(5,5,7,.82) 100%);
+}
+.zx-gate > :not(.zx-gate__backdrop):not(.zx-gate__veil):not(.zx-gate__poster):not(.zx-gate__logo):not(.zx-gate__panel) { position: relative; z-index: 2; }
+.zx-gate__play {
+  position: relative; width: 70px; height: 70px; border: 0; border-radius: 50%; cursor: pointer;
+  color: #fff; background: linear-gradient(145deg, var(--zx-accent), var(--zx-accent-dark));
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease, filter .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.zx-gate__play:hover { transform: scale(1.04); filter: brightness(1.06); }
+.zx-gate__title {
+  margin: 0; font-size: clamp(20px, 3.6vw, 32px); font-weight: 700;
+  letter-spacing: -.03em; line-height: 1.15; text-shadow: 0 2px 24px rgba(0,0,0,.75);
+}
+.zx-embed--partner .zx-gate__play { background: linear-gradient(135deg, #a855f7, #7c3aed); box-shadow: 0 8px 24px rgba(168,85,247,.35); }
+.zx-gate__txt { margin: 0; font-size: 13px; color: rgba(255,255,255,.72); max-width: 360px; line-height: 1.55; }
+#zx-integration-start.zx-gate {
+  cursor: pointer;
+  gap: 0;
+  background: #050507;
+  padding: 24px 18px max(22px, env(safe-area-inset-bottom, 0px));
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#zx-integration-start .zx-gate__backdrop {
+  inset: -2%; width: 104%; height: 104%;
+  filter: saturate(1.08) contrast(1.04);
+  opacity: 1; transform: scale(1.05);
+  animation: zx-content-ken 24s ease-in-out infinite alternate;
+}
+#zx-integration-start .zx-gate__veil {
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 42%, rgba(0,0,0,.05) 0%, rgba(0,0,0,.45) 48%, rgba(0,0,0,.82) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.18) 34%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.92) 100%);
+}
+#zx-integration-start .zx-gate__panel {
+  position: relative; z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(90%, 360px);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#zx-integration-start .zx-gate__poster {
+  display: block;
+  width: 132px; aspect-ratio: 2 / 3;
+  object-fit: cover; border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.14),
+    0 20px 48px rgba(0,0,0,.55);
+}
+#zx-integration-start .zx-gate__meta {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  min-width: 0; width: 100%; text-align: center;
+}
+#zx-integration-start .zx-gate__logo {
+  display: block; width: min(240px, 70vw); height: auto; max-height: 56px;
+  object-fit: contain; filter: drop-shadow(0 8px 22px rgba(0,0,0,.6));
+  margin: 0 auto;
+}
+#zx-integration-start.has-logo .zx-gate__title { display: none; }
+#zx-integration-start .zx-gate__kicker { display: none !important; }
+#zx-integration-start .zx-gate__title {
+  margin: 0;
+  font-size: clamp(24px, 4.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  max-width: 100%;
+  text-align: center;
+  text-shadow: 0 4px 28px rgba(0,0,0,.75);
+}
+#zx-integration-start .zx-gate__actions {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 100%;
+}
+#zx-integration-start .zx-gate__play,
+#zx-integration-start .zx-gate__play.zx-gate__play--cta,
+.zx-embed--partner #zx-integration-start .zx-gate__play,
+.zx-embed--external #zx-integration-start .zx-gate__play {
+  width: auto; min-width: 188px; height: 46px;
+  padding: 0 22px;
+  border-radius: 6px;
+  border: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff !important;
+  color: #141414 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.4);
+  backdrop-filter: none;
+  pointer-events: none;
+  animation: none;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+#zx-integration-start .zx-gate__play:hover,
+#zx-integration-start .zx-gate__play.zx-gate__play--cta:hover,
+#zx-integration-start.zx-gate:hover .zx-gate__play {
+  background: #f2f2f2 !important;
+  color: #141414 !important;
+  filter: none;
+  transform: scale(1.03);
+  box-shadow: 0 14px 34px rgba(0,0,0,.48);
+  animation: none;
+}
+#zx-integration-start .zx-gate__play:disabled {
+  opacity: .7; cursor: wait; transform: none;
+}
+#zx-integration-start .zx-gate__play-icon {
+  width: auto; height: auto; border-radius: 0;
+  background: transparent; color: #141414;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; box-shadow: none;
+}
+#zx-integration-start .zx-gate__play-icon svg,
+#zx-integration-start .zx-gate__play svg {
+  width: 18px; height: 18px; margin: 0; color: #141414; fill: currentColor;
+}
+#zx-integration-start .zx-gate__play-label {
+  font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1;
+}
+#zx-integration-start .zx-gate__txt--cta {
+  margin: 0; font-size: 12.5px; font-weight: 600;
+  color: rgba(255,255,255,.78); text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+#zx-integration-start .zx-gate__txt--help {
+  position: absolute; z-index: 2;
+  left: 50%; bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  margin: 0; width: min(90%, 400px);
+  text-align: center;
+  font-size: 11.5px; line-height: 1.45;
+  color: rgba(255,255,255,.48);
+  text-shadow: 0 1px 10px rgba(0,0,0,.75);
+}
+@keyframes zx-content-ken {
+  from { transform: scale(1.05) translate3d(0,0,0); }
+  to { transform: scale(1.11) translate3d(-1.2%, -.8%, 0); }
+}
+@media (max-width: 640px) {
+  #zx-integration-start .zx-gate__panel { width: min(100%, 300px); gap: 14px; }
+  #zx-integration-start .zx-gate__poster { width: 112px; }
+  #zx-integration-start .zx-gate__title { font-size: clamp(22px, 7vw, 30px); }
+  #zx-integration-start .zx-gate__play,
+  #zx-integration-start .zx-gate__play.zx-gate__play--cta { min-width: 172px; height: 44px; }
+  #zx-integration-start .zx-gate__logo { max-height: 44px; }
+}
+.zx-scan { position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(3,3,4,.88); backdrop-filter: blur(12px); }
+.zx-scan__msg { margin: 0; font-size: 12px; color: rgba(255,255,255,.5); min-height: 1.2em; }
+.zx-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; gap: 10px; }
+.zx-empty h2 { margin: 0; font-size: 17px; font-weight: 800; }
+.zx-empty p { margin: 0; font-size: 13px; color: rgba(255,255,255,.5); }
+.zx-empty__langs { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,.65); }
+.zx-empty__langs li { margin: 4px 0; }
+.zx-notice {
+    position: absolute;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: max(56px, calc(12px + env(safe-area-inset-bottom, 0px)));
+    width: min(calc(100% - 24px), 320px);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(18,16,28,.92);
+    border: 1px solid rgba(251,191,36,.35);
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    pointer-events: none;
+    contain: layout style paint;
+}
+.zx-notice strong { color: #fbbf24; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.zx-notice span { color: rgba(255,255,255,.72); }
+.zx-notice--info { border-color: rgba(96,165,250,.4); }
+.zx-notice--info strong { color: #93c5fd; }
+.zx-notice.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility .35s ease; }
+.zx-empty__icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(239,68,68,.12); border: 2px solid rgba(239,68,68,.28); color: #f87171; margin-bottom: 6px; }
+.zx-empty__tmdb { font-size: 12px; color: rgba(255,255,255,.38); font-variant-numeric: tabular-nums; }
+.zx-empty__langs .zx-ok { color: #4ade80; }
+.zx-empty__langs .zx-ko { color: #f87171; }
+.zx-empty--blocked code { color: #c4b5fd; font-size: 11px; }
+.zx-integration-block { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px; background: rgba(3,3,4,.94); backdrop-filter: blur(10px); }
+.zx-integration-block__icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(251,191,36,.12); border: 2px solid rgba(251,191,36,.35); color: #fbbf24; }
+.zx-integration-block__title { margin: 0; font-size: 16px; font-weight: 800; }
+.zx-integration-block__msg { margin: 0; font-size: 13px; color: rgba(255,255,255,.62); max-width: 340px; line-height: 1.5; }
+.zx-promo {
+    position: absolute;
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: min(calc(100% - 24px), 380px);
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .32s ease, transform .32s ease, visibility .32s;
+    contain: layout style paint;
+    isolation: isolate;
+}
+.zx-promo.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: none;
+}
+.zx-promo.is-dismissed {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+}
+.zx-promo__card { width: 100%; border-radius: 14px; padding: 14px 16px; background: linear-gradient(145deg, rgba(18,18,28,.94), rgba(8,8,14,.92)); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 28px rgba(0,0,0,.42); }
+.zx-promo__kicker { margin: 0 0 6px; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--zx-accent); }
+.zx-promo__text { margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.88); }
+.zx-promo__link { display: inline-block; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #fff; text-decoration: underline; word-break: break-all; pointer-events: auto; }
+.zx-promo__timer { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: rgba(255,255,255,.45); text-align: right; }
+.zx-embed--parent .zx-promo {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    width: min(calc(100% - 20px), 340px);
+}
+.zx-embed--partner .zx-gate__play svg { margin-left: 2px; }
+/* Site partenaire externe : pas de flash scan/promo avant lecture ; preload OK */
+.zx-embed--external .zx-scan { display: none !important; }
+.zx-embed--external .zx-frame-host {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.zx-embed--external.zx-embed--revealed .zx-frame-host,
+.zx-embed--external .zx-player.is-playing .zx-frame-host {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.zx-embed--external #zx-gate {
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 45;
+}
+.zx-embed--external .zx-gate__play {
+    box-shadow: 0 0 0 6px rgba(254,0,0,.25), 0 8px 28px rgba(0,0,0,.45);
+}
+.zx-embed--external .zx-player.is-playing .zx-player__bg,
+.zx-embed--external .zx-player.is-playing .zx-player__shade { opacity: 1; transition: none; }
+.zx-embed--external.zx-embed--revealed .zx-player.is-playing .zx-player__bg,
+.zx-embed--external.zx-embed--revealed .zx-player.is-playing .zx-player__shade { opacity: 0; transition: opacity 0.45s ease; }
+@supports (height: 100dvh) {
+  html, body, .zx-embed { height: 100dvh; max-height: 100dvh; }
+}
+.zx-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+.zx-frame-host {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 100%;
+  height: auto;
+  inset: unset;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.zx-lang { top: auto; bottom: max(56px, calc(12px + env(safe-area-inset-bottom, 0px))); }
+.zx-embed--mobile .zx-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  position: relative;
+  inset: unset;
+  width: 100%;
+  height: 100%;
+}
+.zx-embed--mobile .zx-frame-host {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 100%;
+  height: auto;
+  inset: unset;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.zx-embed--mobile .zx-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Intégré dans la fiche zenix.best : remplir l'iframe parent (comme /embed/zenix direct). */
+.zx-embed--parent {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+.zx-embed--parent .zx-player {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+.zx-embed--parent .zx-frame-host {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: unset !important;
+  flex-shrink: 1 !important;
+}
+.zx-embed--parent .zx-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.zx-embed--mobile .zx-lang { top: auto; right: auto; left: max(6px, env(safe-area-inset-left, 0px)); bottom: max(52px, calc(10px + env(safe-area-inset-bottom, 0px))); }
+.zx-embed--mobile.zx-embed--partner .zx-lang { left: max(6px, env(safe-area-inset-left, 0px)); right: auto; top: auto; bottom: max(52px, calc(10px + env(safe-area-inset-bottom, 0px))); }
+@media (max-width: 768px) {
+  .zx-lang { top: auto; right: auto; left: max(8px, env(safe-area-inset-left, 0px)); bottom: max(52px, calc(10px + env(safe-area-inset-bottom, 0px))); }
+  .zx-embed--partner .zx-lang { left: max(8px, env(safe-area-inset-left, 0px)); right: auto; top: auto; bottom: max(52px, calc(10px + env(safe-area-inset-bottom, 0px))); }
+}
+@media (max-width: 640px) {
+  /* VF/VO sits on the control bar row (bottom-left), not the top corner. */
+  .zx-embed .zx-lang {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    right: auto !important;
+    top: auto !important;
+    bottom: max(52px, calc(10px + env(safe-area-inset-bottom, 0px)));
+    width: max-content;
+    max-width: calc(100% - 136px);
+    height: 36px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+  }
+  .zx-embed .zx-lang__btn { min-width: 40px; height: 28px; padding: 0 10px; font: 800 12px/28px system-ui, sans-serif; letter-spacing: .02em; }
+  .zx-embed .zx-source-picker { top: max(8px, env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); height: 36px; box-sizing: border-box; padding: 3px 8px; font-family: system-ui, sans-serif; }
+  .zx-embed .zx-source-picker select { font-family: inherit; max-width: 76px; }
+  /* La promo doit rester lisible sans masquer le lecteur sur téléphone. */
+  .zx-promo,
+  .zx-embed--parent .zx-promo {
+    left: max(8px, env(safe-area-inset-left, 0px));
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    width: min(calc(100% - 16px), 280px);
+  }
+  .zx-promo__card { border-radius: 10px; padding: 8px 10px; }
+  .zx-promo__kicker { margin-bottom: 3px; font-size: 8px; letter-spacing: .13em; }
+  .zx-promo__text { margin-bottom: 4px; font-size: 10px; line-height: 1.3; }
+  .zx-promo__link { margin-bottom: 4px; font-size: 9px; line-height: 1.2; }
+  .zx-promo__timer { font-size: 9px; letter-spacing: .08em; }
+}
+</style>
+<style>
+/* S4's official player owns the controls at the bottom. */
+.zx-embed.zx-embed--s4 .zx-lang {
+  top: max(12px, env(safe-area-inset-top, 0px)) !important;
+  bottom: auto !important;
+  width: max-content;
+}
+@media (max-width: 640px) {
+  .zx-embed.zx-embed--s4 .zx-lang { top: max(8px, env(safe-area-inset-top, 0px)) !important; }
+}
+/* Outer overlays follow the video's idle state, for every PK and no-PK theme. */
+.zx-embed .zx-lang,.zx-embed .zx-source-picker,.zx-embed #zx-vo-fullscreen {
+  transition: opacity .2s ease, visibility .2s ease;
+}
+.zx-embed.zx-ui-idle .zx-lang,.zx-embed.zx-ui-idle .zx-source-picker,.zx-embed.zx-ui-idle #zx-vo-fullscreen {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+@media(prefers-reduced-motion:reduce) {
+  .zx-embed .zx-lang,.zx-embed .zx-source-picker,.zx-embed #zx-vo-fullscreen { transition: none; }
+}
+</style>
+<link rel="stylesheet" href="/static/css/player-loading.css?v=20261010-1">
+<script defer src="/static/js/pk-source-menu.js?v=20261010-2"></script>
+<script defer src="/static/js/reader-overlay-idle.js?v=20261012-2"></script>
+<script defer src="/static/js/fluxora-lang-bridge-20261104-r2.js"></script>
+    <script>
+// Shared by every public/partner wrapper. Content identity excludes stream URL,
+// source, language and PK so a fresh signed URL cannot lose the watch position.
+(function (host) {
+    'use strict';
+    const STORE = 'zenix:playback:v1';
+    const TTL = 90 * 24 * 60 * 60 * 1000;
+    function key(meta) {
+        if (!meta || !Number.isInteger(Number(meta.tmdb)) || Number(meta.tmdb) <= 0) return null;
+        const kind = meta.type === 'movie' ? 'movie' : ['tv','anime'].includes(meta.type) ? 'tv' : null;
+        if (!kind) return null;
+        if (kind === 'movie') return kind + ':' + Number(meta.tmdb);
+        const season = Number(meta.season), episode = Number(meta.episode);
+        if (!Number.isInteger(season) || season < 0 || !Number.isInteger(episode) || episode < 1) return null;
+        return kind + ':' + Number(meta.tmdb) + ':' + season + ':' + episode;
+    }
+    function valid(item, now) {
+        return item && typeof item.key === 'string' && Number.isFinite(item.position)
+            && item.position >= 0 && Number.isFinite(item.duration) && item.duration > 1 && item.duration <= 86400
+            && item.position <= item.duration && Number.isFinite(item.updatedAt)
+            && item.updatedAt <= now + 60000 && now - item.updatedAt < TTL;
+    }
+    function create(options) {
+        options = options || {};
+        const clock = options.now || Date.now;
+        let memory = [];
+        function storage() {
+            try { return options.storage === undefined ? host.localStorage : options.storage; } catch (_) { return null; }
+        }
+        function all() {
+            let list = memory;
+            try {
+                const raw = storage()?.getItem(STORE);
+                if (raw) { const data = JSON.parse(raw); if (data.version === 1 && Array.isArray(data.items)) list = data.items; }
+            } catch (_) {}
+            return list.filter(item => valid(item, clock())).sort((a,b) => b.updatedAt - a.updatedAt);
+        }
+        return {
+            read(meta) { const id = key(meta); return id ? all().find(item => item.key === id) || null : null; },
+            write(meta, position, duration, completed) {
+                const id = key(meta);
+                const item = {key:id, position:completed ? 0 : Number(position), duration:Number(duration), completed:!!completed, updatedAt:clock()};
+                if (!id || !valid(item, clock())) return null;
+                memory = [item, ...all().filter(old => old.key !== id)].slice(0,120);
+                try { storage()?.setItem(STORE, JSON.stringify({version:1,items:memory})); } catch (_) {}
+                return item;
+            }
+        };
+    }
+    function s3Sample(data) {
+        if (!data || data.heiwa !== 'time' || typeof data.position !== 'number' || typeof data.duration !== 'number'
+            || !Number.isFinite(data.position) || !Number.isFinite(data.duration)
+            || data.position < 0 || data.duration <= 1 || data.duration > 86400 || data.position > data.duration) return null;
+        return {position:data.position,duration:data.duration};
+    }
+    host.ZenixPlaybackProgress = {create,key,s3Sample};
+})(window);
+</script>
+<script>
+(function () {
+    const root = document.getElementById('zx-embed');
+    if (!root) return;
+    // Only the real HTTPS Zenix parent may drive this Fluxora reader's gate.
+    const WATCH_PARENT_ORIGIN = (function () {
+        try {
+            const u = new URL(document.referrer);
+            if (u.protocol === 'https:' && !u.port
+                && ['zenix.best', 'www.zenix.best', 'zenix.rest', 'www.zenix.rest'].includes(u.hostname)) return u.origin;
+        } catch (_) {}
+        return window.location.origin;
+    })();
+
+    if (root.dataset.ok !== '1') {
+        if (window.parent !== window && WATCH_PARENT_ORIGIN !== window.location.origin
+            && new URLSearchParams(window.location.search).get('parent_gate') === '1') {
+            window.parent.postMessage({type:'zenix-reader-feedback',message:'Contenu non disponible',retry:true}, WATCH_PARENT_ORIGIN);
+        }
+        return;
+    }
+
+    const EMBED_MOBILE = new URLSearchParams(window.location.search).get('embed_mobile') === '1';
+    const PARENT_GATE_EARLY = new URLSearchParams(window.location.search).get('parent_gate') === '1';
+    const IS_MOBILE = EMBED_MOBILE || /iPhone|iPad|iPod|Android|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '')
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (PARENT_GATE_EARLY) root.classList.add('zx-embed--parent');
+
+    const SID = "ZeA5rjiyCtwjEbIbKOviysS4dW7HL41S";
+    const SMARTLINK = "https:\/\/fluxora.sbs\/go\/smartlink?source=embed";
+    let smartlinkOpeningCount = 0;
+    function nextSmartlinkUrl() {
+        if (!SMARTLINK) return '';
+        const url = new URL(SMARTLINK, window.location.href);
+        url.searchParams.set('slot', String((smartlinkOpeningCount % 3) + 1));
+        smartlinkOpeningCount++;
+        return url.href;
+    }
+    const CSRF = document.querySelector('meta[name="csrf-token"]')?.content || '';
+    const HAS_VF = root.dataset.vf === '1';
+    const HAS_VO = root.dataset.vo === '1';
+    const ALLOWED_PARENTS = ["*"];
+    const IN_IFRAME = window.self !== window.top;
+    const INITIAL_PLAY = null;
+    const INITIAL_SOURCE_STREAMS = [];
+    const INITIAL_SOURCE_CHOICES = [{"id":"s4","label":"S4 \u00b7 BlinkFlux","available":null,"selectable":true,"availability_confirmed":false,"status":"unknown"},{"id":"s2","label":"S2 \u00b7 Non r\u00e9f\u00e9renc\u00e9","available":false,"selectable":false,"availability_confirmed":false,"status":"not_indexed"},{"id":"s1","label":"S1","available":true,"selectable":true,"availability_confirmed":true,"status":"available"}];
+    const DEFER_PLAY = false;
+    const AUTO_START = true;
+    const PARTNER = false;
+    const V2 = false;
+    // Never mount a media document in a third-party iframe until a real
+    // user gesture has successfully opened its required partner window.
+    const COMMON_GATE = true;
+    const TURNSTILE_KEY = "0x4AAAAAADAM-kpqntxYPQx1";
+    let integrationStartValidated = COMMON_GATE ? false : (!IN_IFRAME || !SMARTLINK || V2);
+    const readerFrequencyUrl="https:\/\/fluxora.sbs\/go\/partner-v2?sid=ZeA5rjiyCtwjEbIbKOviysS4dW7HL41S\u0026token=97068a55d51cb43af4147f51115d951745fe8cd3002d483aa526a502b7095f10.1794397967";
+    let readerFrequencyRequired=1;
+    let readerFrequencyOpened=0;
+    let v2Locked = false;
+    const MOBILE_PARTNER = PARTNER && IS_MOBILE;
+    if (MOBILE_PARTNER) root.classList.add('zx-embed--pk-mobile');
+    if ((EMBED_MOBILE || IS_MOBILE) && !PARENT_GATE_EARLY) root.classList.add('zx-embed--mobile');
+
+    const gate = document.getElementById('zx-gate');
+    const gateBtn = document.getElementById('zx-gate-btn');
+    const frameHost = document.getElementById('zx-frame-host');
+    const frame = document.getElementById('zx-frame');
+    const scanMsg = document.getElementById('zx-scan-msg');
+    const playerEl = document.getElementById('zx-player');
+    const langBtns = document.querySelectorAll('.zx-lang__btn');
+    const preloadEl = document.getElementById('zx-preload');
+    const mobileTapBtn = document.getElementById('zx-mobile-tap');
+    const sourceSelect = document.getElementById('zx-source-select');
+    let sourceChoices = INITIAL_PLAY && INITIAL_PLAY.sources || INITIAL_SOURCE_CHOICES || [];
+    // A sole pending source is still the playback selection, not proof of
+    // availability. The server keeps catalogue verification and admission.
+    const SOURCE_ORDER = ['s2', 's4', 's1', 's3'];
+    function sourceUsable(choice) {
+        return choice && choice.available !== false && choice.selectable !== false;
+    }
+    function preferredSource(choices) {
+        const ordered = SOURCE_ORDER.map(id => choices.find(choice => choice.id === id)).filter(sourceUsable);
+        return ordered.find(choice => choice.available === true)
+            || ordered.find(choice => choice.id !== 's4');
+    }
+    function adFreeSource(id = selectedSource) {
+        return id === 's3' || id === 's4';
+    }
+    let blinkChoice = sourceChoices.find(choice => choice.id === 's4');
+    let selectedSource = preferredSource(sourceChoices)?.id || INITIAL_PLAY?.source || '';
+    let startSourcePending = false;
+    const PROGRESS_META = {"tmdb":1101412,"type":"movie","season":1,"episode":1};
+    let nextEpisodeUI = null;
+    function updateNextEpisode(position, duration, ended) {
+        if (nextEpisodeUI) nextEpisodeUI.update(position, duration, ended);
+    }
+    const S3_SITE_KEY = "pk_s4ewZOyyKVwTkTiv";
+    const progressStore = window.ZenixPlaybackProgress.create();
+    let savedProgress = progressStore.read(PROGRESS_META);
+    let sourceResumeTime = savedProgress && !savedProgress.completed ? savedProgress.position : 0;
+    let playbackCheckpoint = sourceResumeTime;
+    let progressDuration = savedProgress ? savedProgress.duration : 0;
+    let progressSavedAt = 0;
+    let s3ResumeAttempts = 0;
+    let s3ResumeAttemptAt = 0;
+    let s3EpisodeMatches = true;
+    let resumeRestoreCleanup = null;
+    let sourceChangePending = false;
+    let mobilePartnerTapInFlight = false;
+
+    function commitProgress(position, duration, force, completed) {
+        if (!completed && sourceResumeTime > 0) return;
+        if (!force && Date.now() - progressSavedAt < 5000) return;
+        const record = progressStore.write(PROGRESS_META, position, duration, completed);
+        if (!record) return;
+        savedProgress = record;
+        progressDuration = record.duration;
+        progressSavedAt = Date.now();
+    }
+    window.zxGetSavedProgress = function () {
+        if (!savedProgress) return null;
+        return {...savedProgress,position:sourceResumeTime > 0 ? sourceResumeTime : savedProgress.position};
+    };
+    function flushPlaybackProgress() {
+        if (currentProvider === 'heiwa') {
+            if (s3EpisodeMatches && !savedProgress?.completed
+                && (!savedProgress || Math.abs(savedProgress.position - playbackCheckpoint) > 0.05)) {
+                commitProgress(playbackCheckpoint, progressDuration, true, false);
+            }
+            return;
+        }
+        try {
+            const video = frame.contentDocument && frame.contentDocument.querySelector('video');
+            if (video && video.readyState >= 2 && !video.seeking) {
+                if (video.ended && savedProgress?.completed) return;
+                // A long-paused tab must not replace a newer position from an
+                // actively watched tab merely because the old tab is closing.
+                if (video.paused && savedProgress && video.ended === savedProgress.completed
+                    && Math.abs(Number(video.currentTime) - savedProgress.position) < 0.05) return;
+                commitProgress(Number(video.currentTime), Number(video.duration), true, video.ended);
+            }
+        } catch (_) {}
+    }
+    window.addEventListener('pagehide', flushPlaybackProgress);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') flushPlaybackProgress();
+    });
+
+    function onS3ProgressMessage(event) {
+        if (currentProvider !== 'heiwa' || !frame || event.source !== frame.contentWindow
+            || event.origin !== 'https://heiwastream.fr' || !event.data || typeof event.data !== 'object') return false;
+        const data = event.data;
+        if (data.heiwa === 'episode') {
+            s3EpisodeMatches = PROGRESS_META.type === 'movie' ||
+                (data.season === Number(PROGRESS_META.season) && data.episode === Number(PROGRESS_META.episode));
+            return true;
+        }
+        if (!s3EpisodeMatches) return true;
+        if (data.heiwa === 'ended') {
+            updateNextEpisode(playbackCheckpoint,progressDuration,true);
+            diagnosticEvent('ended',playbackCheckpoint);
+            sourceResumeTime = 0;
+            playbackCheckpoint = 0;
+            commitProgress(0, progressDuration, true, true);
+            return true;
+        }
+        if (data.heiwa === 'pause') { diagnosticEvent('pause',playbackCheckpoint); flushPlaybackProgress(); return true; }
+        const sample = window.ZenixPlaybackProgress.s3Sample(data);
+        if (!sample) return true;
+        progressDuration = sample.duration;
+        updateNextEpisode(sample.position,sample.duration,false);
+        if (sourceResumeTime > 0) {
+            const target = Math.min(sourceResumeTime, sample.duration - 0.25);
+            if (sample.position < target - 1 || sample.position > target + 8) {
+                if (s3ResumeAttempts < 6 && Date.now() - s3ResumeAttemptAt >= 1000) {
+                    s3ResumeAttempts++;
+                    s3ResumeAttemptAt = Date.now();
+                    frame.contentWindow.postMessage({heiwa:'seek',position:target}, 'https://heiwastream.fr');
+                }
+                return true;
+            }
+            sourceResumeTime = 0;
+            frame.dataset.zxResumeState = 'restored';
+        }
+        playbackCheckpoint = sample.position;
+        diagnosticEvent('progress',sample.position);
+        commitProgress(sample.position, sample.duration, false, false);
+        return true;
+    }
+
+    // Keep the checkpoint in the wrapper, which survives a child-frame reload.
+    // A new child at 0:00 must never overwrite an outstanding recovery position.
+    function captureRecoveryPosition() {
+        if (sourceResumeTime > 0) return sourceResumeTime;
+        flushPlaybackProgress();
+        try {
+            const video = frame.contentDocument && frame.contentDocument.querySelector('video');
+            if (video?.ended) { playbackCheckpoint = 0; return 0; }
+            const position = video && Number(video.currentTime);
+            if (Number.isFinite(position) && position > 0.2) playbackCheckpoint = position;
+        } catch (_) {}
+        sourceResumeTime = playbackCheckpoint > 0.2 ? playbackCheckpoint : 0;
+        return sourceResumeTime;
+    }
+
+    window.zxGetRecoveryPosition = function () { return sourceResumeTime; };
+
+    const diagnosticParent = (function () {
+        if (new URLSearchParams(location.search).get('diagnostic') !== '1') return null;
+        try { const u = new URL(document.referrer); return ['https://celyntor.xyz','https://seekosint.online'].includes(u.origin) ? u.origin : null; } catch (_) { return null; }
+    })();
+    function diagnosticEvent(event, position) {
+        if (!diagnosticParent) return;
+        try { window.parent.postMessage({type:'zenix-reader-diagnostic',event:event,position:Number.isFinite(position)?position:0,source:String(currentProvider||selectedSource||'unknown')},diagnosticParent); } catch (_) {}
+    }
+    const diagnosticVideos = new WeakSet();
+    function bindDiagnosticVideo(video) {
+        if (!diagnosticParent || !video || diagnosticVideos.has(video)) return;
+        diagnosticVideos.add(video);let last=0;
+        for (const event of ['playing','waiting','stalled','pause','ended','error','loadedmetadata','timeupdate']) video.addEventListener(event,function(){
+            if (event==='timeupdate' && (video.paused || video.seeking || Date.now()-last<4000)) return;
+            if (event==='timeupdate') last=Date.now();
+            diagnosticEvent(event==='timeupdate'?'progress':event==='loadedmetadata'?'loaded':event,Number(video.currentTime)||0);
+        });
+    }
+    function bindRecoveryPosition(video) {
+        if (!video) return;
+        bindDiagnosticVideo(video);
+        if (resumeRestoreCleanup) resumeRestoreCleanup();
+        const generation = streamGeneration;
+        let timer = null;
+        let stopped = false;
+        let seeks = 0;
+        let progressPosition = null;
+        const startedAt = Date.now();
+        const events = ['loadedmetadata', 'durationchange', 'canplay', 'seeked', 'timeupdate', 'pause', 'ended'];
+        const current = function () {
+            if (stopped || generation !== streamGeneration) return false;
+            try { return frame.contentDocument === video.ownerDocument; } catch (_) { return false; }
+        };
+        const check = function (event) {
+            if (timer) { clearTimeout(timer); timer = null; }
+            if (!current()) return;
+            const position = Number(video.currentTime) || 0;
+            updateNextEpisode(position,Number(video.duration),!!video.ended);
+            if (video.ended) {
+                sourceResumeTime = 0;
+                playbackCheckpoint = 0;
+                commitProgress(0, Number(video.duration), true, true);
+                return;
+            }
+            if (sourceResumeTime <= 0) {
+                if (video.readyState >= 2 && Number.isFinite(position)
+                    && (position > 0.2 || (event && event.type === 'seeked'))) {
+                    playbackCheckpoint = position;
+                    commitProgress(position, Number(video.duration), !!event && ['pause','seeked'].includes(event.type), false);
+                }
+                return;
+            }
+            let ceiling = Number.isFinite(video.duration) && video.duration > 1 ? video.duration - 0.25 : 0;
+            // A partially buffered HLS range is NOT the end of the film.
+            // Wait for the VOD duration rather than clamping to the first fragment.
+            if (ceiling > 0) {
+                const target = Math.min(sourceResumeTime, ceiling);
+                const atTarget = position >= target - 0.75 && position <= target + 8;
+                if (atTarget && !video.seeking && !video.paused && video.readyState >= 2
+                    && event && event.type === 'timeupdate') {
+                    if (progressPosition !== null && position > progressPosition + 0.1) {
+                        playbackCheckpoint = position;
+                        sourceResumeTime = 0;
+                        frame.dataset.zxResumeState = 'restored';
+                        commitProgress(position, Number(video.duration), true, false);
+                        return;
+                    }
+                    progressPosition = position;
+                } else if (!atTarget) {
+                    progressPosition = null;
+                    // Do not jump to a saved minute before the first image.
+                    // That seek aborts the opening segments and S2 stays black.
+                    if (video.readyState >= 2 && position > 0.3 && position < target - 1
+                        && !video.seeking && seeks < 2) {
+                        try { video.currentTime = target; seeks++; } catch (_) {}
+                    }
+                }
+            }
+            // Bound work, not the saved position. A later media event or another
+            // source recovery can still resume, even after a slow 45-second load.
+            if (Date.now() - startedAt < 45000) timer = setTimeout(check, 500);
+            else frame.dataset.zxResumeState = 'pending';
+        };
+        events.forEach(function (name) { video.addEventListener(name, check); });
+        const cleanup = function () {
+            stopped = true;
+            if (timer) clearTimeout(timer);
+            events.forEach(function (name) { video.removeEventListener(name, check); });
+        };
+        resumeRestoreCleanup = cleanup;
+        if (sourceResumeTime > 0) frame.dataset.zxResumeState = 'pending';
+        check();
+    }
+
+    function hideMobilePartnerTap() {
+        if (mobileTapBtn) mobileTapBtn.classList.add('is-hidden');
+    }
+
+    function showMobilePartnerTap() {
+        if (!MOBILE_PARTNER || playbackStarted || currentProvider==='babyanime') return;
+        show(frameHost);
+        revealPartnerStream();
+        if (mobileTapBtn) mobileTapBtn.classList.remove('is-hidden');
+    }
+
+    function onMobilePartnerTap(e) {
+        controlAdGesture(e,true);
+        if (e && e.cancelable) e.preventDefault();
+        // iOS dispatches touchstart followed by click. Keep the one real
+        // gesture, without accidentally launching the player twice.
+        if (playbackStarted || mobilePartnerTapInFlight) return;
+        mobilePartnerTapInFlight = true;
+        setTimeout(function () { mobilePartnerTapInFlight = false; }, 750);
+        mobilePartnerRecoveryCount = 0;
+        hideMobilePartnerTap();
+        userPlayGesture = true;
+        partnerPlayCommitted = true;
+        playIntent = true;
+        preloadOnly = false;
+        parentPlayPending = false;
+        hide(gate);
+        hidePreload();
+        requestPlayback();
+        kickInnerFromUserGesture();
+        startInnerOnce();
+        scheduleMobilePlayRetry();
+    }
+
+    // Do not start or hide a touch target on touchstart: Safari activation is
+    // granted at touchend, and hiding it early can discard that final event.
+    function bindReaderStartGesture(element, handler) {
+        if(!element)return;
+        let start=null,lastTouch=0;
+        element.addEventListener('touchstart',function(e){
+            const t=e.touches&&e.touches[0];
+            start=t&&e.touches.length===1?{x:t.clientX,y:t.clientY,at:Date.now()}:null;
+        },{passive:true});
+        element.addEventListener('touchcancel',function(){start=null;},{passive:true});
+        element.addEventListener('touchend',function(e){
+            const point=start;start=null;
+            const t=e.changedTouches&&e.changedTouches[0];
+            if(!point||!t||e.changedTouches.length!==1||Date.now()-point.at>700
+                ||Math.abs(t.clientX-point.x)>14||Math.abs(t.clientY-point.y)>14)return;
+            lastTouch=Date.now();
+            handler(e);
+            if(e.cancelable)e.preventDefault();
+        },{passive:false});
+        element.addEventListener('click',function(e){
+            if(lastTouch&&Date.now()-lastTouch<800)return;
+            handler(e);
+        });
+    }
+    bindReaderStartGesture(mobileTapBtn,onMobilePartnerTap);
+
+    function armMobilePartnerAutoplayFallback() {
+        // Safari can refuse a programmatic play in the PK even when this embed
+        // is opened directly on zenix.best.  In both cases, expose one genuine
+        // touch target rather than retrying synthetic play calls forever.
+        if (!MOBILE_PARTNER || currentProvider==='babyanime') return;
+        showMobilePartnerTap();
+        [4500, 9000].forEach(function (ms) {
+            setTimeout(function () {
+                if (!playbackStarted && playIntent) showMobilePartnerTap();
+            }, ms);
+        });
+    }
+
+    function syncSources(data) {
+        root.classList.toggle('zx-embed--s3',data.provider==='heiwa'||data.source==='s3');
+        root.classList.toggle('zx-embed--s4',data.provider==='blinkflux'||data.source==='s4');
+        if (Array.isArray(data.sources)) {
+            blinkChoice = data.sources.find(choice => choice.id === 's4') || blinkChoice;
+            sourceChoices = data.sources.filter(choice => choice.id !== 's4');
+            if (blinkChoice && (data.lang || lang) === 'vf') sourceChoices.push(blinkChoice);
+        }
+        selectedSource = data.source || ({s1:'s1', s2:'s2', heiwa:'s3', direct:'fallback', fastflux:'fallback', direct2:'s2', zenix4kvo:'vo',babyanime:'anime'}[data.provider]) || selectedSource;
+        if (!selectedSource) selectedSource = preferredSource(sourceChoices)?.id || '';
+        if (!sourceSelect) return;
+        sourceSelect.replaceChildren();
+        const ordered = [...sourceChoices].sort((a, b) =>
+            (SOURCE_ORDER.indexOf(a.id) + 1 || 5) - (SOURCE_ORDER.indexOf(b.id) + 1 || 5));
+        ordered.forEach(function (choice) {
+            const option = document.createElement('option');
+            option.value = choice.id;
+            option.textContent = choice.label;
+            option.selected = choice.id === selectedSource;
+            option.disabled = choice.available === false || choice.selectable === false;
+            sourceSelect.appendChild(option);
+        });
+        sourceSelect.disabled = sourceChangePending
+            || sourceChoices.filter(function (c) { return c.available !== false && c.selectable !== false; }).length < 2;
+    }
+
+    function preparedInitialSource(id) {
+        const prepared = INITIAL_SOURCE_STREAMS && INITIAL_SOURCE_STREAMS[id];
+        if (!prepared || typeof prepared.stream_url !== 'string' || prepared.stream_url === '') return null;
+        return {
+            ok: true,
+            stream_url: prepared.stream_url,
+            provider: prepared.provider || ({ fallback: 'direct', s1: 's1', s2: 's2', s3: 'heiwa',anime:'babyanime' }[id] || ''),
+            source: id,
+            lang: lang,
+            sources: sourceChoices
+        };
+    }
+
+    async function chooseSource(id, automatic, fresh) {
+        if (sourceChangePending) return false;
+        if (!sourceChoices.some(c => c.id === id && c.available !== false && c.selectable !== false)) {
+            if (!automatic && sourceSelect) sourceSelect.value = selectedSource || sourceSelect.value;
+            return false;
+        }
+        if (MOBILE_PARTNER && !automatic) mobilePartnerRecoveryCount = 0;
+        const prevSource = selectedSource;
+        const prevProvider = currentProvider;
+        // S1 is resolved server-side from a short-lived Dofuz gateway marker.
+        // A postMessage swap only gives the inner HLS player that marker, not the
+        // resolved gateway URL. Reload the trusted iframe instead so WatchController
+        // mints the real S1 URL; this works identically for public and PK embeds.
+        const canHotSwapS1 = false;
+
+        if (canHotSwapS1) {
+            sourceChangePending = true;
+            if (sourceSelect) sourceSelect.disabled = true;
+            sourceResumeTime = 0;
+            clearStartupTimer();
+            playIntent = true;
+            preloadOnly = false;
+            parentPlayPending = false;
+            userPlayGesture = true;
+            playbackStarted = false;
+            hide(gate);
+            show(frameHost);
+            showPreload();
+            try {
+                const data = await apiPlay({ source: id });
+                if (!data.ok || !data.stream_url) {
+                    if (data && data.error === 'unavailable') {
+                        showUnavailable();
+                        return false;
+                    }
+                showRetryGate(data.error==='warming_timeout'?'La vérification prend trop de temps. Réessayez ou choisissez une autre source.':'Cette source est indisponible. Choisissez une autre source en haut.', true);
+                    if (sourceSelect) sourceSelect.value = prevSource || sourceSelect.value;
+                    return false;
+                }
+                syncSources(data);
+                selectedSource = id;
+                currentProvider = data.provider || 's1';
+                unlocked = true;
+                requestPlayback();
+                try {
+                    frame.contentWindow.postMessage(
+                        { type: 'zenix-switch-source', url: resolveStreamUrl(data.stream_url) },
+                        window.location.origin
+                    );
+                } catch (eSw) {}
+                kickInnerFromUserGesture();
+                startInnerOnce();
+                scheduleLangPlaybackBurst();
+                setTimeout(hidePreload, 600);
+                return true;
+            } finally {
+                sourceChangePending = false;
+                if (sourceSelect) {
+                    sourceSelect.disabled = sourceChoices.filter(function (c) { return c.available !== false; }).length < 2;
+                }
+            }
+        }
+
+        sourceChangePending = true;
+        if (sourceSelect) sourceSelect.disabled = true;
+        // A fallback must preserve the actual viewing position too.  The old
+        // S2 -> S1 special case deliberately reset this to zero, which made a
+        // visible “resume at 9 min” label restart the new reader at 0:00.
+        captureRecoveryPosition();
+        clearStartupTimer();
+        resetPlayCache(!automatic);
+        const generation = streamGeneration;
+        softStopInnerFrame();
+        playbackStarted = false;
+        frameReadyFired = false;
+        warmupDone = false;
+        launching = false;
+        usedInitialPlay = true;
+        preloadOnly = false;
+        parentPlayPending = false;
+        userPlayGesture = !automatic || userPlayGesture;
+        playIntent = true;
+        selectedSource = id;
+        frame.src = 'about:blank';
+        hide(gate);
+        show(frameHost);
+        showPreload();
+        try {
+            // PK mobile receives session-bound S1/S2 URLs with the initial
+            // shell. Safari can switch reader without a fragile second POST.
+            const data = (!fresh && preparedInitialSource(id)) || await apiPlay({source:id, stick:true});
+            if (generation !== streamGeneration) return false;
+            if (!data.ok || !data.stream_url) {
+                if (data && data.error === 'unavailable') {
+                    showUnavailable();
+                    return false;
+                }
+                showRetryGate(data.error==='warming_timeout'?'La vérification prend trop de temps. Réessayez ou choisissez une autre source.':'Cette source est indisponible. Choisissez une autre source en haut.', true);
+                // Keep S3 selected after an S3 switch failure so the menu does
+                // not silently snap back to S2 while the gate just unlocked.
+                if (id !== 's3') {
+                    if (sourceSelect) sourceSelect.value = prevSource || sourceSelect.value;
+                    selectedSource = prevSource;
+                } else if (sourceSelect) {
+                    sourceSelect.value = 's3';
+                }
+                return false;
+            }
+            syncSources(data);
+            unlocked = true;
+            requestPlayback();
+            loadStream(data, {forceReload:true});
+            startInnerOnce();
+            return true;
+        } finally {
+            sourceChangePending = false;
+            if (sourceSelect) {
+                sourceSelect.disabled = sourceChoices.filter(function (c) { return c.available !== false; }).length < 2;
+            }
+        }
+    }
+    if (sourceSelect) sourceSelect.addEventListener('change', function () {
+        chooseSource(sourceSelect.value, false).catch(function () {
+            showRetryGate('Connexion interrompue. Réessayez la source.', true);
+        });
+    });
+
+    function show(el) {
+        if (el === gate && el) ['display', 'opacity', 'visibility', 'pointer-events'].forEach(function (prop) { el.style.removeProperty(prop); });
+        el?.classList.remove('is-hidden');
+    }
+    function hide(el) {
+        if (el === gate && el) ['display', 'opacity', 'visibility'].forEach(function (prop) { el.style.removeProperty(prop); });
+        el?.classList.add('is-hidden');
+    }
+    function showPreload() { show(preloadEl); }
+    function hidePreload() { hide(preloadEl); }
+
+    let lang = "vf";
+    // Fullscreen is provided by the video player's own controls.
+    const voHas4k = false;
+    let unlocked = !!(INITIAL_PLAY && INITIAL_PLAY.ok && INITIAL_PLAY.stream_url);
+    let launching = false;
+    let playbackStarted = false;
+    let parentPlayHandled = false;
+    let frameReadyFired = false;
+    let warmupDone = false;
+    let voAdShown = false;
+    let usedInitialPlay = false;
+    let currentProvider = '';
+    let animeReaderReady = false;
+    let preloadOnly = false;
+    let parentPlayPending = false;
+    let parentUnlockInFlight = false;
+    let partnerPlayCommitted = AUTO_START;
+    let userPlayGesture = AUTO_START;
+    let frameStartRetries = 0;
+    let playIntent = AUTO_START;
+    let startupTimer = null;
+    let retryRequired = false;
+    let fallbackAttempted = false;
+    let fallbackInflight = null;
+    let streamGeneration = 0;
+    let sameSourceRetryCount = 0;
+    let sameSourceRetryTimer = null;
+    // The partner player already retries an HLS connection locally. Rebuilding
+    // nested mobile iframes after every reported failure caused a loop.
+    let mobilePartnerRecoveryCount = 0;
+
+    function clearStartupTimer() {
+        if (startupTimer) clearTimeout(startupTimer);
+        startupTimer = null;
+    }
+
+    function clearSameSourceRetry() {
+        if (sameSourceRetryTimer) clearTimeout(sameSourceRetryTimer);
+        sameSourceRetryTimer = null;
+        sameSourceRetryCount = 0;
+    }
+
+    // A cold upstream may throw an HLS error while its one shared warm-up is
+    // still running. Retry the same selected reader first; never silently
+    // switch S1 and S2 because of a cold start.
+    function retrySameSourceWhileWarming() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        if (!playIntent || playbackStarted || sameSourceRetryTimer) return;
+        if (MOBILE_PARTNER && mobilePartnerRecoveryCount >= 1) {
+            // The child has exhausted its own recovery and one fresh URL has
+            // also been tried. Stop automatic churn; retain a clear retry.
+            clearStartupTimer();
+            clearSameSourceRetry();
+            playIntent = false;
+            launching = false;
+            hidePreload();
+            showMobilePartnerTap();
+            return;
+        }
+        if (MOBILE_PARTNER) mobilePartnerRecoveryCount++;
+        const delays = [1200, 3000, 6000, 10000];
+        if (sameSourceRetryCount >= delays.length) {
+            showRetryGate('Le flux ne répond toujours pas. Réessayez dans un instant.', true);
+            return;
+        }
+        const delay = delays[sameSourceRetryCount++];
+        showPreload();
+        show(frameHost);
+        sameSourceRetryTimer = setTimeout(async function () {
+            sameSourceRetryTimer = null;
+            if (!playIntent || playbackStarted) return;
+            const generation = streamGeneration;
+            // PK mobile already has session-bound player shells. Reuse that
+            // shell first: forceReload adds a unique iframe URL so the server
+            // mints a brand-new HLS token instead of Safari replaying an
+            // expired one. Falling back to the async API remains for normal
+            // embeds and for sources that were not prepared initially.
+            const data = preparedInitialSource(selectedSource) || await apiPlay(selectedSource ? { source: selectedSource } : {});
+            if (generation !== streamGeneration || playbackStarted) return;
+            if (data && data.ok && data.stream_url) {
+                unlocked = true;
+                loadStream(data, { forceReload: true });
+                startInnerOnce();
+                return;
+            }
+            if (data?.error === 'unavailable') {
+                showUnavailable();
+                return;
+            }
+            if (data?.error === 'warming_timeout') {
+                showRetryGate('La vérification prend trop de temps. Réessayez ou choisissez une autre source.', true);
+                return;
+            }
+            retrySameSourceWhileWarming();
+        }, delay);
+    }
+
+    function requestPlayback() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') { playIntent = true; clearStartupTimer(); return; }
+        playIntent = true;
+        if (gate) gate.style.removeProperty('background');
+        parentPlayPending = false;
+        preloadOnly = false;
+        if (startupTimer || playbackStarted || (currentProvider==='babyanime' && animeReaderReady)) return;
+        // Large Omega fMP4 titles can have 15 Mb/s, 10-second fragments. On a
+        // normal mobile connection the first video+audio fragments may need
+        // more than 18 seconds even though the stream is healthy. Do not stop
+        // the child player just before its first decoded frame.
+        // Omega's first proxied video+audio fragments can take more than 18s
+        // on a cold mobile connection. Keep the loading state instead of
+        // declaring a healthy stream dead or silently switching provider.
+        const firstDeadline = MOBILE_PARTNER ? 45000 : 30000;
+        startupTimer = setTimeout(function () {
+            startupTimer = null;
+            if (playbackStarted) return;
+            recoverReaderFailure();
+        }, firstDeadline);
+    }
+
+    function canTryFastfluxFallback() {
+        // The backend fallback keeps the dedicated partner player, so mobile
+        // playback can safely recover even when no alternate appears in the menu.
+        return !IS_MOBILE && !fallbackAttempted && playIntent;
+    }
+
+    // S2 is preferred, but a source failure must never leave mobile or a
+    // partner iframe stranded on a retry screen while S1 is available.
+    // fallbackAttempted limits this to one provider switch and prevents loops.
+    function canTryAlternateSource() {
+        return !fallbackAttempted && playIntent
+            && sourceChoices.some(function (choice) {
+                return choice.id !== 's4' && choice.id !== selectedSource && choice.available !== false && choice.selectable !== false;
+            });
+    }
+
+    function showRetryGate(message, reload) {
+        clearStartupTimer();
+        playIntent = false;
+        launching = false;
+        gateTapArmed = false;
+        userPlayGesture = false;
+        partnerPlayCommitted = false;
+        retryRequired = !!reload;
+        hidePreload();
+        hide(frameHost);
+        if (gate) {
+            ['display', 'opacity', 'visibility'].forEach(function (prop) { gate.style.removeProperty(prop); });
+            const label = gate.querySelector('.zx-gate__txt');
+            if (label) label.textContent = message;
+            if (gateBtn) gateBtn.setAttribute('aria-label', 'Réessayer la lecture');
+            gate.style.background = 'rgba(0,0,0,.96)';
+            show(gate);
+        }
+        updateParentPlayLabel(message, true);
+        try { frame.contentWindow.postMessage({ type: reload ? 'zenix-stop' : 'zenix-pause' }, window.location.origin); } catch (e) {}
+    }
+
+    function updateParentPlayLabel(message, retry) {
+        // Older cached content pages keep a mobile button above this iframe.
+        // Keep its feedback in sync; its existing click calls our public hook.
+        if (!ZENIX_PARENT_HANDSHAKE || !IN_IFRAME) return;
+        try { window.parent.postMessage({type:'zenix-reader-feedback',message:message,retry:!!retry}, WATCH_PARENT_ORIGIN); } catch (_) {}
+        try {
+            const parentDoc = window.parent.document;
+            if (parentDoc.getElementById('video-iframe') !== window.frameElement) return;
+            if (retry) {
+                const loader = parentDoc.querySelector('#zx-watch-root .zenix-boot-loader');
+                if (loader) loader.style.display = 'none';
+            }
+            const button = parentDoc.getElementById('iframe-mobile-playgate');
+            if (!button) return;
+            const text = button.querySelector('span:last-child');
+            if (text) text.textContent = message;
+            button.setAttribute('aria-label', retry ? 'Réessayer la lecture' : 'Lancer la lecture');
+        } catch (e) {}
+    }
+
+    function isZenixParentReferrer() {
+        try {
+            const ref = document.referrer || '';
+            if (!ref) return false;
+            return isZenixHost(new URL(ref).hostname);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function needsZenixParentHandshake() {
+        if (!DEFER_PLAY && !PARENT_GATE_EARLY) return false;
+        if (PARENT_GATE_EARLY && isZenixParentReferrer()) return true;
+        if (!IN_IFRAME) return false;
+        try {
+            return isZenixHost(window.parent.location.hostname);
+        } catch (e) {
+            return isZenixParentReferrer();
+        }
+    }
+
+    const ZENIX_PARENT_HANDSHAKE = needsZenixParentHandshake();
+    function isExternalPartnerEmbed() {
+        return IN_IFRAME && !ZENIX_PARENT_HANDSHAKE;
+    }
+    if (isExternalPartnerEmbed()) {
+        root.classList.add('zx-embed--external');
+        root.classList.add('zx-embed--revealed');
+        if (MOBILE_PARTNER) root.classList.add('zx-embed--pk-mobile');
+    }
+    hide(gate);
+    hideMobilePartnerTap();
+    if (lang === 'vf' && !HAS_VF && HAS_VO) {
+        lang = 'vo';
+        langBtns.forEach(function (b) { b.classList.toggle('is-on', (b.dataset.lang || '') === lang); });
+        document.querySelector('.zx-notice')?.classList.add('is-hidden');
+        showLangFallbackToast('VF indisponible — lecture en VO');
+        try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('lang', 'vo');
+            history.replaceState(null, '', u.pathname + u.search);
+        } catch (e) {}
+    } else if (lang === 'vo' && !HAS_VO && HAS_VF) {
+        lang = 'vf';
+        langBtns.forEach(function (b) { b.classList.toggle('is-on', (b.dataset.lang || '') === lang); });
+        document.querySelector('.zx-notice')?.classList.add('is-hidden');
+        showLangFallbackToast('VO indisponible — lecture en VF');
+        try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('lang', 'vf');
+            history.replaceState(null, '', u.pathname + u.search);
+        } catch (e) {}
+    }
+    document.querySelectorAll('.zx-notice--info').forEach(function (el) {
+        setTimeout(function () { el.classList.add('is-hidden'); }, 4500);
+    });
+    let promoShown = false;
+    let promoTimer = null;
+    let cachedStreamUrl = '';
+    let playInflight = null;
+    let streamInflight = null;
+    let partnerPreloadStarted = false;
+
+    function zenixWarmOnce(tmdb, type, season, episode) {
+        try {
+            tmdb = String(tmdb || '').trim();
+            if (!tmdb || tmdb === '0') return;
+            type = (type || 'movie') === 'tv' ? 'tv' : 'movie';
+            season = String(season || '1');
+            episode = String(episode || '1');
+            var key = 'zenix_warm:' + type + ':' + tmdb + ':' + season + ':' + episode;
+            var now = Date.now();
+            var last = parseInt(sessionStorage.getItem(key) || '0', 10);
+            if (last && (now - last) < 90000) return;
+            sessionStorage.setItem(key, String(now));
+            var q = 'tmdb=' + encodeURIComponent(tmdb)
+                + '&type=' + encodeURIComponent(type)
+                + '&season=' + encodeURIComponent(season)
+                + '&episode=' + encodeURIComponent(episode);
+            fetch('/api/embed-player/warm?' + q, { credentials: 'same-origin', priority: 'high' }).catch(function () {});
+        } catch (e) {}
+    }
+
+    (function warmEmbedSources() {
+        try {
+            const q = new URLSearchParams(window.location.search);
+            const tmdb = q.get('tmdb') || q.get('id');
+            if (!tmdb) return;
+            zenixWarmOnce(tmdb, q.get('type') || 'movie', q.get('season') || '1', q.get('episode') || '1');
+            if (PARENT_GATE || DEFER_PLAY) {
+                setTimeout(function () {
+                    try { sessionStorage.removeItem('zenix_warm:' + (q.get('type') || 'movie') + ':' + tmdb + ':' + (q.get('season') || '1') + ':' + (q.get('episode') || '1')); } catch (eR) {}
+                    zenixWarmOnce(tmdb, q.get('type') || 'movie', q.get('season') || '1', q.get('episode') || '1');
+                }, 800);
+            }
+            // INITIAL_PLAY is already assigned to the iframe by the server.
+            // A document prefetch of its one-time URL cannot be reused reliably
+            // and causes a second player-shell navigation.
+            prefetchPlayPipeline();
+        } catch (e) {}
+    })();
+
+    let sourceWaitMessage = '';
+    (function cyclePreloadMsg() {
+        var el = document.getElementById('zx-preload-msg');
+        if (!el) return;
+        var msgs = ['Connexion au flux…', 'Chargement de la vidéo…', 'Optimisation du buffer…', 'Presque prêt…'];
+        var i = 0;
+        setInterval(function () {
+            if (playbackStarted || !preloadEl || preloadEl.classList.contains('is-hidden')) return;
+            i = (i + 1) % msgs.length;
+            el.textContent = sourceWaitMessage || msgs[i];
+        }, 2200);
+    })();
+
+    function withEmbedMobile(url) {
+        if (!url) return url;
+        if (!EMBED_MOBILE && !IS_MOBILE) return url;
+        try {
+            const u = new URL(url, window.location.origin);
+            if(u.origin!==window.location.origin)return u.href;
+            u.searchParams.set('embed_mobile', '1');
+            return u.pathname + u.search;
+        } catch (e) {
+            return url + (url.indexOf('?') > -1 ? '&' : '?') + 'embed_mobile=1';
+        }
+    }
+
+    function normalizeStreamUrl(url) {
+        if (!url) return '';
+        try {
+            const u = new URL(url, window.location.origin);
+            u.searchParams.delete('_zx');
+            return u.href;
+        } catch (e) {
+            return String(url).replace(/([?&])_zx=\d+/g, '$1').replace(/[?&]$/, '');
+        }
+    }
+
+    function prefetchDocument(url) {
+        if (!url) return;
+        try {
+            const link = document.createElement('link');
+            link.rel = 'prefetch';
+            link.href = url;
+            document.head.appendChild(link);
+        } catch (e) {}
+    }
+
+    function checkIntegration() {
+        if (!IN_IFRAME) return null;
+        try {
+            const fr = window.frameElement;
+            if (fr && fr.hasAttribute('sandbox')) {
+                const sb = fr.sandbox;
+                const missing = [];
+                if (!sb.contains('allow-scripts')) missing.push('allow-scripts');
+                if (!sb.contains('allow-same-origin')) missing.push('allow-same-origin');
+                if (!sb.contains('allow-popups')) missing.push('allow-popups');
+                if (!sb.contains('allow-popups-to-escape-sandbox')) missing.push('allow-popups-to-escape-sandbox');
+                if (missing.length) return { code: 'sandbox', missing: missing };
+            }
+        } catch (e) {}
+        if (Array.isArray(ALLOWED_PARENTS) && ALLOWED_PARENTS.length && !ALLOWED_PARENTS.includes('*')) {
+            const ref = document.referrer || '';
+            if (ref) {
+                try {
+                    const host = new URL(ref).hostname.toLowerCase();
+                    if (!ALLOWED_PARENTS.includes(host)) return { code: 'origin', host: host };
+                } catch (e) {}
+            }
+        }
+        return null;
+    }
+
+    function showIntegrationBlock(issue) {
+        const block = document.getElementById('zx-integration-block');
+        const msg = document.getElementById('zx-integration-msg');
+        if (!block || !msg) return;
+        const heading=block.querySelector('.zx-integration-block__title');
+        if(heading)heading.textContent=issue.code==='popup-blocked'?'Ouverture publicitaire refusée':'Intégration iframe à corriger';
+        if (issue.code === 'sandbox') {
+            msg.textContent = 'Intégration du lecteur à corriger : permissions manquantes (' + issue.missing.join(', ') + '). Le propriétaire du site doit autoriser les fenêtres partenaires dans son iframe.';
+        } else if (issue.code === 'popup-blocked') {
+            msg.textContent = 'La fenêtre n’a pas pu être ouverte. Cela peut venir du navigateur, d’une extension ou des permissions du site. Autorisez les fenêtres du lecteur, puis réessayez.';
+        } else if (issue.code === 'origin') {
+            msg.textContent = 'Ce domaine (' + issue.host + ') n\'est pas autorisé à intégrer ce lecteur.';
+        } else {
+            msg.textContent = 'Intégration non autorisée.';
+        }
+        block.classList.remove('is-hidden');
+        gate?.classList.add('is-hidden');
+        frameHost?.classList.add('is-hidden');
+    }
+
+    let integrationIssue = checkIntegration();
+    if (integrationIssue) showIntegrationBlock(integrationIssue);
+    function blockPopupIntegration() {
+        integrationIssue = {code:'popup-blocked'};
+        try { frame.contentWindow.document.querySelectorAll('video,audio').forEach(function(media){media.pause();}); } catch(_) {}
+        if (frame) frame.removeAttribute('src');
+        showIntegrationBlock(integrationIssue);
+        const block=document.getElementById('zx-integration-block');
+        if(block && !block.querySelector('.zx-gate__backdrop')) {
+            const backdrop=gate && gate.querySelector('.zx-gate__backdrop');
+            if(backdrop){block.prepend(backdrop.cloneNode(true));block.style.isolation='isolate';block.style.overflow='hidden';block.style.background='rgba(3,3,4,.68)';}
+        }
+        if(block && !block.querySelector('[data-integration-retry]')) {
+            const retry=document.createElement('button');retry.type='button';retry.dataset.integrationRetry='1';
+            retry.textContent='Réessayer le lecteur';retry.style.cssText='margin-top:12px;padding:13px 22px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:linear-gradient(145deg,var(--zx-accent,#a855f7),var(--zx-accent-dark,#7c3aed));color:#fff;cursor:pointer;font:600 13px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.3)';
+            retry.onclick=function(){location.reload();};block.appendChild(retry);
+        }
+    }
+
+    function isZenixHost(host) {
+        host = String(host || '').toLowerCase();
+        return host === 'zenix.rest' || host === 'www.zenix.rest' || host === 'zenix.best' || host.endsWith('.zenix.best');
+    }
+
+    const PARENT_GATE = new URLSearchParams(window.location.search).get('parent_gate') === '1';
+
+    function isEmbeddedOnZenix() {
+        if (ZENIX_PARENT_HANDSHAKE) return true;
+        if (!IN_IFRAME) return false;
+        try {
+            return isZenixHost(window.parent.location.hostname);
+        } catch (e) {
+            return isZenixParentReferrer();
+        }
+    }
+
+    function shouldShowPromo() {
+        if (PARTNER || promoShown) return false;
+        return true;
+    }
+
+    function dismissPromo() {
+        const promo = document.getElementById('zx-promo');
+        if (!promo || promo.classList.contains('is-dismissed')) return;
+        promo.classList.remove('is-visible', 'is-leaving');
+        promo.classList.add('is-dismissed');
+    }
+
+    function showPromoOnce() {
+        if (!shouldShowPromo()) return;
+        const promo = document.getElementById('zx-promo');
+        const countEl = document.getElementById('zx-promo-count');
+        if (!promo) return;
+        promoShown = true;
+        let left = 5;
+        if (countEl) countEl.textContent = String(left);
+        promo.classList.remove('is-leaving', 'is-dismissed');
+        requestAnimationFrame(function () { promo.classList.add('is-visible'); });
+        if (promoTimer) clearInterval(promoTimer);
+        promoTimer = setInterval(function () {
+            left -= 1;
+            if (countEl) countEl.textContent = String(Math.max(0, left));
+            if (left <= 0) {
+                clearInterval(promoTimer);
+                promoTimer = null;
+                dismissPromo();
+            }
+        }, 1000);
+    }
+
+    const READER_GROWTH_SETTINGS={"enabled":false,"id":""};
+    let readerGrowthGroup='baseline';
+    if(READER_GROWTH_SETTINGS.enabled){try{const key='fluxora:cadence-cohort:'+READER_GROWTH_SETTINGS.id;let stored=localStorage.getItem(key);if(!['A','B'].includes(stored)){stored=crypto.getRandomValues(new Uint8Array(1))[0]<128?'A':'B';localStorage.setItem(key,stored);}readerGrowthGroup=stored;}catch(_){readerGrowthGroup='baseline';}}
+    const READER_CLICK_AD_COOLDOWN_MS = readerGrowthGroup==='B'?240000:120000;
+    function reportReaderGrowth(event){try{fetch('/api/embed-player/play?reader_action=growth_event',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({sid:SID,id:crypto.randomUUID(),event:event,group:readerGrowthGroup,destination:new URL(SMARTLINK,location.href).pathname})}).catch(function(){});}catch(_){}}
+    const readerAdStorageKey='fluxora:reader-ad:v1:'+new URL(SMARTLINK||window.location.href,window.location.href).pathname;
+    let readerClickAdAt = null;
+    try { const saved=Number(sessionStorage.getItem(readerAdStorageKey));if(saved>0&&saved<=Date.now()&&Date.now()-saved<READER_CLICK_AD_COOLDOWN_MS)readerClickAdAt=saved; }catch(_){}
+    function rememberReaderAd(){readerClickAdAt=Date.now();try{sessionStorage.setItem(readerAdStorageKey,String(readerClickAdAt));}catch(_){}}
+    function openReaderClickAd(event, gestureWindow) {
+        if (COMMON_GATE || !event || !event.isTrusted || !['click','touchend','keydown'].includes(event.type) || !SMARTLINK) return false;
+        if ((V2 && v2Locked) || adFreeSource() || ['heiwa','blinkflux'].includes(currentProvider)) return false;
+        if (readerClickAdAt !== null && Date.now() - readerClickAdAt < READER_CLICK_AD_COOLDOWN_MS) return false;
+        reportReaderGrowth('attempt');const opened=openAd(nextSmartlinkUrl(), gestureWindow || window, true);reportReaderGrowth(opened?'opened':'blocked');return opened;
+    }
+    function openAd(url, gestureWindow, readerControl) {
+        if (COMMON_GATE || (V2 && !readerControl) || adFreeSource() || ['heiwa','blinkflux'].includes(currentProvider)) return false;
+        if (!url || String(url).trim() === '') return false;
+        if(gestureWindow){
+            // A control must open from the document receiving the trusted
+            // gesture. Never treat a synthetic anchor click as proof that a
+            // blocked popup opened, and never reset the counter on failure.
+            try{
+                const w=gestureWindow.open(url,'_blank');
+                if(!w){blockPopupIntegration();return false;}
+                try{w.opener=null;}catch(_){}
+                rememberReaderAd();
+                return true;
+            }catch(_){blockPopupIntegration();return false;}
+        }
+        try {
+            // On iPhone/iPad a popup must be allocated synchronously in the
+            // touch handler.  Navigating that blank tab immediately avoids
+            // Safari treating the Smartlink as an unsolicited popup.
+            const w = window.open('', '_blank');
+            if (w) {
+                try { w.opener = null; } catch (e) {}
+                try { w.location.replace(url); } catch (e) { w.location.href = url; }
+                rememberReaderAd();
+                return true;
+            }
+        } catch (e) {}
+        // A synthetic anchor cannot prove that a popup opened. Do not count
+        // it or continue playback after an actual trusted attempt failed.
+        if(navigator.userActivation && navigator.userActivation.isActive)blockPopupIntegration();
+        return false;
+    }
+
+    if (PROGRESS_META.type==='tv') {
+        const button=document.createElement('button');button.type='button';button.textContent='Épisode suivant →';
+        button.style.cssText='display:none;position:absolute;bottom:90px;right:16px;z-index:20;background:#111;color:#f4f6fb;border:1px solid #445066;border-radius:10px;padding:11px 15px;font:600 12px system-ui;cursor:pointer';
+        button.hidden=true;button.setAttribute('aria-label','Lire l’épisode suivant');playerEl.appendChild(button);
+        let inflight=false,navigated=false,autoAttempted=false,unavailable=false;
+        let nextData=null,nextRequest=null,prefetchAttempted=false,sessionExpired=false;
+        let builderOwnsNext=false;
+        window.addEventListener('message',function(event){
+            if(event.source!==window.parent||event.origin!==location.origin||event.data?.type!=='zenix-builder-next-owner')return;
+            try{const parentUrl=new URL(document.referrer);if(parentUrl.origin===location.origin&&parentUrl.pathname==='/api')builderOwnsNext=true;}catch(_){}
+        });
+        const prepareNext=function(){
+            if(nextData)return Promise.resolve(nextData);if(nextRequest)return nextRequest;
+            nextRequest=(async function(){
+                for(let attempt=0;attempt<2;attempt++){
+                    try{const response=await fetch('/api/embed-player/availability?reader_action=next_episode&sid='+encodeURIComponent(SID),{credentials:'same-origin',signal:AbortSignal.timeout(20000)});
+                        if(!response.ok){const error=new Error('HTTP '+response.status);error.status=response.status;throw error;}
+                        const data=await response.json();if(data.available!==true&&data.available!==false)throw new Error('Réponse invalide');nextData=data;return data;
+                    }catch(error){if(attempt===1||(error.status&&error.status<500&&error.status!==429))throw error;await new Promise(resolve=>setTimeout(resolve,1000));}
+                }
+            })().finally(function(){nextRequest=null;});return nextRequest;
+        };
+        const visible=function(show){button.hidden=!show;button.style.display=show?'block':'none';};
+        const advance=async function(){
+            if(inflight||navigated||unavailable)return;inflight=true;visible(true);button.disabled=true;button.textContent='Épisode suivant…';
+            try {
+                const data=await prepareNext();
+                if(!data.available){unavailable=true;button.textContent='Fin de saison ou épisode non diffusé';return;}
+                if(String(data.tmdb)!==String(PROGRESS_META.tmdb)||!Number.isInteger(data.season)||!Number.isInteger(data.episode)||data.season!==Number(PROGRESS_META.season)||data.episode!==Number(PROGRESS_META.episode)+1||! /^[A-Za-z0-9]{32}$/.test(data.sid||''))throw new Error();
+                const url=new URL(location.href);url.searchParams.set('season',String(data.season));url.searchParams.set('episode',String(data.episode));url.searchParams.set('sid',data.sid);for(const parameter of ['preload','parent_gate','defer_play','source','poster'])url.searchParams.delete(parameter);url.searchParams.set('autoplay','1');
+                navigated=true;reportReaderGrowth('next_episode');window.parent.postMessage({type:'zenix-next-episode',tmdb:data.tmdb,season:data.season,episode:data.episode,sid:data.sid},'*');
+                if(!builderOwnsNext)location.assign(url.href);
+            }catch(error){sessionExpired=error.status===403;button.textContent=sessionExpired?'Session expirée · recharger le lecteur':'Connexion indisponible · réessayer';button.disabled=false;}finally{inflight=false;}
+        };
+        nextEpisodeUI={update:function(position,duration,ended){
+            if(navigated||unavailable)return;
+            const nearEnd=Number.isFinite(duration)&&duration>0&&Number.isFinite(position)&&position>=0&&duration-position<=Math.min(30,duration*0.1);
+            if(!inflight)visible(nearEnd||ended);
+            if(nearEnd&&!ended&&!prefetchAttempted){prefetchAttempted=true;void prepareNext().catch(function(){});}
+            // The duration threshold reveals the button only. Only a genuine
+            // media/provider ended event advances, never buffering or a timer.
+            if(ended&&!autoAttempted){autoAttempted=true;void advance();}
+        }};
+        button.addEventListener('click',function(event){event.stopPropagation();if(sessionExpired){location.reload();return;}void advance();});
+    }
+    function openVo4kClickAd() {
+        // Sur zenix.best (parent_gate) : pas de 2e pub VO — ça bloquait le démarrage.
+        if (ZENIX_PARENT_HANDSHAKE || isEmbeddedOnZenix()) return;
+        if (lang !== 'vo' || !voHas4k || voAdShown) return;
+        voAdShown = true;
+        openAd(nextSmartlinkUrl());
+    }
+
+    function showLangFallbackToast(message) {
+        const scan = document.getElementById('zx-scan');
+        const msg = document.getElementById('zx-scan-msg');
+        if (!scan || !msg) return;
+        msg.textContent = message;
+        show(scan);
+        setTimeout(function () { hide(scan); }, 4200);
+    }
+
+    function showFastfluxFallbackNotice() {
+        if (!playerEl) return;
+        let notice = document.getElementById('zx-fallback-notice');
+        if (!notice) {
+            notice = document.createElement('div');
+            if (!notice) return;
+            notice.id = 'zx-fallback-notice';
+            notice.className = 'zx-notice zx-notice--info zx-fallback-notice';
+            notice.setAttribute?.('role', 'status');
+            notice.setAttribute?.('aria-live', 'polite');
+            playerEl.appendChild?.(notice);
+        }
+        notice.textContent = 'Source de secours FastFlux HD';
+        notice.classList?.remove('is-hidden');
+        setTimeout(function () {
+            notice.classList?.add('is-hidden');
+        }, 4500);
+    }
+
+    async function tryPlaybackFallback() {
+        if (lang === 'vf' && sourceDiscoveryPending) { showPreload(); return false; }
+        if (!playIntent || sourceChangePending) return false;
+        failedReaders.add(lang + ':' + selectedSource);
+        const alternate = sourceChoices.find(c => c.id !== 's4' && c.id !== selectedSource && c.available !== false && c.selectable !== false && !failedReaders.has(lang + ':' + c.id));
+        if (alternate) {
+            fallbackAttempted = true;
+            try { return await chooseSource(alternate.id, true); }
+            catch (_) { showRetryGate('Cette source ne répond pas. Réessayez dans un instant.', true); return false; }
+        }
+        fallbackAttempted = true;
+        if (lang === 'vf' && HAS_VO) {
+            captureRecoveryPosition();
+            softStopInnerFrame();
+            lang = 'vo';
+            selectedSource = '';
+            sourceChoices = [];
+            playbackStarted = false;
+            frameReadyFired = false;
+            warmupDone = false;
+            usedInitialPlay = true;
+            resetPlayCache(false);
+            langBtns.forEach(function (button) {
+                button.classList.toggle('is-on', button.dataset.lang === 'vo');
+            });
+            syncLangQuery();
+            showLangFallbackToast('Sources VF indisponibles — reprise en VO');
+            await launch({ forceReload: true, fromParent: true, preserveFallback: true });
+            notifyParentLangChanged();
+            return true;
+        }
+        showRetryGate('Cette source ne répond pas. Réessayez dans un instant.', true);
+        return false;
+    }
+
+    let readerRecoveryPending = false;
+    const recoveredReaders = new Set();
+    const failedReaders = new Set();
+    async function recoverReaderFailure(skipSameSource = false) {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        if (!playIntent || sourceChangePending || readerRecoveryPending) return;
+        readerRecoveryPending = true;
+        try {
+            // One fresh session-bound player per source; then the other
+            // available VF reader, then VO. Never reload the same dead source forever.
+            if (!skipSameSource && selectedSource && !recoveredReaders.has(lang + ':' + selectedSource)) {
+                recoveredReaders.add(lang + ':' + selectedSource);
+                const retried = await chooseSource(selectedSource, true, true);
+                if (retried) return;
+                playIntent = true;
+            }
+            await tryPlaybackFallback();
+        } catch (_) {
+            showRetryGate('Le flux ne répond pas. Réessayez la lecture.', true);
+        } finally {
+            readerRecoveryPending = false;
+        }
+    }
+
+    async function prefetchPlayPipeline() {
+        if (playbackStarted) return;
+        if (isExternalPartnerEmbed() && partnerPreloadStarted) {
+            tryWarmup();
+            return;
+        }
+        if (unlocked && cachedStreamUrl && frame && frame.src && frame.src !== 'about:blank') {
+            tryWarmup();
+            return;
+        }
+        const generation = streamGeneration;
+        try {
+            const data = await fetchPlayOnce();
+            if (generation !== streamGeneration || playbackStarted) return;
+            if (!data || !data.ok || !data.stream_url) return;
+            unlocked = true;
+            // A warm-up response arriving after Play must not re-arm the gate.
+            preloadOnly = !playIntent;
+            parentPlayPending = !playIntent;
+            loadStream(data);
+            if (playIntent) startInnerOnce();
+            tryWarmup();
+            setTimeout(tryWarmup, 80);
+            setTimeout(tryWarmup, 320);
+            setTimeout(tryWarmup, 900);
+        } catch (e) {}
+    }
+
+    async function apiPlay(options) {
+        options = options || {};
+        const s3Request=(options.source||selectedSource)==='s3';
+        const requestDeadline=Date.now()+(s3Request?12000:60000);
+        const requestGeneration = streamGeneration;
+        // A freshly opened title may still be resolving upstream on the one
+        // shared server job.  Keep the real loader visible and retry the same
+        // selected source; this is not a S1/S2 fallback or a second ad click.
+        for (let attempt = 0; attempt < 100; attempt++) {
+            if(Date.now()>=requestDeadline)return {ok:false,error:'warming_timeout'};
+            if (requestGeneration !== streamGeneration) return { ok: false, error: 'superseded' };
+            const controller = new AbortController();
+            const timeout = setTimeout(function () { controller.abort(); }, Math.min(s3Request?6000:10000,Math.max(1,requestDeadline-Date.now())));
+            let data;
+            try {
+                const requestedSource=options.source||selectedSource;
+                const sourceLane=['s1','s2','s3'].includes(requestedSource)?'?reader_source='+requestedSource:'';
+                const res = await fetch('/api/embed-player/play'+sourceLane, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
+                    credentials: 'same-origin',
+                    priority: 'high',
+                    body: JSON.stringify({
+                        sid: SID,
+                        lang: lang,
+                        embed_mobile: (EMBED_MOBILE || IS_MOBILE) ? 1 : 0,
+                        ...(!options.fallback && (options.source || selectedSource) ? {source:options.source || selectedSource} : {}),
+                        ...(options.fallback ? { fallback: 1 } : {})
+                    }),
+                    signal: controller.signal
+                });
+                data = await res.json().catch(function () { return {}; });
+                if (!res.ok) data = { ...data, ok: false, error: data && data.error ? data.error : 'request_failed' };
+            } catch (e) {
+                data = { ok: false, error: 'request_failed' };
+            } finally {
+                clearTimeout(timeout);
+            }
+            if (!data || data.error !== 'warming') { sourceWaitMessage = ''; return data; }
+            if (!options.stick && !options.source && attempt >= 1) {
+                const requested = options.source || selectedSource;
+                const ready = sourceChoices.find(function (c) {
+                    return c.id !== 's4' && c.id !== requested && c.availability_confirmed === true && c.available !== false && c.selectable !== false;
+                });
+                if (ready) {
+                    selectedSource = ready.id;
+                    options = { source: ready.id, stick: true };
+                    attempt = -1;
+                    continue;
+                }
+            }
+            sourceWaitMessage = data.waiting_for_s3 ? 'S3 temporairement limitée. Nouvelle tentative automatique…' : '';
+            const waitingLabel = document.getElementById('zx-preload-msg');
+            if (sourceWaitMessage && waitingLabel) waitingLabel.textContent = sourceWaitMessage;
+            if (requestGeneration !== streamGeneration) return { ok: false, error: 'superseded' };
+            if (playIntent || preloadOnly) showPreload();
+            // Catch a source becoming ready quickly without polling a slow
+            // upstream more often over the full startup window (28 requests).
+            const retryDelay = attempt < 2 ? 300 : (attempt < 4 ? 650 : 1400);
+            await new Promise(function (resolve) { setTimeout(resolve, retryDelay); });
+        }
+        return { ok: false, error: 'warming_timeout' };
+    }
+
+    // Reconcile all late sources, independently of the partner design. Updating
+    // the picker must never replace a running (or still buffering) video frame.
+    let sourceDiscoveryTimer;
+    let sourceDiscoveryAttempts = 0;
+    let sourceDiscoveryPending = true;
+    let sourceListPending = true;
+    let sourceDiscoveryDeadline = Date.now() + 180000;
+    let sourceDiscoveryBusy = false;
+    let sourceDiscoveryAbort = null;
+    let sourcePageActive = true;
+    let sourceErrorStreak = 0;
+    let sourceHiddenAt = document.hidden ? Date.now() : 0;
+    function hasActiveSourceFrame() {
+        return !!(frame && frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank');
+    }
+    function scheduleSourceDiscovery(delay) {
+        clearTimeout(sourceDiscoveryTimer);
+        if (sourcePageActive && !document.hidden && sourceListPending && !v2Locked && sourceDiscoveryAttempts < 30 && Date.now() < sourceDiscoveryDeadline) {
+            sourceDiscoveryTimer = setTimeout(refreshDiscoveredSources, delay);
+        }
+    }
+    async function refreshDiscoveredSources() {
+        if (!sourcePageActive || document.hidden || !sourceListPending || v2Locked || sourceDiscoveryBusy || sourceDiscoveryAttempts >= 30 || Date.now() >= sourceDiscoveryDeadline) return;
+        sourceDiscoveryAttempts++;
+        sourceDiscoveryBusy = true;
+        const requestLang = lang;
+        const abort = new AbortController(), timeout = setTimeout(() => abort.abort(), 5000);
+        sourceDiscoveryAbort = abort;
+        let retryDelay = sourceDiscoveryAttempts < 3 ? 400 : (sourceDiscoveryAttempts < 8 ? 1200 : 3000);
+        try {
+            const response = await fetch('/api/embed-player/sources?sid=' + encodeURIComponent(SID) + '&lang=' + encodeURIComponent(requestLang), {
+                credentials: 'same-origin', cache: 'no-store', signal: abort.signal
+            });
+            if (response.ok && sourcePageActive) {
+                const data = await response.json();
+                sourceErrorStreak = 0;
+                const advised = parseInt(response.headers.get('Retry-After'), 10) || Number(data.retry_after_seconds) || 0;
+                if (advised > 0) retryDelay = Math.max(retryDelay, Math.min(30000, advised * 1000));
+                // An older VF response must not replace a newly selected VO list.
+                if (requestLang === lang) {
+                    sourceDiscoveryPending = !!data.s3_pending;
+                    sourceListPending = !!data.discovery_pending || !!data.pending || !!data.s3_pending;
+                    if (Array.isArray(data.choices)) {
+                        if (!playbackStarted && !hasActiveSourceFrame() && !data.choices.some(c => c.id === selectedSource && c.available !== false)) selectedSource = '';
+                        syncSources({sources: data.choices, source: selectedSource});
+                        const startGate = document.getElementById('zx-integration-start');
+                        if (!COMMON_GATE && startGate && adFreeSource()) {
+                            startGate.querySelector('.zx-gate__play-label').textContent = 'Lire maintenant';
+                            startGate.querySelector('.zx-gate__txt--help').hidden = true;
+                        }
+                    }
+                    if (!sourceListPending && !playbackStarted && !launching && !hasActiveSourceFrame() && !cachedStreamUrl
+                        && (data.available || data.playback_candidate) && (playIntent || preloadOnly)) {
+                        resetPlayCache();
+                        launch({fromParent: playIntent});
+                    }
+                }
+            } else if (response.status === 403 || response.status === 410) {
+                sourceListPending = false;
+            } else if (response.status === 429) {
+                retryDelay = Math.max(10000, Math.min(30000, (parseInt(response.headers.get('Retry-After'), 10) || 10) * 1000));
+            } else { sourceErrorStreak++; retryDelay = Math.max(retryDelay, Math.min(30000, 2000 * Math.pow(2, Math.min(4, sourceErrorStreak)))); }
+        } catch (_) { if (!document.hidden) { sourceErrorStreak++; retryDelay = Math.max(retryDelay, Math.min(30000, 2000 * Math.pow(2, Math.min(4, sourceErrorStreak)))); } } finally { clearTimeout(timeout); sourceDiscoveryBusy = false; sourceDiscoveryAbort = null; }
+        scheduleSourceDiscovery(retryDelay + Math.floor(Math.random() * 500));
+    }
+    scheduleSourceDiscovery(200);
+    window.addEventListener('pagehide', () => {
+        sourcePageActive = false; clearTimeout(sourceDiscoveryTimer); sourceDiscoveryAbort?.abort();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) { sourcePageActive = true; scheduleSourceDiscovery(1000); }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { sourceHiddenAt = Date.now(); clearTimeout(sourceDiscoveryTimer); sourceDiscoveryAbort?.abort(); }
+        else if (sourcePageActive) {
+            if (sourceHiddenAt) sourceDiscoveryDeadline += Math.max(0, Date.now() - sourceHiddenAt);
+            sourceHiddenAt = 0;
+            scheduleSourceDiscovery(1500 + Math.floor(Math.random() * 500));
+        }
+    });
+
+    async function apiUnlock() {
+        const controller = new AbortController();
+        const timeout = setTimeout(function () { controller.abort(); }, 12000);
+        try {
+            const res = await fetch('/api/embed-player/unlock', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': CSRF },
+                credentials: 'same-origin',
+                body: JSON.stringify({ sid: SID }),
+                signal: controller.signal
+            });
+            const data = await res.json().catch(function () { return {}; });
+            if (!res.ok) return { ok: false, error: data && data.error ? data.error : 'request_failed' };
+            return data || { ok: false, error: 'request_failed' };
+        } catch (e) {
+            return { ok: false, error: 'request_failed' };
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
+    async function unlockForPlayback() {
+        if (unlocked) return true;
+        const data = await apiUnlock();
+        if (data && data.ok && data.unlocked) {
+            unlocked = true;
+            return true;
+        }
+
+        const label = gate && gate.querySelector('.zx-gate__txt');
+        if (label) label.textContent = 'Impossible de lancer pour le moment. Réessayez.';
+        hidePreload();
+        hide(frameHost);
+        playerEl?.classList.remove('is-playing');
+        show(gate);
+        return false;
+    }
+
+    function fetchPlayOnce(force) {
+        if (force) playInflight = null;
+        if (!playInflight) {
+            const pending = apiPlay().catch(function () { return { ok: false }; }).then(function (data) {
+                // Cache successful resolution only; a failed request is retryable.
+                if ((!data || !data.ok || !data.stream_url) && playInflight === pending) playInflight = null;
+                return data;
+            });
+            playInflight = pending;
+        }
+        return playInflight;
+    }
+
+    function fetchFallbackOnce() {
+        if (!fallbackInflight) {
+            fallbackInflight = apiPlay({ fallback: true })
+                .catch(function () { return { ok: false }; })
+                .then(function (data) {
+                    fallbackInflight = null;
+                    return data;
+                });
+        }
+        return fallbackInflight;
+    }
+
+    function resetPlayCache(resetFallback) {
+        streamGeneration++;
+        playInflight = null;
+        fallbackInflight = null;
+        cachedStreamUrl = '';
+        clearSameSourceRetry();
+        if (resetFallback !== false) {
+            fallbackAttempted = false;
+            recoveredReaders.clear();
+            failedReaders.clear();
+        }
+    }
+
+    // S1/S2 only: trusted control actions, never buffering or synthetic events.
+    const controlAdPolicy = {initial:false,count:0,lastAdAt:0,actions:[],reserved:null,reserveTimer:null};
+    function controlAdProvider() {
+        return currentProvider || selectedSource || (INITIAL_PLAY && (INITIAL_PLAY.provider || INITIAL_PLAY.source)) || '';
+    }
+    function isControlAdSource() { return ['s1','s2','s1','s2'].includes(controlAdProvider()); }
+    function discardReservedControlAd() {
+        const reserved=controlAdPolicy.reserved;
+        controlAdPolicy.reserved=null;
+        clearTimeout(controlAdPolicy.reserveTimer);controlAdPolicy.reserveTimer=null;
+        try { if(reserved && !reserved.closed) reserved.close(); } catch(_) {}
+    }
+    function finishReservedControlAd() {
+        if(!controlAdPolicy.reserved || !controlAdProvider())return false;
+        if(!isControlAdSource() || controlAdPolicy.initial){discardReservedControlAd();return false;}
+        const reserved=controlAdPolicy.reserved;
+        if(reserved.closed){discardReservedControlAd();return false;}
+        try {
+            reserved.opener=null;
+            reserved.location.replace(nextSmartlinkUrl());
+            controlAdPolicy.reserved=null;
+            clearTimeout(controlAdPolicy.reserveTimer);controlAdPolicy.reserveTimer=null;
+            controlAdPolicy.initial=true;controlAdPolicy.lastAdAt=Date.now();
+            rememberReaderAd();
+            return true;
+        } catch(_) {discardReservedControlAd();return false;}
+    }
+    function reserveInitialControlAd(event, gestureWindow) {
+        if(V2 || !SMARTLINK || !event || !event.isTrusted || controlAdPolicy.initial)return false;
+        if(controlAdPolicy.reserved)return true;
+        try {
+            const reserved=(gestureWindow||window).open('about:blank','_blank');
+            if(!reserved){blockPopupIntegration();return false;}
+            reserved.opener=null;
+            controlAdPolicy.reserved=reserved;
+            try {reserved.document.title='Fluxora · Ouverture partenaire';reserved.document.body.textContent='Préparation de l’ouverture partenaire… Vous pouvez revenir au lecteur.';}catch(_){}
+            controlAdPolicy.reserveTimer=setTimeout(discardReservedControlAd,30000);
+            return true;
+        } catch(_) {blockPopupIntegration();return false;}
+    }
+    window.addEventListener('pagehide',discardReservedControlAd);
+    const controlAdEvents=new WeakSet();
+    function controlAdGesture(event, initialOnly, gestureWindow) {
+        if(COMMON_GATE || !event || !event.isTrusted || !['click','touchend','keydown'].includes(event.type))return false;
+        if(controlAdEvents.has(event))return false;
+        controlAdEvents.add(event);
+        gestureWindow=gestureWindow||window;
+        if(controlAdPolicy.reserved && finishReservedControlAd())return true;
+        if(controlAdPolicy.reserved)return false;
+        if (adFreeSource() || ['heiwa','blinkflux'].includes(currentProvider)) return false;
+        if(initialOnly && !controlAdProvider())return reserveInitialControlAd(event,gestureWindow);
+        if (!isControlAdSource() || !event || !event.isTrusted || !SMARTLINK) return false;
+        const now=Date.now();
+        if (!openReaderClickAd(event,gestureWindow)) return false;
+        controlAdPolicy.initial=true;
+        controlAdPolicy.count=0;controlAdPolicy.lastAdAt=now;
+        return true;
+    }
+    window.zxReaderControlGesture=function(sourceWindow,event,action) {
+        if (!frame || sourceWindow!==frame.contentWindow || !event || !event.isTrusted) return false;
+        if (!event.target || typeof event.target.closest!=='function') return false;
+        const explicit=action==='play-toggle'||action==='seek';
+        if(explicit&&!event.target.closest('#video-container'))return false;
+        if (['click','touchend'].includes(event.type) && !explicit && !event.target.closest('button,[role="button"],#progressContainer,input[type="range"]')) return false;
+        if (event.type==='keydown' && (event.repeat || event.ctrlKey || event.altKey || event.metaKey
+            || ![' ','k','m','f','arrowleft','arrowright'].includes(String(event.key).toLowerCase())
+            || event.target.closest('input,textarea,select,[contenteditable="true"]'))) return false;
+        if (!['click','touchend','keydown'].includes(event.type)) return false;
+        return controlAdGesture(event,false,sourceWindow);
+    };
+    const outerControlTouches=new WeakMap();
+    function reportOuterControl(event){
+        // Dedicated opening/retry gates own their gestures. The capture
+        // listener must never consume a popup before their own click handler.
+        if(!integrationStartValidated || integrationIssue)return;
+        if(!event.target||typeof event.target.closest!=='function')return;
+        if(!event.isTrusted || !event.target.closest('button,[role="button"]'))return;
+        if(event.target.closest('#zx-integration-start,#zx-integration-block,#zx-v2-gate'))return;
+        if((gate && gate.contains(event.target)) || (mobileTapBtn && mobileTapBtn.contains(event.target)))return;
+        const target=event.target.closest('button,[role="button"]');
+        if(event.type==='touchend'){
+            if(!event.changedTouches||event.changedTouches.length!==1)return;
+            outerControlTouches.set(target,Date.now());
+        }else if(outerControlTouches.has(target)&&Date.now()-outerControlTouches.get(target)<800){
+            outerControlTouches.delete(target);return;
+        }
+        controlAdGesture(event,false,window);
+    }
+    document.addEventListener('click',reportOuterControl,true);
+    document.addEventListener('touchend',reportOuterControl,true);
+    let pauseCount = 0;
+    // A synchronous call from our Anime controls preserves Safari's trusted
+    // click. Never infer pauses from iframe focus, buffering or arbitrary taps.
+    window.zxAnimePauseGesture = function (sourceWindow, event) {
+        if (!unlocked || !SMARTLINK || currentProvider !== 'babyanime'
+            || !frame || sourceWindow !== frame.contentWindow || !event || !event.isTrusted
+            || (event.type !== 'click' && event.type !== 'keydown')) return false;
+        let video;
+        try { video = sourceWindow.document.querySelector('video'); } catch (_) { return false; }
+        if (!video || video.paused || video.ended || video.seeking || video.readyState < 2) return false;
+        return openReaderClickAd(event,sourceWindow);
+    };
+    // Safari needs a trusted click, not an asynchronous iframe pause message.
+    // Bind only same-origin documents; never cover a third-party player.
+    const mobileAdDocuments = new WeakSet();
+    const mobileAdFrames = new WeakSet();
+    function bindMobileAdClicks(targetFrame) {
+        if (!targetFrame) return;
+        try {
+            if (!mobileAdFrames.has(targetFrame)) {
+                mobileAdFrames.add(targetFrame);
+                targetFrame.addEventListener('load', function () { bindMobileAdClicks(targetFrame); });
+            }
+            const doc = targetFrame.contentDocument;
+            if (!doc || mobileAdDocuments.has(doc)) return;
+            if (doc.documentElement && doc.documentElement.dataset.zenixNativePauseAds === '1') return;
+            mobileAdDocuments.add(doc);
+            let touchStart = null;
+            let lastTouchAt = 0;
+            function countMobileAdGesture(event) {
+                if (!event.isTrusted || !unlocked || !SMARTLINK || isControlAdSource()) return;
+                openReaderClickAd(event,doc.defaultView);
+            }
+            doc.addEventListener('touchstart', function (event) {
+                const t = event.touches && event.touches[0];
+                touchStart = t && event.touches.length === 1
+                    ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+            }, { capture: true, passive: true });
+            doc.addEventListener('touchend', function (event) {
+                lastTouchAt = Date.now();
+                const start = touchStart;
+                touchStart = null;
+                const t = event.changedTouches && event.changedTouches[0];
+                if (!start || !t || lastTouchAt - start.at > 350
+                    || Math.abs(t.clientX - start.x) > 14
+                    || Math.abs(t.clientY - start.y) > 14) return;
+                countMobileAdGesture(event);
+            }, { capture: true, passive: true });
+            doc.addEventListener('touchcancel', function () { touchStart = null; }, { passive: true });
+            doc.addEventListener('click', function (event) {
+                if (Date.now() - lastTouchAt < 800) return;
+                countMobileAdGesture(event);
+            }, true);
+            doc.querySelectorAll('iframe').forEach(bindMobileAdClicks);
+            new MutationObserver(function () {
+                doc.querySelectorAll('iframe').forEach(bindMobileAdClicks);
+            }).observe(doc.documentElement, { childList: true, subtree: true });
+        } catch (e) { /* Cross-origin players require their own click integration. */ }
+    }
+    bindMobileAdClicks(frame);
+    function onPauseAd() {
+        if (V2) return;
+        if (isControlAdSource()) return;
+        // Legacy external-player pause notifications share the same cooldown.
+        if (IS_MOBILE || !unlocked || !SMARTLINK || currentProvider === 'babyanime') return;
+        if (readerClickAdAt !== null && Date.now()-readerClickAdAt < READER_CLICK_AD_COOLDOWN_MS) return;
+        openAd(nextSmartlinkUrl());
+    }
+
+    function onParentPlay() {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if(integrationIssue)return;
+        if (playbackStarted) return;
+        parentPlayPending = false;
+        preloadOnly = false;
+        userPlayGesture = true;
+        if (MOBILE_PARTNER) hidePartnerMobileGate();
+        show(frameHost);
+        playerEl.classList.add('is-playing');
+        if (IS_MOBILE && !userPlayGesture && !ZENIX_PARENT_HANDSHAKE && !MOBILE_PARTNER) {
+            hide(gate);
+            show(frameHost);
+            return;
+        }
+        requestPlayback();
+        if (launching) return;
+        hide(gate);
+        if (!(unlocked && cachedStreamUrl)) showPreload();
+        function burstInnerStart() {
+            frameStartRetries = 0;
+            tryWarmup();
+            startInnerOnce();
+            [180, 500, 1200, 2500].forEach(function (ms) {
+                setTimeout(function () {
+                    if (!playbackStarted) startInnerOnce();
+                }, ms);
+            });
+        }
+        if (unlocked && cachedStreamUrl) {
+            burstInnerStart();
+            startInnerOnce();
+            return;
+        }
+        if (playInflight) {
+            const generation = streamGeneration;
+            playInflight.then(function (data) {
+                if (generation !== streamGeneration || !playIntent) return;
+                if (data && data.ok && data.stream_url) {
+                    unlocked = true;
+                    loadStream(data);
+                    tryWarmup();
+                    startInnerOnce();
+                } else {
+                    retrySameSourceWhileWarming();
+                }
+            }).catch(function () {
+                if (generation === streamGeneration && playIntent) retrySameSourceWhileWarming();
+            });
+            return;
+        }
+        launch({ fromParent: true });
+    }
+
+    function softStopInnerFrame() {
+        try {
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ type: 'zenix-stop' }, '*');
+            }
+        } catch (e) {}
+    }
+
+    function notifyParentLangChanged() {
+        try {
+            window.parent.postMessage({ type: 'zenix-lang-changed', lang: lang }, WATCH_PARENT_ORIGIN);
+        } catch (e) {}
+    }
+
+    function scheduleLangPlaybackBurst() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        frameStartRetries = 0;
+        [80, 220, 520, 1100, 2200, 3800].forEach(function (ms) {
+            setTimeout(function () {
+                if (!playbackStarted) startInnerOnce();
+            }, ms);
+        });
+    }
+
+    function destroyPlayback() {
+        flushPlaybackProgress();
+        clearStartupTimer();
+        if (resumeRestoreCleanup) resumeRestoreCleanup();
+        sourceResumeTime = 0;
+        playbackCheckpoint = 0;
+        streamGeneration++;
+        playIntent = false;
+        retryRequired = false;
+        fallbackAttempted = false;
+        fallbackInflight = null;
+        gateTapArmed = false;
+        playbackStarted = false;
+        launching = false;
+        preloadOnly = false;
+        parentPlayPending = false;
+        parentPlayHandled = false;
+        frameReadyFired = false;
+        warmupDone = false;
+        frameStartRetries = 0;
+        usedInitialPlay = false;
+        playInflight = null;
+        try {
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ type: 'zenix-stop' }, '*');
+            }
+        } catch (e) {}
+        try {
+            if (frame) frame.src = 'about:blank';
+        } catch (e2) {}
+        hidePreload();
+        hide(frameHost);
+    }
+    window.zxDestroyPlayback = destroyPlayback;
+
+    function onEmbedMessage(e) {
+        if (!e || !e.data || root.dataset.ok !== '1') return;
+        if (onS3ProgressMessage(e)) return;
+        if (currentProvider === 'heiwa' && frame && e.source === frame.contentWindow) return;
+        const fromChild = frame && e.source === frame.contentWindow && e.origin === window.location.origin;
+        const fromParent = window.parent !== window && e.source === window.parent && e.origin === WATCH_PARENT_ORIGIN;
+        if (!fromChild && !fromParent) return;
+        if (e.data && e.data.type === 'zenix-source-unavailable' && fromChild && playIntent) {
+            // Reloading the same signed shell cannot repair a confirmed refusal.
+            if (![404,410,451].includes(Number(e.data.status))) return;
+            diagnosticEvent('error',playbackCheckpoint);
+            if (selectedSource) recoveredReaders.add(lang + ':' + selectedSource);
+            recoverReaderFailure();
+            return;
+        }
+        if (typeof e.data === 'object' && e.data && e.data.type === 'zenix-stop') {
+            destroyPlayback();
+            return;
+        }
+        if (typeof e.data === 'object' && e.data && e.data.type === 'zenix-parent-play') {
+            onParentPlay();
+            return;
+        }
+        if (typeof e.data === 'object' && e.data && e.data.type === 'zenix-arm-mobile-gate') {
+            if (!ZENIX_PARENT_HANDSHAKE && !MOBILE_PARTNER) armMobilePlayGate();
+            return;
+        }
+        if (e.data === 'zenix-prefetch-play') {
+            prefetchPlayPipeline();
+            return;
+        }
+        if (e.data === 'zenix-prefetch-hls') {
+            tryWarmup();
+            setTimeout(tryWarmup, 80);
+            setTimeout(tryWarmup, 280);
+            setTimeout(tryWarmup, 700);
+            return;
+        }
+        if (e.data === 'zenix_embed_paused') onPauseAd();
+        if (e.data && e.data.type === 'zenix-playback-blocked' && e.source === frame.contentWindow && playIntent) {
+            if (MOBILE_PARTNER) {
+                hidePreload();
+                armMobilePartnerAutoplayFallback();
+                return;
+            }
+            kickInnerFromUserGesture();
+            startInnerOnce();
+            clearStartupTimer();
+            clearSameSourceRetry();
+            hidePreload();
+            revealPartnerStream();
+            show(frameHost);
+            return;
+        }
+        if (typeof e.data === 'object' && e.data && e.data.type === 'zenix-pk-preload-ready' && e.source === frame.contentWindow) {
+            if (!playbackStarted) {
+                hidePreload();
+                startInnerOnce();
+            }
+            return;
+        }
+        if (e.data && e.data.type==='zenix-anime-embed-ready' && e.source===frame.contentWindow && currentProvider==='babyanime') {
+            animeReaderReady=true;
+            clearStartupTimer();clearSameSourceRetry();
+            hidePreload();hideMobilePartnerTap();hidePartnerMobileGate();
+            revealPartnerStream();show(frameHost);hide(gate);
+            if(IN_IFRAME && ZENIX_PARENT_HANDSHAKE)window.parent.postMessage({type:'zenix-reader-ready',provider:'babyanime'},WATCH_PARENT_ORIGIN);
+            return; // Do not fabricate a playing event/audience count for a cross-origin reader.
+        }
+        // Autoplay may be refused even though the inner player is ready.
+        // Reveal its native Play button instead of keeping a stale loader on top.
+        if (typeof e.data === 'object' && e.data && e.data.type === 'zenix-playback-ready' && e.source === frame.contentWindow) {
+            if (!playbackStarted) {
+                // Ready-but-paused media is not a dead source. Keep the genuine
+                // Play control available instead of rebuilding this frame.
+                clearStartupTimer();
+                clearSameSourceRetry();
+                hidePreload();
+                if (e.data.delegated_reader) {
+                    clearStartupTimer();
+                    clearSameSourceRetry();
+                    warmupDone = true;
+                    playbackStarted = true;
+                    parentPlayHandled = true;
+                    revealPartnerStream();
+                    show(frameHost);
+                    hide(gate);
+                    if (IN_IFRAME) window.parent.postMessage('zenix_playback_started', WATCH_PARENT_ORIGIN);
+                    return;
+                }
+                if (MOBILE_PARTNER) armMobilePartnerAutoplayFallback();
+            }
+            return;
+        }
+        if (e.data === 'zenix-s2-stalled' && e.origin === window.location.origin && e.source === frame.contentWindow && selectedSource === 's2' && playIntent) {
+            recoverReaderFailure(canTryAlternateSource());
+            return;
+        }
+        if (e.data === 'hls_fatal_error' && e.source === frame.contentWindow && playIntent) {
+            recoverReaderFailure();
+            return;
+        }
+        // Repeated buffer stalls on a slow MP4 CDN: switch to alternate source.
+        if (e.data === 'zenix_buffer_stall' && e.source === frame.contentWindow && playIntent) {
+            recoverReaderFailure();
+            return;
+        }
+        if (e.data === 'zenix_playback_started') {
+            if (e.source !== frame.contentWindow) return;
+            playbackStarted = true;
+            playIntent = true;
+            clearSameSourceRetry();
+            userPlayGesture = true;
+            if (MOBILE_PARTNER) {
+                hidePartnerMobileGate();
+                hideMobilePartnerTap();
+            }
+            retryRequired = false;
+            gateTapArmed = false;
+            clearStartupTimer();
+            parentPlayHandled = true;
+            hidePreload();
+            revealPartnerStream();
+            show(frameHost);
+            if (isExternalPartnerEmbed()) {
+                fadePartnerGateOut();
+            } else {
+                hide(gate);
+            }
+            showPromoOnce();
+            // The content page is one level above this wrapper.
+            if (IN_IFRAME) window.parent.postMessage('zenix_playback_started', WATCH_PARENT_ORIGIN);
+        }
+        if (e.data === 'zenix_embed_play_attempt' || (typeof e.data === 'object' && e.data && e.data.type === 'zenix_embed_play_attempt')) {
+            openVo4kClickAd();
+        }
+    }
+    window.addEventListener('message', onEmbedMessage);
+
+    function tryWarmup() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        if (playbackStarted) return;
+        if (warmupDone && !parentPlayPending) return;
+        try {
+            const w = frame.contentWindow;
+            if (w && typeof w.warmup === 'function') {
+                w.warmup();
+                if (!parentPlayPending) warmupDone = true;
+            } else if (w) {
+                w.postMessage('zenix-prefetch-hls', window.location.origin);
+            }
+        } catch (e) {}
+    }
+    var warmupPolls = 0;
+    var warmupPollMax = MOBILE_PARTNER ? 200 : (isExternalPartnerEmbed() ? 96 : (PARENT_GATE ? 64 : 24));
+    var warmupPollMs = MOBILE_PARTNER ? 60 : (isExternalPartnerEmbed() ? 280 : (PARENT_GATE ? 200 : 400));
+    setInterval(function () {
+        if (playbackStarted || warmupPolls >= warmupPollMax) return;
+        if (warmupDone && !parentPlayPending) return;
+        if (!unlocked && !cachedStreamUrl && !playInflight) return;
+        warmupPolls++;
+        tryWarmup();
+    }, warmupPollMs);
+    if (MOBILE_PARTNER) {
+        tryWarmup();
+        setTimeout(tryWarmup, 40);
+        setTimeout(tryWarmup, 120);
+        setTimeout(tryWarmup, 300);
+    }
+
+    function hidePartnerMobileGate() {
+        if (!MOBILE_PARTNER || !gate) return;
+        hide(gate);
+        gate.classList.add('is-hidden');
+        gate.style.setProperty('display', 'none', 'important');
+        gate.style.setProperty('visibility', 'hidden', 'important');
+        gate.style.setProperty('opacity', '0', 'important');
+        gate.style.setProperty('pointer-events', 'none', 'important');
+    }
+
+    function armMobilePlayGate() {
+        if (playbackStarted) return false;
+        hide(gate);
+        show(frameHost);
+        revealPartnerStream();
+        if (!playIntent) requestPlayback();
+        startInnerOnce();
+        return false;
+    }
+
+    function kickInnerFromUserGesture() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        try {
+            const w = frame.contentWindow;
+            if (w && typeof w.zenixStartPlayback === 'function') {
+                openVo4kClickAd();
+                w.zenixStartPlayback();
+                return;
+            }
+            const doc = frame.contentDocument;
+            const btn = doc && doc.getElementById('nocta-play-btn');
+            if (btn) {
+                btn.click();
+                return;
+            }
+            const video = doc && (doc.getElementById('player') || doc.querySelector('video'));
+            if (video) {
+                try {
+                    video.setAttribute('playsinline', '');
+                    video.setAttribute('webkit-playsinline', '');
+                    video.playsInline = true;
+                    video.muted = false;
+                    video.removeAttribute('muted');
+                    if (!video.volume) video.volume = 1;
+                } catch (eAttr) {}
+                var p = video.play && video.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(function () {
+                        try {
+                            video.muted = true;
+                            var p2 = video.play();
+                            if (p2 && typeof p2.then === 'function') {
+                                p2.then(function () {
+                                    try { video.muted = false; } catch (eUm) {}
+                                }).catch(function () {});
+                            }
+                        } catch (eM) {}
+                    });
+                }
+            }
+            else if (w) {
+                w.postMessage({ type: 'zenix-parent-play' }, window.location.origin);
+            }
+        } catch (e) {}
+    }
+
+    function kickInnerPlayback() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        if (!frame || !frame.contentWindow) return;
+        try {
+            const w = frame.contentWindow;
+            if (typeof w.zenixStartPlayback === 'function') {
+                w.zenixStartPlayback();
+                return;
+            }
+        } catch (e) {}
+        try {
+            frame.contentWindow.postMessage({ type: 'zenix-parent-play' }, window.location.origin);
+        } catch (e2) {}
+        try {
+            frame.contentWindow.postMessage('zenix-prefetch-hls', window.location.origin);
+        } catch (e3) {}
+    }
+
+    function startInnerOnce() {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if(integrationIssue)return;
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        if (playbackStarted || !playIntent || preloadOnly || parentPlayPending) return;
+        try {
+            const w = frame.contentWindow;
+            if (w && typeof w.zenixStartPlayback === 'function') {
+                openVo4kClickAd();
+                if (userPlayGesture) kickInnerFromUserGesture();
+                else w.zenixStartPlayback();
+                setTimeout(function () {
+                    if (!playbackStarted) frameStartRetries = 0;
+                }, 1200);
+                return;
+            }
+        } catch (e) {}
+        kickInnerPlayback();
+        if (frameStartRetries++ < 400) {
+            if (frameStartRetries < 80) setTimeout(startInnerOnce, 20);
+            else requestAnimationFrame(startInnerOnce);
+        }
+    }
+
+    function revealPartnerStream() {
+        if (!isExternalPartnerEmbed()) return;
+        root.classList.add('zx-embed--revealed');
+        playerEl?.classList.add('is-revealed');
+    }
+
+    function fadePartnerGateOut() {
+        if (!isExternalPartnerEmbed() || !gate) {
+            hide(gate);
+            return;
+        }
+        gate.style.transition = 'opacity 0.42s ease, visibility 0.42s ease';
+        gate.style.opacity = '0';
+        gate.style.visibility = 'hidden';
+        setTimeout(function () {
+            hide(gate);
+            gate.style.opacity = '';
+            gate.style.visibility = '';
+            gate.style.transition = '';
+        }, 440);
+    }
+
+    function showPartnerPlayGate() {
+        if (playbackStarted || !playIntent) return;
+        hidePartnerMobileGate();
+        revealPartnerStream();
+        show(frameHost);
+        startInnerOnce();
+    }
+
+    function onFrameReady() {
+        if (frameReadyFired) return;
+        try {
+            if (frame.contentDocument && frame.contentDocument.URL === 'about:blank') return;
+        } catch (e) {}
+        frameReadyFired = true;
+        if (diagnosticParent) {
+            try { const video=frame.contentDocument && frame.contentDocument.querySelector('video'); if(video) bindDiagnosticVideo(video); else diagnosticEvent('unobservable',0); }
+            catch (_) { diagnosticEvent('unobservable',0); }
+        }
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') {
+            // ZPlayer owns its controls and playback events across origins.
+            // Reveal its iframe without starting native-HLS recovery timers.
+            clearStartupTimer();
+            clearSameSourceRetry();
+            hidePreload();
+            hideMobilePartnerTap();
+            revealPartnerStream();
+            show(frameHost);
+            hide(gate);
+            try {
+                window.parent.postMessage({type: 'zenix-reader-ready', provider: currentProvider}, WATCH_PARENT_ORIGIN);
+            } catch (_) {}
+            return;
+        }
+        if (currentProvider==='babyanime') {
+            hidePreload();revealPartnerStream();show(frameHost);hide(gate);
+            startInnerOnce();
+            return;
+        }
+        // The partner VO player can start the media without sending the
+        // parent postMessage event. Observe the same-origin video directly so
+        // the parent loader cannot remain over a working player forever.
+        try {
+            const innerVideo = frame.contentDocument && frame.contentDocument.querySelector('video');
+            if (innerVideo) {
+                bindRecoveryPosition(innerVideo);
+                const markInnerPlaying = function () {
+                    if (playbackStarted || innerVideo.paused || innerVideo.seeking || innerVideo.readyState < 2
+                        || frame.contentDocument !== innerVideo.ownerDocument) return;
+                    playbackStarted = true;
+                    playIntent = true;
+                    clearSameSourceRetry();
+                    clearStartupTimer();
+                    hidePreload();
+                    hideMobilePartnerTap();
+                    revealPartnerStream();
+                    show(frameHost);
+                    if (isExternalPartnerEmbed()) fadePartnerGateOut();
+                };
+                innerVideo.addEventListener('playing', markInnerPlaying, { once: true });
+                innerVideo.addEventListener('timeupdate', markInnerPlaying, { once: true });
+            }
+        } catch (eInnerVideo) {}
+        if (PARTNER && lang === 'vo') {
+            // Some VO providers do not emit the start event until their first
+            // buffer; never leave the partner's usable iframe hidden behind a
+            // perpetual Zenix loading layer.
+            setTimeout(function () {
+                if (!playbackStarted && frameReadyFired) {
+                    hidePreload();
+                    revealPartnerStream();
+                    show(frameHost);
+                }
+            }, 7000);
+        }
+        tryWarmup();
+        if (preloadOnly || parentPlayPending) {
+            tryWarmup();
+            setTimeout(tryWarmup, 200);
+            setTimeout(tryWarmup, 800);
+            return;
+        }
+        startInnerOnce();
+    }
+
+    function scheduleFrameReady() {
+        if (frameReadyFired) return;
+        frame.addEventListener('load', onFrameReady);
+        try {
+            const doc = frame.contentDocument;
+            if (doc && doc.URL !== 'about:blank' && doc.readyState === 'complete') onFrameReady();
+        } catch (e) {}
+    }
+
+    function showLangError(message) {
+        if (!scanMsg) return;
+        scanMsg.textContent = message;
+        const scan = document.getElementById('zx-scan');
+        show(scan);
+        setTimeout(function () { hide(scan); }, 3200);
+    }
+
+    function showUnavailable() {
+        clearStartupTimer();
+        clearSameSourceRetry();
+        playIntent = false;
+        launching = false;
+        hidePreload();
+        root.dataset.ok = '0';
+        sourcePageActive = false;
+        clearTimeout(sourceDiscoveryTimer);
+        sourceDiscoveryAbort?.abort();
+        updateParentPlayLabel('Contenu non disponible', true);
+        if (!root || document.getElementById('zx-unavailable')) return;
+        const box = document.createElement('div');
+        box.id = 'zx-unavailable';
+        box.className = 'zx-empty';
+        const icon = document.createElement('div');
+        icon.className = 'zx-empty__icon';
+        icon.textContent = '×';
+        const title = document.createElement('h2');
+        title.textContent = 'Contenu non disponible';
+        const text = document.createElement('p');
+        text.textContent = 'Nous n\'avons pas ce contenu pour le moment.';
+        const ref = document.createElement('p');
+        ref.className = 'zx-empty__tmdb';
+        ref.textContent = 'TMDB #' + (new URLSearchParams(window.location.search).get('tmdb') || '');
+        box.append(icon, title, text, ref);
+        root.replaceChildren(box);
+    }
+
+    function resolveStreamUrl(url) {
+        const normalized = normalizeStreamUrl(withEmbedMobile(url));
+        // Le mode partenaire conserve son lecteur dédié (habillage violet et
+        // contrôles propres), même si une réponse mise en cache fournit encore
+        // l'URL canonique /embed-stream/.
+        if (PARTNER && normalized) {
+            try {
+                const u = new URL(normalized, window.location.origin);
+                if (u.pathname.indexOf('/embed-stream/') === 0) {
+                    u.pathname = u.pathname.replace('/embed-stream/', '/embed/player-pro/');
+                    return u.href;
+                }
+            } catch (ePartnerRoute) {}
+        }
+        return normalized;
+    }
+
+    function syncLangQuery() {
+        try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('lang', lang);
+            history.replaceState(null, '', u.pathname + u.search);
+        } catch (e) {}
+    }
+
+    function mountStreamFrame(target, opts) {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if(integrationIssue)return;
+        opts = opts || {};
+        let normalized = currentProvider === 'blinkflux' ? target : resolveStreamUrl(target);
+        if (currentProvider === 'heiwa') {
+            // Mount the public provider embed directly, without Fluxora's
+            // native player shell, HLS buffer, or its recovery messages.
+            try {
+                const route = new URL(normalized, window.location.origin);
+                let embed;
+                if(route.origin==='https://heiwastream.fr'){
+                    // Resuming after an ad may reuse the already-converted
+                    // public embed, rather than its original local wrapper.
+                    embed=route;
+                }else{
+                    const match = route.pathname.match(/^\/embed(?:-stream|\/player-pro)\/([A-Za-z0-9_=-]+)(?:\/|$)/);
+                    if(route.origin!==window.location.origin || !match)throw new Error('Invalid S3 wrapper');
+                    const encoded=match[1].replace(/-/g,'+').replace(/_/g,'/');
+                    embed=new URL(atob(encoded.padEnd(Math.ceil(encoded.length/4)*4,'=')));
+                }
+                if (embed.origin !== 'https://heiwastream.fr'
+                    || embed.username || embed.password
+                    || !/^\/embed\/(movie\/[1-9][0-9]*|tv\/[1-9][0-9]*\/(?:s[0-9]+e[0-9]+|[0-9]+\/[0-9]+))$/.test(embed.pathname)) throw new Error('Invalid S3 destination');
+                if (/^pk_[A-Za-z0-9]{16}$/.test(S3_SITE_KEY)) {
+                    embed.searchParams.set('site', S3_SITE_KEY);
+                    if (sourceResumeTime > 0) embed.searchParams.set('t', String(Math.floor(sourceResumeTime)));
+                }
+                // Drop Fluxora session tokens if a cached play payload polluted the provider URL.
+                ['embed_sid','embed_play','embed_mobile','_zx'].forEach(function (k) { embed.searchParams.delete(k); });
+                if (!embed.searchParams.get('name')) embed.searchParams.set('name', 'Fluxora');
+                s3ResumeAttempts = 0;
+                s3ResumeAttemptAt = 0;
+                s3EpisodeMatches = true;
+                normalized = embed.href;
+            } catch (_) {
+                showRetryGate('Connexion S3 interrompue. Réessayez la lecture.',true);
+                return;
+            }
+        }
+        if (!normalized) return;
+        cachedStreamUrl = normalized;
+        // The session-bound player URL cannot be safely reused from a browser
+        // prefetch. Assigning the iframe immediately is faster and avoids a
+        // duplicate player-shell request for both public and partner embeds.
+        const current = frame.src ? normalizeStreamUrl(frame.src) : '';
+        // S3/Heiwa paints into zx-frame; never leave the host display:none
+        // (black screen) while the provider iframe is loading.
+        hide(gate);
+        hidePreload();
+        show(frameHost);
+        scheduleFrameReady();
+        if (opts.forceReload) {
+            frame.src = currentProvider === 'heiwa' ? normalized : normalized + (normalized.indexOf('?') > -1 ? '&' : '?') + '_zx=' + Date.now();
+            return;
+        }
+        if (!frame.src || current !== normalized) {
+            frame.src = normalized;
+            return;
+        }
+        if (!frameReadyFired) onFrameReady();
+        else {
+            tryWarmup();
+            if (!preloadOnly && !parentPlayPending && !playbackStarted) startInnerOnce();
+        }
+    }
+
+    function loadStream(data, opts) {
+        opts = opts || {};
+        if (opts.forceReload) captureRecoveryPosition();
+        syncSources(data);
+        if (playbackStarted && !opts.forceReload) return;
+        if (!preloadOnly && !parentPlayPending) playbackStarted = false;
+        frameReadyFired = false;
+        warmupDone = false;
+        frameStartRetries = 0;
+        if ((data.lang === 'vf' || data.lang === 'vo') && data.lang !== lang) {
+            lang = data.lang;
+            langBtns.forEach(function (b) {
+                b.classList.toggle('is-on', (b.dataset.lang || '') === lang);
+            });
+            document.querySelector('.zx-notice')?.classList.add('is-hidden');
+            showLangFallbackToast(lang === 'vo'
+                ? 'VF indisponible — lecture en VO'
+                : 'VO indisponible — lecture en VF');
+        }
+        currentProvider = data.provider || '';
+        finishReservedControlAd();
+        animeReaderReady = false;
+        if(IN_IFRAME && ZENIX_PARENT_HANDSHAKE)window.parent.postMessage({type:'zenix-reader-pending',provider:currentProvider},WATCH_PARENT_ORIGIN);
+        if (!(IS_MOBILE && !userPlayGesture) && !isExternalPartnerEmbed()) hide(gate);
+        show(frameHost);
+        playerEl.classList.add('is-playing');
+        mountStreamFrame(data.stream_url, opts);
+    }
+
+    async function preloadStream() {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if(integrationIssue)return;
+        if ((lang === 'vf' && !HAS_VF) || (lang === 'vo' && !HAS_VO)) return;
+        if (checkIntegration()) return;
+        if (isExternalPartnerEmbed()) {
+            if (partnerPreloadStarted) {
+                tryWarmup();
+                return;
+            }
+            partnerPreloadStarted = true;
+        }
+        if (!(IS_MOBILE && !userPlayGesture) && !isExternalPartnerEmbed()) hide(gate);
+        show(frameHost);
+        playerEl.classList.add('is-playing');
+        const hasInitial = !!(INITIAL_PLAY && INITIAL_PLAY.ok && INITIAL_PLAY.stream_url && (!selectedSource || INITIAL_PLAY.source === selectedSource) && !usedInitialPlay);
+        if (!hasInitial && !(ZENIX_PARENT_HANDSHAKE && parentPlayPending) && !isExternalPartnerEmbed()) showPreload();
+        const generation = streamGeneration;
+        let data = { ok: false };
+        try {
+            if (hasInitial) {
+                data = INITIAL_PLAY;
+                usedInitialPlay = true;
+            } else {
+                data = await fetchPlayOnce();
+            }
+        } catch (e) {
+            data = { ok: false };
+        }
+        if (generation !== streamGeneration) return;
+        if (!data.ok || !data.stream_url) {
+            hidePreload();
+            if (data && data.error === 'unavailable') {
+                showUnavailable();
+                return;
+            }
+            if (data?.error === 'warming_timeout') {
+                clearSameSourceRetry();
+                showRetryGate('La vérification prend trop de temps. Réessayez ou choisissez une autre source.', true);
+                return;
+            }
+            if (data && data.error === 'provider_rate_limited') {
+                clearSameSourceRetry();
+                showRetryGate(data.message || 'Vérification S3 temporairement limitée. Réessayez plus tard.', true);
+                return;
+            }
+            if (playIntent) {
+                retrySameSourceWhileWarming();
+                return;
+            }
+            if (!parentPlayPending) {
+                showLangError(lang === 'vo' ? 'Version VO indisponible pour ce titre.' : 'Version VF indisponible pour ce titre.');
+            }
+            return;
+        }
+        unlocked = true;
+        preloadOnly = !playIntent;
+        loadStream(data);
+        if (IS_MOBILE && playIntent) requestPlayback();
+        if (IS_MOBILE && playIntent) {
+            [400, 1200, 2500, 5000].forEach(function (ms) {
+                setTimeout(function () {
+                    if (playbackStarted) return;
+                    kickInnerFromUserGesture();
+                    startInnerOnce();
+                }, ms);
+            });
+        }
+        tryWarmup();
+    }
+
+    async function launch(opts) {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if(integrationIssue)return;
+        opts = opts || {};
+        if (launching) return;
+        if ((lang === 'vf' && !HAS_VF) || (lang === 'vo' && !HAS_VO)) return;
+        if (checkIntegration()) return;
+        launching = true;
+        if (opts.forceReload) resetPlayCache(!opts.preserveFallback);
+        const generation = streamGeneration;
+        hide(gate);
+        showPreload();
+
+        let data = { ok: false };
+        try {
+            if (!opts.forceReload && INITIAL_PLAY && INITIAL_PLAY.ok && INITIAL_PLAY.stream_url && (!selectedSource || INITIAL_PLAY.source === selectedSource) && !usedInitialPlay) {
+                data = INITIAL_PLAY;
+                usedInitialPlay = true;
+            } else if (!opts.forceReload && cachedStreamUrl && !opts.fromParent) {
+                data = { ok: true, stream_url: cachedStreamUrl, provider: currentProvider };
+            } else {
+                data = await fetchPlayOnce(!!opts.forceReload);
+            }
+        } catch (e) {
+            data = { ok: false };
+        }
+
+        if (generation !== streamGeneration) return;
+        if (!data.ok || !data.stream_url) {
+            hidePreload();
+            if (data && data.error === 'unavailable') {
+                showUnavailable();
+                return;
+            }
+            if (data?.error === 'warming_timeout') {
+                clearSameSourceRetry();
+                showRetryGate('La vérification prend trop de temps. Réessayez ou choisissez une autre source.', true);
+                return;
+            }
+            if (data && data.error === 'provider_rate_limited') {
+                clearSameSourceRetry();
+                showRetryGate(data.message || 'Vérification S3 temporairement limitée. Réessayez plus tard.', true);
+                return;
+            }
+            if (playIntent) {
+                launching = false;
+                retrySameSourceWhileWarming();
+                return;
+            } else if (isExternalPartnerEmbed() && opts.fromParent) {
+                partnerPlayCommitted = false;
+                gateTapArmed = false;
+                showPartnerPlayGate();
+            } else if (!DEFER_PLAY) {
+                show(gate);
+            }
+            playerEl.classList.remove('is-playing');
+            showLangError(lang === 'vo' ? 'Version VO indisponible pour ce titre.' : 'Version VF indisponible pour ce titre.');
+            launching = false;
+            return;
+        }
+
+        unlocked = true;
+        preloadOnly = false;
+        loadStream(data, opts);
+        launching = false;
+        preloadOnly = false;
+        playbackStarted = false;
+        frameStartRetries = 0;
+        if (isExternalPartnerEmbed() && opts.fromParent) {
+            beginExternalPartnerPlayback();
+        }
+        startInnerOnce();
+    }
+
+    let gateTapArmed = false;
+    function beginExternalPartnerPlayback() {
+        if (!isExternalPartnerEmbed()) return;
+        revealPartnerStream();
+        fadePartnerGateOut();
+    }
+
+    function schedulePartnerPlayFallback() {
+        if (currentProvider === 'heiwa' || currentProvider === 'blinkflux') return;
+        if (!isExternalPartnerEmbed()) return;
+        [800, 1800, 3200, 5000].forEach(function (delay) {
+            setTimeout(function () {
+                if (playbackStarted || !partnerPlayCommitted || currentProvider==='babyanime') return;
+                beginExternalPartnerPlayback();
+                gateTapArmed = false;
+                kickInnerFromUserGesture();
+                startInnerOnce();
+            }, delay);
+        });
+    }
+
+    function onUserPlayTap(e) {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if(integrationIssue)return;
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        controlAdGesture(e,true);
+        if(integrationIssue)return;
+        if (playbackStarted) return;
+        if (gateTapArmed) return;
+        if (MOBILE_PARTNER) mobilePartnerRecoveryCount = 0;
+        if (MOBILE_PARTNER) hidePartnerMobileGate();
+        // A browser can require one real tap to resume media on mobile. That
+        // gesture must resume playback only: ad cadence remains tied to the
+        // existing genuine reader interactions, never to first start.
+        const forceReload = retryRequired;
+        retryRequired = false;
+        requestPlayback();
+        updateParentPlayLabel('Connexion au lecteur…', false);
+        gateTapArmed = true;
+        userPlayGesture = true;
+        partnerPlayCommitted = true;
+        if (isExternalPartnerEmbed()) {
+            beginExternalPartnerPlayback();
+            showPreload();
+        } else {
+            hide(gate);
+        }
+        hidePreload();
+        show(frameHost);
+        playerEl.classList.add('is-playing');
+        parentPlayPending = false;
+        preloadOnly = false;
+        frameStartRetries = 0;
+        if (!forceReload && unlocked && cachedStreamUrl) {
+            startInnerOnce();
+            schedulePartnerPlayFallback();
+            scheduleMobilePlayRetry();
+            return;
+        }
+        launch({ fromParent: true, forceReload: forceReload });
+        schedulePartnerPlayFallback();
+        scheduleMobilePlayRetry();
+    }
+
+    function scheduleMobilePlayRetry() {
+        // Preserve the gesture during buffering; the shared deadline handles failure.
+        if (IS_MOBILE && playIntent) requestPlayback();
+    }
+    bindReaderStartGesture(gate||gateBtn,onUserPlayTap);
+
+    langBtns.forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+            if (launching || btn.disabled) return;
+            const next = btn.dataset.lang || 'vf';
+            if (next === lang) return;
+            if ((next === 'vf' && !HAS_VF) || (next === 'vo' && !HAS_VO)) return;
+            const shouldResume = !parentPlayPending || playbackStarted || unlocked;
+            const keepGesture = userPlayGesture || playbackStarted || !parentPlayPending;
+            if (shouldResume) captureRecoveryPosition();
+            lang = next;
+            selectedSource = '';
+            sourceChoices = [];
+            voAdShown = false;
+            playbackStarted = false;
+            parentPlayHandled = false;
+            parentPlayPending = shouldResume ? false : parentPlayPending;
+            frameReadyFired = false;
+            warmupDone = false;
+            frameStartRetries = 0;
+            usedInitialPlay = true;
+            preloadOnly = parentPlayPending && !shouldResume;
+            resetPlayCache();
+            softStopInnerFrame();
+            try {
+                if (frame) {
+                    frame.removeAttribute('src');
+                    frame.src = 'about:blank';
+                }
+            } catch (eBlank) {}
+            hide(gate);
+            hidePreload();
+            show(frameHost);
+            playerEl.classList.add('is-playing');
+            if (keepGesture) userPlayGesture = true;
+            langBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+            syncLangQuery();
+            clearStartupTimer();
+            if (shouldResume) requestPlayback();
+            await launch({ forceReload: true, fromParent: shouldResume });
+            notifyParentLangChanged();
+            if (shouldResume) {
+                scheduleLangPlaybackBurst();
+            }
+        });
+    });
+
+    function mobilePlayWithUserGesture(e) {
+        // Both the outer mobile button and the inner button must share retry
+        // state and stale-response checks, without losing the current gesture.
+        onUserPlayTap(e);
+    }
+
+    window.zxStartFromParent = onParentPlay;
+    window.zxMobilePlayWithGesture = mobilePlayWithUserGesture;
+
+    function showIntegrationStartGate() {
+        if(integrationStartValidated || integrationIssue)return;
+        if(frame)frame.src='about:blank';
+        hide(frameHost);hidePreload();
+        if(document.getElementById('zx-integration-start'))return;
+        const box=document.createElement('div');box.id='zx-integration-start';
+        box.className='zx-gate';box.style.cssText='z-index:49;cursor:default;color:#fff;font-family:inherit;';
+        const contentTitle=String((gate && (gate.dataset.contentTitle || gate.querySelector('.zx-gate__title')?.textContent)) || '').trim();
+        const backdropSrc=(gate && (gate.dataset.backdrop || gate.querySelector('.zx-gate__backdrop')?.getAttribute('src'))) || '';
+        const posterSrc=(gate && (gate.dataset.poster || gate.querySelector('.zx-gate__poster')?.getAttribute('src'))) || '';
+        const logoSrc=(gate && (gate.dataset.logo || gate.querySelector('.zx-gate__logo')?.getAttribute('src'))) || '';
+        if(backdropSrc){
+          const backdrop=document.createElement('img');backdrop.className='zx-gate__backdrop';backdrop.src=backdropSrc;backdrop.alt='';backdrop.decoding='async';backdrop.draggable=false;backdrop.setAttribute('aria-hidden','true');box.appendChild(backdrop);
+        }
+        const veil=document.createElement('div');veil.className='zx-gate__veil';veil.setAttribute('aria-hidden','true');box.appendChild(veil);
+        const panel=document.createElement('div');panel.className='zx-gate__panel';
+        if(posterSrc){
+          const poster=document.createElement('img');poster.className='zx-gate__poster';poster.src=posterSrc;poster.alt='';poster.decoding='async';poster.loading='eager';poster.draggable=false;poster.setAttribute('aria-hidden','true');panel.appendChild(poster);
+        }
+        const meta=document.createElement('div');meta.className='zx-gate__meta';
+        if(logoSrc){
+          const logo=document.createElement('img');logo.className='zx-gate__logo';logo.src=logoSrc;logo.alt=contentTitle||'';logo.decoding='async';logo.loading='eager';logo.draggable=false;meta.appendChild(logo);box.classList.add('has-logo');
+        }
+        const title=document.createElement('p');title.className='zx-gate__title';title.textContent=contentTitle || 'Lancer la lecture';
+        const actions=document.createElement('div');actions.className='zx-gate__actions';
+        const button=document.createElement('button');button.type='button';button.className='zx-gate__play zx-gate__play--cta';button.setAttribute('aria-label','Lire · ouvrir une publicité');
+        const playIcon=gateBtn && gateBtn.querySelector('svg');
+        const iconWrap=document.createElement('span');iconWrap.className='zx-gate__play-icon';iconWrap.setAttribute('aria-hidden','true');
+        if(playIcon)iconWrap.appendChild(playIcon.cloneNode(true));else iconWrap.textContent='▶';
+        const cta=document.createElement('span');cta.className='zx-gate__play-label';cta.textContent=!COMMON_GATE&&!adFreeSource()&&readerFrequencyRequired===2?'Ouvrir la publicité · 1 / 2':'Lire maintenant';
+        button.append(iconWrap,cta);
+        const label=document.createElement('p');label.className='zx-gate__txt zx-gate__txt--cta';label.hidden=true;label.setAttribute('aria-live','polite');
+        actions.append(button,label);
+        meta.append(title,actions);
+        panel.appendChild(meta);
+        const text=document.createElement('p');text.className='zx-gate__txt zx-gate__txt--help';text.textContent='Une publicité s’ouvre. Fermez-la, puis revenez au lecteur.';
+        if (!COMMON_GATE && adFreeSource()) text.hidden = true;
+        box.append(panel,text);
+        const setCta=function(msg){cta.textContent=msg;label.hidden=true;};
+        const setStatus=function(msg){label.hidden=false;label.textContent=msg;};
+
+        const finishStart=function(){
+            integrationStartValidated=true;
+            controlAdPolicy.initial=true;controlAdPolicy.lastAdAt=Date.now();
+            box.remove();bootAutoPlayback();
+        };
+        if (COMMON_GATE) {
+            installCommonGate(box, actions, button, setCta, setStatus, finishStart);
+            playerEl.appendChild(box);
+            return;
+        }
+        const onStart=function(event){
+            if(!event.isTrusted || integrationIssue || button.disabled || startSourcePending)return;
+            if (adFreeSource()) {
+                integrationStartValidated = true;
+                box.remove();
+                bootAutoPlayback();
+                return;
+            }
+            if(!readerFrequencyUrl){if(openAd(nextSmartlinkUrl(),window,true))finishStart();return;}
+            const url=new URL(readerFrequencyUrl,location.href);url.searchParams.set('step',String(readerFrequencyOpened+1));
+            if(!openAd(url.href,window,true))return;
+            button.disabled=true;box.style.cursor='wait';setStatus('Vérification de l’ouverture…');
+            const status=new URL(readerFrequencyUrl,location.href);status.pathname='/api/partner-v2/status';
+            let attempts=0;const poll=async function(){
+                try{const response=await fetch(status.href,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(5000)});if(response.ok){const data=await response.json();if([1,2].includes(data.required)&&Number.isInteger(data.opened)&&data.opened>=0&&data.opened<=data.required){readerFrequencyRequired=data.required;readerFrequencyOpened=data.opened;if(data.opened>=data.required){finishStart();return;}if(data.opened>=Number(url.searchParams.get('step'))){button.disabled=false;box.style.cursor='pointer';setCta('Dernière publicité · 2 / 2');return;}}}}catch(_){}
+                if(++attempts<12 && box.isConnected)setTimeout(poll,700);else{button.disabled=false;box.style.cursor='pointer';setCta('Ouverture non confirmée · réessayer');}
+            };void poll();
+        };
+        box.addEventListener('click', onStart);
+        box.setAttribute('role','button');
+        box.tabIndex=0;
+        box.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();onStart(event);}});
+        playerEl.appendChild(box);
+    }
+    function installCommonGate(box, actions, button, setCta, setStatus, finishStart) {
+        const statusUrl = new URL(readerFrequencyUrl, location.href);
+        statusUrl.pathname = '/api/partner-v2/status';
+        const widget = document.createElement('div');
+        widget.style.maxWidth = '100%';
+        widget.style.overflow = 'hidden';
+        actions.prepend(widget);
+        button.style.pointerEvents = 'auto';
+        button.disabled = true;
+        let widgetId;
+        let verified = false;
+        let pending = false;
+        const unlock = () => {
+            v2Locked = false;
+            finishStart();
+        };
+        const ready = () => {
+            verified = true;
+            button.disabled = false;
+            setCta('Lire maintenant');
+        };
+        const retry = () => {
+            verified = false;
+            pending = false;
+            button.disabled = false;
+            setCta('Réessayer la vérification');
+            setStatus('La vérification de sécurité doit être relancée.');
+        };
+        async function showChallenge() {
+            button.disabled = true;
+            setCta('Vérification de sécurité…');
+            try {
+                const response = await fetch(statusUrl, {cache:'no-store', signal:AbortSignal.timeout(3000)});
+                const status = response.ok ? await response.json() : null;
+                if (status?.unlocked === true) { unlock(); return; }
+                if (status?.verified === true) { ready(); return; }
+            } catch (_) {}
+            if (widgetId !== undefined) { window.turnstile.reset(widgetId); return; }
+            try {
+                if (!window.turnstile) {
+                    await new Promise((resolve,reject)=>{
+                        const api = document.createElement('script');
+                        const timeout = setTimeout(()=>{api.remove();reject();},8000);
+                        api.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                        api.onload = ()=>{clearTimeout(timeout);resolve();};
+                        api.onerror = ()=>{clearTimeout(timeout);api.remove();reject();};
+                        document.head.appendChild(api);
+                    });
+                }
+                widgetId = window.turnstile.render(widget, {
+                    sitekey: TURNSTILE_KEY, action: 'reader_play', theme: 'dark',
+                    size: 'compact', appearance: 'interaction-only',
+                    callback: async challenge => {
+                        try {
+                            const response = await fetch(statusUrl, {
+                                method:'POST', cache:'no-store', signal:AbortSignal.timeout(7000),
+                                headers:{'Content-Type':'application/json'}, body:JSON.stringify({challenge})
+                            });
+                            if (response.ok && (await response.json()).ok === true) { ready(); return; }
+                        } catch (_) {}
+                        retry();
+                    },
+                    'error-callback': retry,
+                    'expired-callback': () => { if (!verified) retry(); }
+                });
+            } catch (_) { retry(); }
+        }
+        button.addEventListener('click', event => {
+            if (!event.isTrusted || pending || integrationIssue) return;
+            if (!verified) { void showChallenge(); return; }
+            const opened = window.open(readerFrequencyUrl, '_blank', 'noopener');
+            // Some browsers return null for noopener even when the tab opened.
+            pending = true;
+            button.disabled = true;
+            setStatus('Revenez au lecteur après l’ouverture du lien.');
+            let attempts = 0;
+            async function checkOpening() {
+                if (!box.isConnected) return;
+                try {
+                    const response = await fetch(statusUrl, {cache:'no-store', signal:AbortSignal.timeout(4000)});
+                    const status = response.ok ? await response.json() : null;
+                    if (status?.unlocked === true) { unlock(); return; }
+                    if (status?.verified === false) { retry(); return; }
+                } catch (_) {}
+                if (++attempts < 10) { setTimeout(checkOpening, 650); return; }
+                pending = false;
+                button.disabled = false;
+                setStatus(opened ? 'Ouverture non confirmée. Réessayez.' : 'Autorisez l’ouverture du nouvel onglet, puis réessayez.');
+            }
+            void checkOpening();
+        });
+        void showChallenge();
+    }
+
+    function bootAutoPlayback() {
+        if(!integrationStartValidated){showIntegrationStartGate();return;}
+        if (integrationIssue) return;
+        hide(gate);
+        hidePartnerMobileGate();
+        hideMobilePartnerTap();
+        revealPartnerStream();
+        requestPlayback();
+        show(frameHost);
+        showPreload();
+        playerEl.classList.add('is-playing');
+
+        if (INITIAL_PLAY && INITIAL_PLAY.source === selectedSource && INITIAL_PLAY.ok && INITIAL_PLAY.stream_url && frame?.src && frame.getAttribute('src')!=='about:blank') {
+            unlocked = true;
+            usedInitialPlay = true;
+            currentProvider = INITIAL_PLAY.provider || '';
+            finishReservedControlAd();
+            cachedStreamUrl = normalizeStreamUrl(withEmbedMobile(INITIAL_PLAY.stream_url));
+            syncSources(INITIAL_PLAY);
+            scheduleFrameReady();
+            tryWarmup();
+            setTimeout(tryWarmup, 80);
+            setTimeout(tryWarmup, 250);
+            startInnerOnce();
+            scheduleMobilePlayRetry();
+            return;
+        }
+
+        preloadStream().catch(function () {
+            launch().catch(function () {});
+        });
+    }
+
+    // Independent, best-effort analytics. No await in the playback pipeline,
+    // no media request and no aggressive retries if this endpoint is unavailable.
+    const audienceToken = "ddffbe33e53498428e1d63bcec42aac24e5742fc859330d86e3af0341ba9613a";
+    let audienceLastSent = 0;
+    let audienceRegistered = false;
+    let audiencePaused = false;
+    let audienceBusy = false;
+    let audienceTimer;
+    async function audiencePing() {
+        if (audienceBusy) return;
+        const eligible = playbackStarted && playIntent && currentProvider !== 'blinkflux';
+        let active = eligible && !audiencePaused;
+        try {
+            const media = frame.contentDocument && frame.contentDocument.querySelector('video');
+            if (media) active = eligible && !media.paused && !media.ended;
+        } catch (_) {}
+        if (!active && !audienceRegistered) return;
+        const now = Date.now();
+        if (active && now - audienceLastSent < 40000) return;
+        audienceBusy = true;
+        audienceLastSent = now;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        try {
+            const response = await fetch('/api/embed-audience/heartbeat', {
+                method: 'POST', credentials: 'omit', cache: 'no-store',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({sid: SID, token: audienceToken, active: !!active}),
+                signal: controller.signal
+            });
+            if (response.ok) audienceRegistered = !!active;
+        } catch (_) {} finally {clearTimeout(timeout); audienceBusy = false;}
+    }
+    window.addEventListener('message', function (event) {
+        if (!frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+        if (event.data === 'zenix_playback_started') { audiencePaused = false; setTimeout(audiencePing, 0); }
+        if (event.data === 'zenix_embed_paused') { audiencePaused = true; setTimeout(audiencePing, 0); }
+    });
+    function scheduleAudiencePing() {
+        audienceTimer = setTimeout(function () { audiencePing(); scheduleAudiencePing(); }, 42000 + Math.random() * 6000);
+    }
+    setTimeout(audiencePing, 5000);
+    scheduleAudiencePing();
+    window.addEventListener('pagehide', function () {
+        clearTimeout(audienceTimer);
+        if (!audienceRegistered) return;
+        try { navigator.sendBeacon('/api/embed-audience/heartbeat', new Blob([JSON.stringify({sid: SID, token: audienceToken, active: false})], {type:'application/json'})); } catch (_) {}
+    });
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) { audienceLastSent = 0; audienceRegistered = false; clearTimeout(audienceTimer); audiencePing(); scheduleAudiencePing(); }
+    });
+
+    async function prepareStartSource() {
+        const probeS4 = lang === 'vf' && blinkChoice && blinkChoice.available === null;
+        if (!probeS4 && selectedSource && selectedSource !== 's3') return;
+        startSourcePending = true;
+        try {
+            const query = new URLSearchParams({sid: SID, lang, probe_s4: probeS4 ? '1' : '0'});
+            const response = await fetch('/api/embed-player/sources?' + query, {
+                credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(3200)
+            });
+            if (!response.ok) return;
+            const data = await response.json();
+            if (data.s4_available === false) {
+                blinkChoice = null;
+                sourceChoices = sourceChoices.filter(choice => choice.id !== 's4');
+            }
+            if (Array.isArray(data.choices) && data.choices.length) {
+                const choices = [...data.choices];
+                if (blinkChoice && !choices.some(choice => choice.id === 's4')) choices.push(blinkChoice);
+                selectedSource = preferredSource(choices)?.id || '';
+                syncSources({sources: choices, source: selectedSource});
+            }
+        } catch (_) {
+            // Use the shell's cached source list if the metadata check times out.
+        } finally {
+            startSourcePending = false;
+        }
+    }
+
+    async function startReader() {
+    await prepareStartSource();
+    syncSources({sources: sourceChoices, source: selectedSource});
+    if (V2 && v2Locked && adFreeSource()) {
+        document.getElementById('zx-v2-gate')?.remove();
+        bootAutoPlayback();
+    } else if (V2 && v2Locked) {
+        const v2Gate=document.getElementById('zx-v2-gate'),v2Button=document.getElementById('zx-v2-open'),v2Status=document.getElementById('zx-v2-status');
+        const v2Open="";
+        let v2Poll=null,v2Busy=false,v2Deadline=0,v2Opened=0,v2Required=1,v2Expected=0;
+        const v2Copy=document.getElementById('zx-v2-copy');
+        function showV2Progress(){
+            v2Button.textContent=v2Required===2?(v2Opened===0?'Ouvrir la publicité · 1 / 2':'Dernière publicité · 2 / 2'):'Lire maintenant ↗';
+            if(v2Copy)v2Copy.textContent=v2Required===2?'Deux ouvertures avant cette séance. Fermez chaque publicité, puis revenez ici. Aucune coupure pendant la lecture.':'Ouvrez la publicité, fermez-la, puis revenez ici pour regarder.';
+        }
+        async function checkV2() {
+            if (!v2Locked || v2Busy || Date.now()>v2Deadline) return;
+            v2Busy=true;const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),4000);
+            try {
+                const statusUrl=new URL(v2Open,location.href);statusUrl.pathname='/api/partner-v2/status';
+                const response=await fetch(statusUrl.href,{cache:'no-store',credentials:'omit',signal:abort.signal});
+                const progress=response.ok?await response.json():null;
+                if(progress?.unlocked===true){
+                    v2Locked=false;clearTimeout(v2Poll);v2Gate.remove();userPlayGesture=true;
+                    sourceDiscoveryAttempts=0;sourceDiscoveryDeadline=Date.now()+180000;scheduleSourceDiscovery(1000);
+                    bootAutoPlayback();return;
+                }
+                if(progress && [1,2].includes(progress.required) && Number.isInteger(progress.opened) && progress.opened>=0 && progress.opened<=progress.required){
+                    v2Opened=progress.opened;v2Required=progress.required;showV2Progress();
+                    if(v2Opened>=v2Expected){
+                        clearTimeout(v2Poll);v2Deadline=0;v2Button.disabled=false;
+                        v2Status.textContent=v2Opened>0?'Première ouverture enregistrée. Cliquez pour ouvrir la dernière publicité.':'Cette publicité aide à financer le lecteur. Aucun temps d’attente imposé.';
+                        return;
+                    }
+                }
+            } catch(_) {} finally {clearTimeout(timeout);v2Busy=false;}
+            if(v2Locked && Date.now()<v2Deadline)v2Poll=setTimeout(checkV2,1200);
+            else if(v2Locked){v2Button.disabled=false;v2Status.textContent='La lecture n’a pas été débloquée. Cliquez sur Lire pour réessayer.';}
+        }
+        v2Button?.addEventListener('click',()=>{
+            const openUrl=new URL(v2Open,location.href);openUrl.searchParams.set('step',String(v2Opened+1));
+            const opened=window.open(openUrl.href,'_blank');
+            if(!opened){v2Status.textContent='Votre navigateur bloque la publicité. Autorisez son ouverture, puis cliquez sur Lire.';return;}
+            try{opened.opener=null;}catch(_){}
+            rememberReaderAd();
+            v2Expected=v2Opened+1;
+            v2Button.disabled=true;v2Status.textContent='Vous pouvez fermer la publicité et revenir ici. Vérification de l’ouverture…';v2Deadline=Date.now()+45000;checkV2();
+        });
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v2Locked&&v2Deadline>Date.now())checkV2();});
+        v2Button.disabled=true;v2Deadline=Date.now()+45000;checkV2();
+    } else if (!integrationIssue) {
+        bootAutoPlayback();
+    }
+    }
+    void startReader();
+})();
+</script>
+    <style id="zx-center-contrast-universal">
+.player-container .big-play-btn,.player-container .center-play-btn,#video-container .plyr__control--overlaid,#video-container .nocta-play-btn,.zx-embed .zx-gate__play{
+ background:rgba(12,12,14,.92)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.36)!important;border-radius:50%!important;
+ box-shadow:0 8px 28px #0006,inset 0 1px 0 #ffffff0d!important;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.player-container .big-play-btn svg,.player-container .center-play-btn svg,#video-container .plyr__control--overlaid svg,#video-container .nocta-play-btn svg,.zx-embed .zx-gate__play svg{color:#fff!important;filter:none!important}
+.player-container .big-play:hover .big-play-btn,.player-container .center-play-btn:hover,#video-container .plyr__control--overlaid:hover,#video-container .nocta-play-btn:hover,.zx-embed .zx-gate__play:hover{background:rgba(28,28,31,.96)!important;border-color:rgba(255,255,255,.65)!important}
+.player-container .big-play-btn:focus-visible,.player-container .center-play-btn:focus-visible,#video-container .plyr__control--overlaid:focus-visible,#video-container .nocta-play-btn:focus-visible,.zx-embed .zx-gate__play:focus-visible{outline:2px solid #fff!important;outline-offset:5px}
+</style>
+</body>
+</html>

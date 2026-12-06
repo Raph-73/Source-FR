@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    
+    <script>
+    (function () {
+        if (!('serviceWorker' in navigator)) return;
+        try {
+            caches.keys().then(function (keys) {
+                keys.filter(function (k) { return k.indexOf('zenix-') === 0; }).forEach(function (k) {
+                    caches.delete(k);
+                });
+            });
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+                regs.forEach(function (r) {
+                    var workers = [r.active, r.waiting, r.installing];
+                    var isPush = workers.some(function (worker) {
+                        return worker && new URL(worker.scriptURL).pathname === '/3231865.sw.js';
+                    });
+                    if (!isPush) r.unregister();
+                });
+            });
+        } catch (e) {}
+    })();
+    </script>
+    
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>Zenix ★ Films et Séries Gratuits en HD et 4K</title>
+
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://fluxora.sbs/embed-stream/aHR0cHM6Ly9oZWl3YXN0cmVhbS5mci9lbWJlZC9tb3ZpZS8xNDAwOTQwP2xhbmc9dmYmYXV0b3BsYXk9MSZuYW1lPUZsdXhvcmEmY29sb3I9ZmZmZmZmJnRleHQ9ZjNmNGY2JmJnPTEwMTExNCZyYWRpdXM9MTImZXBpc29kZXM9MCZoaWRlPW5leHQmc2l0ZT1wa19zNGV3Wk95eUtWd1RrVGl2" />
+
+    
+
+    
+    <link rel="icon" href="https://fluxora.sbs/static/favicon.ico" type="image/x-icon">
+
+    
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .aspect-video {
+            aspect-ratio: 16/9;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .hidden { display: none !important; }
+
+        .h-full {
+            height: 100%;
+        }
+    </style>
+
+    
+        <script>
+    window.__zxLoadCast = function () {
+        if (window.__zxCastRequested) return;
+        window.__zxCastRequested = true;
+        var s = document.createElement('script');
+        s.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';
+        s.async = true;
+        document.head.appendChild(s);
+    };
+    </script>
+    </head>
+
+<body class="overflow-hidden dark:bg-gray-950">
+            
+    <script>
+        document.cookie = 'zenix_stream_gate=' + "1793269558.be6c01580c5ec9f23ea29d8f330ebd1e.6e30a71e6959eda66e14100939ecae1870e643e5702a68a72c4ad224638b7a9b" + '; Max-Age=14400; Path=/; Secure; SameSite=Lax';
+    </script>
+            <input type="hidden" id="encrypted-source" value="aHR0cHM6Ly9oZWl3YXN0cmVhbS5mci9lbWJlZC9tb3ZpZS8xNDAwOTQwP2xhbmc9dmYmYXV0b3BsYXk9MSZuYW1lPUZsdXhvcmEmY29sb3I9ZmZmZmZmJnRleHQ9ZjNmNGY2JmJnPTEwMTExNCZyYWRpdXM9MTImZXBpc29kZXM9MCZoaWRlPW5leHQmc2l0ZT1wa19zNGV3Wk95eUtWd1RrVGl2">
+    <input type="hidden" id="video-id" value="10529">
+    
+        
+    
+    
+    
+    <input type="hidden" id="episode-id" value="">
+        <input type="hidden" id="movie-id" value="10529">
+    <input type="hidden" id="content-tmdb" value="1400940">
+    <input type="hidden" id="content-season" value="1">
+    <input type="hidden" id="content-episode" value="1">
+    <input type="hidden" id="content-is-movie" value="1">
+    <input type="hidden" id="is-movie" value="1">
+    <input type="hidden" id="is-authenticated" value="0">
+            <input type="hidden" id="guest-watch-meta" value='{"type":"movie","postId":10529,"episodeId":null,"slug":"clayface","season":null,"episode":null,"title":"Clayface","image":"https:\/\/image.tmdb.org\/t\/p\/original\/1A7s8zG4PF6YoJrncrTO6N4r0Sx.jpg","watchUrl":"https:\/\/fluxora.sbs\/movie\/clayface"}'>
+        <meta name="csrf-token" content="">
+            <style>#btn-cast { display: none !important; pointer-events: none !important; }</style>
+    
+            <script defer src="/static/js/reader-chrome-bridge.js?v=20261012-2"></script>
+        <style>
+        /* Zenix embed iframe: 16:9 centered box (PC + mobile) */
+        html, body {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            background: #000 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .aspect-video, .zenix-container, #video-container, .nocta-player-wrap {
+            position: relative !important;
+            inset: unset !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            aspect-ratio: 16/9 !important;
+            max-height: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            flex-shrink: 0 !important;
+        }
+        .plyr {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            max-height: 100% !important;
+            display: block !important;
+            overflow: hidden !important;
+        }
+        .plyr::before, .plyr::after {
+            content: none !important;
+            display: none !important;
+            padding: 0 !important;
+        }
+        .plyr__video-wrapper {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: #000 !important;
+        }
+        .plyr__video-wrapper video, .plyr video, video {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            object-position: center center !important;
+            background: #000 !important;
+        }
+        .plyr__controls {
+            position: absolute !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            z-index: 20 !important;
+            padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        @media (max-width: 768px) {
+            .plyr__controls { padding-left: 8px !important; padding-right: 8px !important; }
+        }
+        #iframe-player {
+            position: absolute;
+            inset: 0;
+            width: 100% !important;
+            height: 100% !important;
+            border: 0;
+            display: block;
+        }
+        </style>
+        <div class="w-full aspect-video">
+            <iframe id="iframe-player" class="w-full h-full" src="about:blank" title="Lecteur vidéo" allowtransparency allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        
+        <script>
+(function(){
+  if(window.__zxReaderControlBridge)return;
+  window.__zxReaderControlBridge=true;
+  const touchClicks=new WeakMap();
+  let pendingAction=null;
+  function reportControl(event,action){
+    if(!event||!event.isTrusted||document.hidden)return;
+    if(!event.target||typeof event.target.closest!=='function')return;
+    if(event.defaultPrevented&&!action)return;
+    const explicit=action==='play-toggle'||action==='seek';
+    const control=event.target.closest('button,[role="button"],#progressContainer,input[type="range"]')
+      ||(explicit&&event.target.closest('#video-container'));
+    // Double-tap seeking currently commits on touchstart. Count it on the
+    // matching touchend, never try to open a tab before browser activation.
+    if(event.type==='touchstart'){
+      if(explicit&&control)pendingAction={control,action,at:Date.now()};
+      return;
+    }
+    if(event.type==='click'||event.type==='touchend'){
+      if(!control)return;
+      const now=Date.now();
+      if(event.type==='touchend'){
+        if(!event.changedTouches||event.changedTouches.length!==1)return;
+        touchClicks.set(control,now);
+      }else if(touchClicks.has(control)&&now-touchClicks.get(control)<800){
+        touchClicks.delete(control);return;
+      }
+    }else if(event.type!=='keydown')return;
+    try{if(typeof window.parent.zxReaderControlGesture==='function')window.parent.zxReaderControlGesture(window,event,explicit?action:undefined);}catch(_){}
+  }
+  window.zxReportReaderAction=reportControl;
+  document.addEventListener('click',event=>reportControl(event),true);
+  document.addEventListener('touchend',function(event){
+    const pending=pendingAction;pendingAction=null;
+    if(pending&&Date.now()-pending.at<700&&pending.control.contains(event.target))reportControl(event,pending.action);
+    else reportControl(event);
+  },true);
+  document.addEventListener('touchcancel',function(){pendingAction=null;},true);
+  document.addEventListener('keydown',event=>reportControl(event),true);
+})();
+</script>
+    <template id="zx-cinema-template"><div class="controls zx-cinema-controls" id="controls">
+      <div class="progress-container" id="progressContainer" role="slider" tabindex="0" aria-label="Position de lecture" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="Vidéo en chargement" >
+        <div class="progress-bar">
+          <div class="progress-buffered" id="progressBuffered"></div>
+          <div class="progress-filled" id="progressFilled"></div>
+        </div>
+        <div class="progress-segments" id="progressSegments"></div>
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+      
+      <div class="cc-menu" id="ccMenu"></div>
+      <div class="controls-row">
+        <button class="ctrl-btn" id="playPauseBtn" title="Lecture/Pause">
+          <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        
+        <button class="ctrl-btn rewind-fwd" id="rewindBtn" title="-10s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg>
+        </button>
+        
+        <button class="ctrl-btn rewind-fwd" id="forwardBtn" title="+10s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg>
+        </button>
+        
+        <div class="volume-group">
+          <button class="ctrl-btn" id="muteBtn" title="Muet">
+            <svg id="volumeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+            <svg id="muteIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <input aria-label="Volume" type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+        </div>
+        
+        <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+        
+        <div class="spacer"></div>
+        
+        <button class="ctrl-btn" id="ccBtn" title="Sous-titres" style="font-size:11px;font-weight:700">CC</button>
+        
+        <button class="ctrl-btn speed-btn" id="speedBtn" title="Vitesse">1x</button>
+        
+        <button class="ctrl-btn pip-btn" id="pipBtn" title="Picture-in-Picture">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <rect x="12" y="10" width="8" height="6" rx="1" fill="currentColor" stroke="none"></rect>
+          </svg>
+        </button>
+        
+        <button class="ctrl-btn" id="castBtn" title="Diffuser (Chromecast)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"></path>
+            <line x1="2" y1="20" x2="2.01" y2="20"></line>
+          </svg>
+        </button>
+        
+        <button class="ctrl-btn" id="fullscreenBtn" title="Plein écran">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+</template>
+        <script src="https://fluxora.sbs/static/js/zenix-guest-watch.js" defer></script>
+                <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    // Ne pas charger l'iframe externe au mount : en navigation privée
+                    // (Safari/Firefox) le 3rd-party est bloqué sans geste utilisateur.
+                    // Le parent appelle zenixStartPlayback() après smartlinks / play.
+                    var delegatedIframeReadyPosted = false;
+                    var zenixIframeEl = document.getElementById('iframe-player');
+                    function notifyDelegatedIframeReady() {
+                        if (delegatedIframeReadyPosted || !zenixIframeEl) return;
+                        if (!zenixIframeEl.src || zenixIframeEl.src === 'about:blank') return;
+                        delegatedIframeReadyPosted = true;
+                        try {
+                            window.parent.postMessage(
+                                { type: 'zenix-playback-ready', delegated_reader: 'iframe' },
+                                window.location.origin
+                            );
+                            window.parent.postMessage('zenix_playback_started', window.location.origin);
+                        } catch (e) {}
+                    }
+                    if (zenixIframeEl) {
+                        zenixIframeEl.addEventListener('load', function () {
+                            window.setTimeout(notifyDelegatedIframeReady, 100);
+                        });
+                    }
+                    window.zenixStopPlayback = function () {
+                        var iframe = document.getElementById('iframe-player');
+                        delegatedIframeReadyPosted = false;
+                        window.__zenixIframePlaybackStarted = false;
+                        if (iframe) {
+                            try { iframe.src = 'about:blank'; } catch (e) {}
+                        }
+                    };
+                    window.addEventListener('message', function (e) {
+                        if (e && e.data && typeof e.data === 'object' && e.data.type === 'zenix-stop') {
+                            window.zenixStopPlayback();
+                        }
+                        if (e && (e.data === 'zenix_playback_started' || e.data === 'playing' || e.data === 'play')) {
+                            notifyDelegatedIframeReady();
+                        }
+                    });
+                    window.zenixStartPlayback = function () {
+                        var enc = document.getElementById('encrypted-source');
+                        var iframe = document.getElementById('iframe-player');
+                        if (iframe && enc && enc.value) {
+                            if (!iframe.src || iframe.src === 'about:blank') {
+                                iframe.src = atob(enc.value);
+                            }
+                            window.__zenixIframePlaybackStarted = true;
+                            window.setTimeout(notifyDelegatedIframeReady, 120);
+                        }
+                    };
+                    (function () {
+                        var enc = document.getElementById('encrypted-source');
+                        var iframe = document.getElementById('iframe-player');
+                        if (enc && iframe && enc.value && (!iframe.src || iframe.src === 'about:blank')) {
+                            try {
+                                iframe.src = atob(enc.value);
+                                window.__zenixIframePlaybackStarted = true;
+                            } catch (e) {}
+                        }
+                    })();
+                                            // Zenix HD Boost Toggle
+                        var boostBtn = document.getElementById('zenix-boost-toggle');
+                        if (boostBtn) {
+                            boostBtn.addEventListener('click', function() {
+                                var isBoosted = videoElement.classList.toggle('zenix-hd-boost');
+                                boostBtn.classList.toggle('active', isBoosted);
+                                showToast(isBoosted ? '✨ Mode Boost HD Activé (Contraste & Netteté Max)' : 'Mode Standard Restauré', 2500);
+                            });
+                        }
+                });
+            </script>
+        <link rel="stylesheet" href="/static/css/cinema-controls.css?v=20261011-center-1">
+        <script>
+    // Check shortly after load, then infrequently while the page stays open.
+    (function() {
+        function checkRadar() {
+            fetch('/radar.json', { cache: 'no-cache' })
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                        if (data.active && data.session_id) {
+                            var lastId = localStorage.getItem('zenix_radar_id');
+                            if (lastId !== data.session_id) {
+                                localStorage.setItem('zenix_radar_id', data.session_id);
+                                
+                                // Réponse au Radar
+                                var token = document.querySelector('meta[name="csrf-token"]');
+                                var headers = {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json'
+                                };
+                                
+                                if (token) {
+                                    headers['X-CSRF-TOKEN'] = token.content;
+                                }
+                                
+                                fetch('/api/radar/ping', {
+                                    method: 'POST',
+                                    headers: headers,
+                                    body: JSON.stringify({ session_id: data.session_id })
+                                }).catch(function() {});
+                            }
+                        }
+                })
+                .catch(function() {});
+        }
+
+        setTimeout(function() {
+            checkRadar();
+            setInterval(checkRadar, 600000);
+        }, 4000);
+    })();
+</script>
+    <style id="zx-center-contrast-universal">
+.player-container .big-play-btn,.player-container .center-play-btn,#video-container .plyr__control--overlaid,#video-container .nocta-play-btn,.zx-embed .zx-gate__play{
+ background:rgba(12,12,14,.92)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.36)!important;border-radius:50%!important;
+ box-shadow:0 8px 28px #0006,inset 0 1px 0 #ffffff0d!important;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.player-container .big-play-btn svg,.player-container .center-play-btn svg,#video-container .plyr__control--overlaid svg,#video-container .nocta-play-btn svg,.zx-embed .zx-gate__play svg{color:#fff!important;filter:none!important}
+.player-container .big-play:hover .big-play-btn,.player-container .center-play-btn:hover,#video-container .plyr__control--overlaid:hover,#video-container .nocta-play-btn:hover,.zx-embed .zx-gate__play:hover{background:rgba(28,28,31,.96)!important;border-color:rgba(255,255,255,.65)!important}
+.player-container .big-play-btn:focus-visible,.player-container .center-play-btn:focus-visible,#video-container .plyr__control--overlaid:focus-visible,#video-container .nocta-play-btn:focus-visible,.zx-embed .zx-gate__play:focus-visible{outline:2px solid #fff!important;outline-offset:5px}
+</style>
+</body>
+
+</html>

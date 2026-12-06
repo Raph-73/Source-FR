@@ -1,0 +1,19 @@
+HTTP/1.1 302 Found
+Date: Fri, 20 Nov 2026 17:02:25 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+alt-svc: h3=":443"; ma=86400
+Cache-Control: no-store
+location: https://strm9.uqload.vc/hls2/01/05649/ohaytlia89ch_o/master.m3u8?t=8HeCfePOcooxOVZLV5w9mttDJz1Z51O2mmYZfVxDyrc&s=1795194128&e=14400&v=183068&i=0.0&sp=0
+referrer-policy: no-referrer
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+via: 1.1 Caddy
+x-content-type-options: nosniff
+x-frame-options: DENY
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=nFv2R%2F4VorqzvGiiDJX8btHPUgg9Mhm%2B2SrfGc7Bs%2Bdh%2B9QrVfRHua9GRq%2BUORV%2BJvV%2B1nj1nG%2FT%2BJGUCN01Z9zqYHAYp%2BdM7MRjpMGnoGCtotFZ3h8TY4v2"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5d905b37cb5e237-MRS
+

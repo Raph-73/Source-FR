@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SportStream — Streaming Sport en Direct Gratuit | F1, Foot, Rugby</title>
+<meta name="description" content="Regardez le sport en direct et gratuitement : F1, Ligue 1, Champions League, Rugby Top 14, NBA. Canal+, beIN Sports, RMC Sport, Eurosport disponibles sans abonnement sur SportStream.">
+<meta name="keywords" content="streaming sport gratuit, regarder F1 en direct, Ligue 1 gratuit, Champions League direct, Canal Plus gratuit, beIN Sports gratuit, RMC Sport live, regarder foot en direct, F1 direct gratuit, sport en streaming, NBA direct gratuit, rugby en direct">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="8CmnQ7mrtB3aCI30xilA38xFpIhwgkKcR1vdVbBrPS0">
+<link rel="canonical" href="https://sportingstream.site/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sportingstream.site/">
+<meta property="og:title" content="SportStream — Streaming Sport en Direct Gratuit">
+<meta property="og:description" content="F1, Ligue 1, Champions League, NBA en direct et gratuitement. Canal+, beIN Sports, RMC Sport disponibles sans abonnement.">
+<meta property="og:image" content="https://sportingstream.site/logo.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SportStream">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SportStream — Sport en direct gratuit">
+<meta name="twitter:description" content="Toutes vos chaînes sport en direct : football, rugby, tennis, F1 et plus.">
+<meta name="twitter:image" content="https://sportingstream.site/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<script src="/vendor/hls.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://czernik.org">
+<link rel="dns-prefetch" href="https://capitalhospitals.org">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg:#07080d; --surface:#0f1119; --surface2:#161a26; --border:#1e2235;
+  --fg:#eceef5; --fg2:#8b93aa; --fg3:#555c72;
+  --accent:#e8304a; --accent2:#ff6b35; --live:#22c55e;
+  --font-head:'Barlow Condensed',sans-serif; --font-body:'Barlow',sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+body { background:var(--bg); background-image:radial-gradient(ellipse 120% 50% at 50% -10%, rgba(232,48,74,.07), transparent 60%); color:var(--fg); font-family:var(--font-body); font-size:15px; line-height:1.5; min-height:100vh; -webkit-font-smoothing:antialiased; }
+button { font:inherit; color:inherit; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.wrap { max-width:1400px; margin:0 auto; padding-inline:max(16px, env(safe-area-inset-left, 0px)); }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(1.4); } }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+/* NAV */
+nav { position:sticky; top:0; z-index:100; background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent); }
+.nav-inner { height:60px; display:flex; align-items:center; gap:20px; }
+.logo { font-family:var(--font-head); font-weight:900; font-size:22px; letter-spacing:.04em; text-transform:uppercase; display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.logo-dot { width:8px; height:8px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite; }
+.logo-img { height:1.5em; width:1.5em; border-radius:24%; object-fit:cover; display:block; flex:none; }
+/* Pubs latérales : gratte-ciel 160x600, un par colonne, centré verticalement.
+   Visibles seulement si l'écran est assez large (160px tient dans la marge). */
+/* Colonnes de pubs 160x600 sur les côtés, sur toute la hauteur de la page (site.js en met autant que la page en permet).
+   Dès 1500 px de large, le contenu se resserre pour leur laisser la place. */
+.rail-ad { position:absolute; top:96px; width:160px; z-index:5; display:none; flex-direction:column; gap:48px; }
+.bas-ads { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:40px 0 8px; }
+.bas-ads iframe { width:300px; height:250px; border:0; display:block; flex:none; }
+@media (max-width:700px) { .bas-ads iframe:nth-child(n+3) { display:none; } }   /* 2 sur téléphone */
+.rail-ad iframe { width:160px; height:600px; border:0; display:block; border-radius:8px; flex:none; }
+.rail-ad.left { left:calc((100vw - var(--wrap-w)) / 4 - 80px); }
+.rail-ad.right { right:calc((100vw - var(--wrap-w)) / 4 - 80px); }
+@media (min-width:1500px) { :root { --wrap-w:min(1400px, calc(100vw - 400px)); } .wrap { max-width:var(--wrap-w); } .rail-ad { display:flex; } }
+.nav-filters { display:flex; gap:4px; flex:1; overflow-x:auto; scrollbar-width:none; }
+.nav-filters::-webkit-scrollbar { display:none; }
+.filter-btn { font-family:var(--font-head); font-weight:700; font-size:12px; letter-spacing:.07em; text-transform:uppercase; background:color-mix(in srgb,var(--surface2) 80%,transparent); border:1px solid var(--border); color:var(--fg2); border-radius:999px; padding:5px 15px; cursor:pointer; white-space:nowrap; flex-shrink:0; transition:border-color .15s,color .15s,background .15s; }
+.filter-btn:hover { border-color:color-mix(in srgb,var(--fg3) 80%,transparent); color:var(--fg); background:var(--surface2); }
+.filter-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 0 16px -4px color-mix(in srgb,var(--accent) 60%,transparent); }
+.nav-right { display:flex; align-items:center; gap:14px; margin-left:auto; }
+.live-badge { display:flex; align-items:center; gap:6px; font-family:var(--font-head); font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--live); white-space:nowrap; }
+.live-dot { width:7px; height:7px; background:var(--live); border-radius:50%; animation:pulse 1.5s infinite; }
+.nav-login-btn { font-family:var(--font-head); font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase; background:var(--accent); color:#fff; border:none; border-radius:7px; padding:7px 18px; cursor:pointer; transition:background .15s,box-shadow .15s; }
+.nav-login-btn:hover { background:#c4283e; box-shadow:0 0 20px -4px color-mix(in srgb,var(--accent) 70%,transparent); }
+.user-badge { display:flex; align-items:center; gap:8px; font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--fg2); }
+.user-badge[hidden], .nav-login-btn[hidden] { display:none; }
+.user-avatar { width:30px; height:30px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:13px; color:#fff; font-weight:900; }
+.user-logout { background:none; border:none; color:var(--fg2); font-size:12px; cursor:pointer; }
+.user-logout:hover { color:var(--accent); }
+/* Filtres sur une 2e ligne en mobile (au lieu de disparaître) */
+.nav-filters-mobile { display:none; }
+@media (max-width:760px) {
+  .nav-inner .nav-filters { display:none; }
+  .nav-filters-mobile { display:flex; padding:0 0 10px; }
+  .user-badge span, .live-badge .lbl { display:none; }
+}
+
+/* SECTIONS */
+.section { padding:0 0 40px; }
+.section-header { display:flex; align-items:baseline; gap:12px; margin-bottom:20px; }
+.section-title { font-family:var(--font-head); font-weight:900; font-size:21px; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+.section-count { font-family:var(--font-head); font-weight:700; font-size:12px; color:var(--fg3); background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:2px 10px; }
+.section-line { flex:1; height:1px; background:linear-gradient(90deg, color-mix(in srgb,var(--accent) 35%,var(--border)), transparent 70%); }
+
+/* HERO */
+.hero { padding:32px 0 28px; }
+.hero-featured { position:relative; border-radius:16px; overflow:hidden; background:var(--surface); aspect-ratio:16/7; min-height:240px; display:flex; align-items:flex-end; }
+.hero-featured.clickable { cursor:pointer; }
+.hero-bg { position:absolute; inset:0; background:linear-gradient(90deg,rgba(10,12,16,.92) 0%,rgba(10,12,16,.55) 55%,rgba(10,12,16,.78) 100%), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; transition:background-image .4s ease; }
+.hero-pattern { display:none; }
+.hero-visual { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.hero-stadium { font-size:180px; opacity:.08; user-select:none; line-height:1; }
+.hero-stripe { position:absolute; top:0; right:0; bottom:0; width:5px; background:linear-gradient(to bottom,var(--accent),var(--accent2)); }
+.hero-content { position:relative; z-index:2; padding:28px 36px; width:100%; background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.4) 60%,transparent 100%); animation:fadeIn .35s ease; }
+.hero-tag { display:inline-flex; align-items:center; gap:6px; font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--live); background:color-mix(in srgb,var(--live) 15%,transparent); border:1px solid color-mix(in srgb,var(--live) 40%,transparent); border-radius:3px; padding:3px 8px; margin-bottom:10px; }
+.hero-tag.soon { color:var(--accent2); background:color-mix(in srgb,var(--accent2) 15%,transparent); border-color:color-mix(in srgb,var(--accent2) 40%,transparent); }
+.hero-tag.soon .live-dot { background:var(--accent2); }
+.hero-title { font-family:var(--font-head); font-weight:900; font-size:clamp(28px,4vw,54px); line-height:1; text-transform:uppercase; color:#fff; text-wrap:balance; margin-bottom:8px; }
+.hero-subtitle { font-size:14px; color:rgba(255,255,255,.7); margin-bottom:18px; }
+.hero-meta { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.hero-channel { font-family:var(--font-head); font-weight:900; font-size:14px; letter-spacing:.06em; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:4px; padding:4px 10px; color:#fff; }
+.hero-watch { margin-left:auto; font-family:var(--font-head); font-weight:700; font-size:14px; letter-spacing:.06em; text-transform:uppercase; background:var(--accent); color:#fff; border:none; border-radius:6px; padding:10px 26px; cursor:pointer; display:flex; align-items:center; gap:8px; }
+.hero-watch:hover { background:#c4283e; }
+.hero-watch[hidden] { display:none; }
+.hero-dots { display:flex; gap:4px; margin-top:14px; }
+.hero-dot { width:22px; height:22px; border:none; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+.hero-dot::before { content:''; width:6px; height:6px; border-radius:3px; background:rgba(255,255,255,.35); transition:all .25s; }
+.hero-dot[aria-current="true"]::before { background:#fff; width:18px; }
+
+/* CHANNEL STRIP */
+.channel-strip { display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:thin; scrollbar-color:var(--border) transparent; margin-bottom:28px; }
+.channel-pill { flex-shrink:0; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:8px 12px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px; width:96px; transition:border-color .15s,background .15s,transform .15s; }
+.channel-pill:hover { border-color:var(--fg3); transform:translateY(-2px); }
+.channel-pill[aria-pressed="true"] { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--surface)); box-shadow:0 0 16px -6px color-mix(in srgb,var(--accent) 50%,transparent); }
+.pill-thumb { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden; font-family:var(--font-head); font-weight:900; font-size:13px; }
+.pill-thumb img { width:24px; height:24px; object-fit:contain; }
+.pill-name { font-family:var(--font-head); font-weight:700; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--fg2); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.channel-pill[aria-pressed="true"] .pill-name { color:var(--accent); }
+
+/* CHANNEL GRID */
+.channel-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+.channel-card { background:linear-gradient(160deg, var(--surface), color-mix(in srgb,var(--surface2) 60%,var(--surface))); border:1px solid var(--border); border-radius:14px; overflow:hidden; position:relative; animation:fadeIn .3s ease both; text-align:left; padding:0; display:flex; flex-direction:column; width:100%; }
+.channel-card.clickable { cursor:pointer; transition:transform .22s,box-shadow .22s,border-color .22s; }
+.channel-card.clickable:hover, .channel-card.clickable:focus-visible { transform:translateY(-5px); box-shadow:0 24px 56px rgba(0,0,0,.7), 0 0 0 1px var(--ch-accent,var(--accent)), 0 0 28px -6px color-mix(in srgb,var(--ch-accent,var(--accent)) 55%,transparent); border-color:var(--ch-accent,var(--accent)); }
+.channel-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--ch-accent,var(--accent)),color-mix(in srgb,var(--ch-accent,var(--accent)) 30%,transparent)); z-index:1; }
+.channel-card.off { opacity:.6; }
+.card-thumb { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 100%, color-mix(in srgb,var(--ch-accent,#1a2240) 22%,#09090f), #09090f); }
+.card-logo-wrap { width:72px; height:44px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1; }
+.card-logo-wrap img { max-width:100%; max-height:100%; object-fit:contain; }
+.card-logo-fallback { font-family:var(--font-head); font-weight:900; font-size:32px; }
+.card-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.65)); }
+.card-live-tag { position:absolute; top:10px; left:8px; z-index:2; font-family:var(--font-head); font-weight:700; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--accent); border-radius:4px; padding:3px 7px; display:flex; align-items:center; gap:4px; box-shadow:0 2px 10px rgba(232,48,74,.5); }
+.card-live-dot { width:5px; height:5px; background:#fff; border-radius:50%; animation:pulse 1.2s infinite; }
+.card-viewers-badge { position:absolute; bottom:8px; right:8px; z-index:2; display:flex; align-items:center; gap:4px; background:rgba(0,0,0,.6); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:3px 9px; font-size:11px; color:#e2e5f0; font-family:var(--font-head); font-weight:700; letter-spacing:.02em; }
+.card-viewers-badge.hot { background:linear-gradient(90deg,#e8304a,#ff6b35); border-color:transparent; color:#fff; box-shadow:0 0 16px rgba(255,107,53,.5); }
+.card-viewers-badge.hot .vdot { display:none; }
+.vdot { width:6px; height:6px; border-radius:50%; background:var(--live); animation:vdotpulse 2s ease-in-out infinite; flex-shrink:0; }
+@keyframes vdotpulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+.card-body { padding:12px 14px 14px; flex:1; display:flex; flex-direction:column; }
+.card-channel-name { font-family:var(--font-head); font-weight:700; font-size:14px; letter-spacing:.03em; text-transform:uppercase; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-sub { font-size:12px; color:var(--fg2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-watch { font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-top:6px; }
+.card-off { font-size:12px; color:var(--fg3); margin-top:6px; }
+.grid-empty { color:var(--fg2); padding:32px 0; text-align:center; grid-column:1/-1; }
+.grid-empty button { background:none; border:none; color:var(--accent); cursor:pointer; text-decoration:underline; }
+
+footer { border-top:1px solid color-mix(in srgb,var(--border) 50%,transparent); padding:24px 0 36px; color:var(--fg3); font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:8px; }
+footer a { color:var(--fg2); }
+
+/* PLAYER */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.94); z-index:999; align-items:center; justify-content:center; padding:16px; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:#07090d; border:1px solid color-mix(in srgb,var(--border) 80%,transparent); border-radius:16px; width:100%; max-width:960px; overflow:hidden; position:relative; box-shadow:0 40px 120px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.04); }
+.modal-close { position:absolute; top:12px; right:12px; z-index:10; background:rgba(0,0,0,.65); border:1px solid var(--border); color:var(--fg); border-radius:50%; width:38px; height:38px; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.modal-close:hover { background:var(--accent); border-color:var(--accent); }
+.video-wrap { aspect-ratio:16/9; background:#000; position:relative; }
+.video-wrap video { width:100%; height:100%; display:block; }
+.video-wrap.web-mode video, .video-wrap.web-mode .player-controls { display:none; }
+.web-view { position:absolute; inset:0; display:flex; flex-direction:column; background:#000; z-index:4; }
+.web-view[hidden] { display:none; }
+.video-wrap, .video-wrap * { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+.web-bar { display:flex; align-items:center; gap:6px; padding:6px 8px; background:var(--surface2); border-bottom:1px solid var(--border); }
+.web-btn { background:none; border:none; color:var(--fg); cursor:pointer; font-size:16px; padding:4px 8px; border-radius:5px; text-decoration:none; line-height:1; }
+.web-btn:hover { background:rgba(255,255,255,.08); color:var(--accent); }
+.web-url { flex:1; min-width:0; background:#000; color:var(--fg); border:1px solid var(--border); border-radius:14px; padding:5px 12px; font-size:13px; }
+.web-view iframe { flex:1; width:100%; border:0; background:#fff; }
+.modal-info { padding:16px 20px; display:flex; align-items:center; gap:12px; border-top:1px solid var(--border); }
+.modal-title { font-family:var(--font-head); font-weight:900; font-size:20px; text-transform:uppercase; }
+.modal-sub { font-size:13px; color:var(--fg2); margin-top:2px; }
+.src-switch { margin-left:auto; display:flex; gap:6px; }
+.src-switch[hidden] { display:none; }
+.src-switch button { background:var(--surface2); color:var(--fg2); border:1px solid var(--border); border-radius:5px; padding:5px 10px; cursor:pointer; font-family:var(--font-head); font-weight:700; font-size:12px; letter-spacing:.05em; text-transform:uppercase; }
+.src-switch button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+.src-switch + .modal-live-tag { margin-left:0; }
+.modal-live-tag { margin-left:auto; font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--live); background:color-mix(in srgb,var(--live) 15%,transparent); border:1px solid color-mix(in srgb,var(--live) 40%,transparent); border-radius:3px; padding:4px 10px; display:flex; align-items:center; gap:6px; }
+.modal-live-tag[hidden], .ctrl-live-badge[hidden] { display:none; }
+.modal-error, .modal-loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#000; color:var(--fg2); font-family:var(--font-head); font-size:14px; gap:10px; text-align:center; padding:24px; z-index:6; }
+.modal-loading { background:transparent; pointer-events:none; }
+.modal-error[hidden], .modal-loading[hidden] { display:none; }
+.modal-error button { background:var(--surface2); color:var(--fg); border:1px solid var(--border); padding:8px 16px; border-radius:6px; cursor:pointer; font-family:var(--font-head); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+.spinner { width:36px; height:36px; border:3px solid rgba(255,255,255,.15); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.player-controls { position:absolute; bottom:0; left:0; right:0; display:flex; align-items:center; gap:8px; padding:12px 16px 16px; background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.15) 70%,transparent 100%); z-index:5; opacity:0; pointer-events:none; transition:opacity .22s; }
+.video-wrap.ctrl-visible .player-controls, .video-wrap.paused .player-controls, .video-wrap:focus-within .player-controls { opacity:1; pointer-events:all; }
+.ctrl-btn { background:none; border:none; color:#fff; cursor:pointer; padding:6px; border-radius:5px; display:flex; }
+.ctrl-btn:hover { color:var(--accent); }
+.ctrl-btn svg { width:22px; height:22px; fill:currentColor; }
+.ctrl-live-badge { display:flex; align-items:center; gap:6px; font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:#fff; background:color-mix(in srgb,var(--accent) 30%,transparent); border:1px solid color-mix(in srgb,var(--accent) 55%,transparent); border-radius:4px; padding:3px 9px; }
+.ctrl-live-dot { width:6px; height:6px; background:var(--accent); border-radius:50%; animation:pulse 1.5s infinite; }
+.ctrl-spacer { flex:1; }
+.ctrl-volume { -webkit-appearance:none; appearance:none; width:72px; height:4px; border-radius:2px; background:rgba(255,255,255,.3); cursor:pointer; }
+.ctrl-volume::-webkit-slider-thumb { -webkit-appearance:none; width:13px; height:13px; border-radius:50%; background:#fff; }
+.ctrl-volume::-moz-range-thumb { width:13px; height:13px; border-radius:50%; border:none; background:#fff; }
+
+
+/* AUTH */
+.auth-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:1000; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(10px); }
+.auth-overlay.open { display:flex; }
+.auth-box { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:420px; overflow:hidden; position:relative; box-shadow:0 32px 80px rgba(0,0,0,.65); }
+.auth-stripe { height:4px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+.auth-inner { padding:32px 32px 28px; }
+.auth-logo { font-family:var(--font-head); font-weight:900; font-size:20px; letter-spacing:.05em; text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.auth-tagline { font-size:13px; color:var(--fg2); margin-bottom:24px; }
+.auth-tabs { display:flex; border-bottom:1px solid var(--border); margin-bottom:24px; }
+.auth-tab { font-family:var(--font-head); font-weight:700; font-size:14px; letter-spacing:.05em; text-transform:uppercase; background:none; border:none; color:var(--fg2); padding:8px 20px 12px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+.auth-tab[aria-selected="true"] { color:var(--accent); border-bottom-color:var(--accent); }
+.auth-form { display:flex; flex-direction:column; gap:14px; }
+.auth-form[hidden] { display:none; }
+.auth-field { display:flex; flex-direction:column; gap:5px; }
+.auth-field label { font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--fg2); }
+.auth-field input { background:var(--surface2); border:1px solid var(--border); border-radius:7px; color:var(--fg); font-family:var(--font-body); font-size:14px; padding:10px 14px; outline:none; }
+.auth-field input:focus { border-color:var(--accent); }
+.auth-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.auth-check { display:flex; align-items:center; gap:7px; color:var(--fg2); cursor:pointer; font-size:13px; }
+.auth-check input { accent-color:var(--accent); width:15px; height:15px; }
+.auth-link { color:var(--accent); font-size:12px; cursor:pointer; background:none; border:none; padding:0; }
+.auth-link:hover { text-decoration:underline; }
+.auth-submit { font-family:var(--font-head); font-weight:700; font-size:15px; letter-spacing:.06em; text-transform:uppercase; background:var(--accent); color:#fff; border:none; border-radius:7px; padding:13px; cursor:pointer; margin-top:4px; }
+.auth-submit:hover { background:#c4283e; }
+.auth-msg { border-radius:6px; font-size:13px; padding:9px 12px; }
+.auth-msg[hidden] { display:none; }
+.auth-msg.error { background:color-mix(in srgb,var(--accent) 12%,transparent); border:1px solid color-mix(in srgb,var(--accent) 35%,transparent); color:#ff8096; }
+.auth-msg.success { background:color-mix(in srgb,var(--live) 12%,transparent); border:1px solid color-mix(in srgb,var(--live) 35%,transparent); color:#4ade80; }
+.auth-close { position:absolute; top:16px; right:16px; background:var(--surface2); border:1px solid var(--border); color:var(--fg2); border-radius:50%; width:30px; height:30px; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:2; }
+.auth-close:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+.auth-note { font-size:11px; color:var(--fg3); line-height:1.5; }
+
+/* SEARCH + NOTIF */
+#channels-anchor { align-items:center; }
+.search-input { background:var(--surface2); border:1px solid var(--border); border-radius:6px; color:var(--fg); font-family:var(--font-body); font-size:13px; padding:6px 10px; outline:none; width:155px; flex:none; }
+.search-input:focus { border-color:var(--accent); }
+.search-input::placeholder { color:var(--fg3); }
+.notif-btn { background:var(--surface2); border:1px solid var(--border); color:var(--fg2); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:14px; flex:none; line-height:1; }
+.notif-btn.subscribed { border-color:var(--accent); color:var(--accent); }
+.notif-btn:hover { border-color:var(--fg3); color:var(--fg); }
+.notif-btn[hidden] { display:none; }
+/* FAVORITES STAR */
+.card-fav-btn { position:absolute; top:8px; right:8px; z-index:3; background:rgba(0,0,0,.5); border:none; border-radius:50%; width:26px; height:26px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.4); transition:color .15s,background .15s; }
+.card-fav-btn.active, .card-fav-btn:hover { background:rgba(0,0,0,.72); color:#fbbf24; }
+/* RESULTS */
+.results-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+.result-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:11px 14px; display:flex; align-items:center; gap:10px; animation:fadeIn .3s ease both; }
+.result-time { font-family:var(--font-head); font-weight:700; font-size:13px; color:var(--fg3); min-width:36px; flex:none; }
+.result-info { min-width:0; }
+.result-title { font-family:var(--font-head); font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.result-channel { font-size:11px; color:var(--fg2); }
+/* CE SOIR */
+.tonight-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:10px; }
+.tonight-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--sport-color,var(--accent)); border-radius:10px; padding:14px 16px; display:flex; align-items:center; gap:14px; animation:fadeIn .3s ease both; cursor:default; }
+.tonight-card.clickable { cursor:pointer; transition:transform .18s,box-shadow .18s; }
+.tonight-card.clickable:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,.45); border-color:var(--sport-color,var(--accent)); }
+.tonight-emoji { font-size:26px; flex:none; width:34px; text-align:center; line-height:1; }
+.tonight-time { font-family:var(--font-head); font-weight:900; font-size:20px; letter-spacing:.02em; min-width:52px; flex:none; }
+.tonight-info { flex:1; min-width:0; }
+.tonight-title { font-family:var(--font-head); font-weight:700; font-size:14px; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tonight-meta { font-size:11px; color:var(--fg2); margin-top:3px; }
+.tonight-when { font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.06em; text-transform:uppercase; flex:none; }
+.tonight-when.live { color:var(--live); }
+.tonight-when.soon { color:var(--accent2); }
+.tonight-when.later { color:var(--fg3); }
+.tonight-watch { font-family:var(--font-head); font-weight:700; font-size:11px; letter-spacing:.06em; text-transform:uppercase; background:var(--accent); color:#fff; border:none; border-radius:5px; padding:7px 13px; cursor:pointer; flex:none; white-space:nowrap; }
+.tonight-watch:hover { background:#c4283e; }
+@keyframes livepulse { 0%,100%{opacity:1}50%{opacity:.5} }
+.live-dot-small { display:inline-block; width:6px; height:6px; background:var(--live); border-radius:50%; margin-right:4px; animation:livepulse 1.4s infinite; }
+/* TOGGLE */
+.toggle-btn { font-family:var(--font-head); font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; background:var(--surface2); border:1px solid var(--border); color:var(--fg2); border-radius:5px; padding:5px 14px; cursor:pointer; flex:none; transition:border-color .15s,color .15s; }
+.toggle-btn:hover { border-color:var(--fg3); color:var(--fg); }
+.toggle-btn[aria-expanded="true"] { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,var(--surface2)); }
+
+/* FIXTURES */
+.fixtures-tabs { display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
+.fixtures-tab { font-family:var(--font-head); font-weight:700; font-size:12px; letter-spacing:.07em; text-transform:uppercase; background:var(--surface); border:1px solid var(--border); color:var(--fg2); border-radius:999px; padding:6px 16px; cursor:pointer; display:flex; align-items:center; gap:7px; transition:all .15s; }
+.fixtures-tab img { width:18px; height:18px; object-fit:contain; border-radius:2px; }
+.fixtures-tab:hover { border-color:var(--fg3); color:var(--fg); }
+.fixtures-tab.active { background:var(--surface2); border-color:var(--accent); color:#fff; }
+.fixtures-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; min-height:60px; }
+.fixture-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; animation:fadeIn .3s ease both; }
+.fixture-matchup { display:flex; align-items:center; gap:10px; }
+.fixture-team { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
+.fixture-team.away { }
+.fixture-badge { width:44px; height:44px; object-fit:contain; display:block; }
+.fixture-badge-placeholder { width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.fixture-name { font-family:var(--font-head); font-weight:700; font-size:12px; letter-spacing:.03em; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.fixture-vs { font-family:var(--font-head); font-weight:900; font-size:16px; color:var(--fg3); flex-shrink:0; padding:0 4px; }
+.fixture-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.fixture-date { font-family:var(--font-head); font-weight:700; font-size:12px; color:var(--fg2); }
+.fixture-time { font-family:var(--font-head); font-weight:900; font-size:14px; color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); border:1px solid color-mix(in srgb,var(--accent) 25%,transparent); border-radius:5px; padding:2px 9px; }
+.fixture-round { font-family:var(--font-head); font-weight:600; font-size:11px; color:var(--fg3); }
+/* F1 card */
+.fixture-card.f1 { flex-direction:row; align-items:center; gap:14px; }
+.fixture-f1-thumb { width:70px; height:44px; object-fit:cover; border-radius:6px; flex-shrink:0; background:var(--surface2); }
+.fixture-f1-info { flex:1; min-width:0; }
+.fixture-f1-title { font-family:var(--font-head); font-weight:700; font-size:14px; letter-spacing:.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fixture-f1-sub { font-size:11px; color:var(--fg2); margin-top:3px; }
+.fixtures-empty { color:var(--fg3); font-size:13px; padding:20px 0; grid-column:1/-1; text-align:center; }
+.fixtures-loading { display:flex; align-items:center; justify-content:center; gap:10px; color:var(--fg3); font-size:13px; padding:24px 0; grid-column:1/-1; }
+
+@media (max-width:640px) {
+  .hero { padding:20px 0; }
+  .hero-featured { aspect-ratio:auto; min-height:280px; }
+  .hero-content { padding:20px 18px; }
+  .hero-stadium { font-size:100px; }
+  .hero-watch { margin-left:0; padding:8px 18px; }
+  .channel-grid { grid-template-columns:repeat(2,1fr); gap:10px; } @media(min-width:500px) and (max-width:767px) { .channel-grid { grid-template-columns:repeat(3,1fr); } }
+  .auth-inner { padding:28px 20px 22px; }
+  .search-input { width:110px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SportStream",
+  "url": "https://sportingstream.site",
+  "description": "Streaming sport en direct gratuit : F1, Ligue 1, Champions League, NBA, Rugby Top 14.",
+  "inLanguage": "fr-FR",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://sportingstream.site/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SportStream",
+  "url": "https://sportingstream.site",
+  "logo": "https://sportingstream.site/logo.png",
+  "sameAs": []
+}
+</script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <div class="nav-inner">
+      <div class="logo"><img class="logo-img" src="/logo.png" alt="">SportStream ⚽</div>
+      <div class="nav-filters" id="nav-filters" role="group" aria-label="Filtrer par sport"></div>
+      <div class="nav-right">
+        <button class="nav-login-btn" id="nav-login-btn">Connexion</button>
+        <div class="user-badge" id="user-badge" hidden>
+          <div class="user-avatar" id="user-avatar"></div>
+          <span id="user-name"></span>
+          <button class="user-logout" id="logout-btn">Déconnexion</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-filters nav-filters-mobile" id="nav-filters-mobile" role="group" aria-label="Filtrer par sport"></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- HERO -->
+
+  <!-- CE SOIR -->
+
+  <!-- FAVORIS -->
+  <section class="section" id="favs-section" hidden>
+    <div class="section-header">
+      <h2 class="section-title">Mes Favoris</h2>
+      <div class="section-count" id="favs-count"></div>
+      <div class="section-line"></div>
+    </div>
+    <div class="channel-grid" id="favs-grid"></div>
+  </section>
+
+  <!-- FIXTURES -->
+  <section class="section" id="fixtures-section">
+    <div class="section-header">
+      <h2 class="section-title">Matchs à venir</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="fixtures-tabs" id="fixtures-tabs" role="tablist"></div>
+    <div class="fixtures-list" id="fixtures-list"></div>
+  </section>
+
+  <!-- CHAÎNES -->
+  <section class="section">
+    <div class="channel-strip" id="channel-strip" role="group" aria-label="Choisir une chaîne"></div>
+    <div class="section-header" id="channels-anchor">
+      <h2 class="section-title">Nos Chaînes</h2>
+      <div class="section-count" id="channels-count"></div>
+      <div class="section-line"></div>
+      <input id="search-input" type="search" class="search-input" placeholder="🔍 Rechercher..." aria-label="Rechercher une chaîne">
+      <button id="notif-btn" class="notif-btn" title="Notifications de matchs" aria-pressed="false" hidden>🔔</button>
+    </div>
+    <div class="channel-grid" id="channels-grid"></div>
+  </section>
+
+  <!-- RÉSULTATS DU JOUR -->
+  <section class="section" id="results-section" hidden>
+    <div class="section-header">
+      <h2 class="section-title">Résultats du jour</h2>
+      <div class="section-line"></div>
+      <button class="toggle-btn" id="results-toggle" aria-expanded="false" aria-controls="results-grid">Voir ▾</button>
+    </div>
+    <div class="results-grid" id="results-grid" hidden></div>
+  </section>
+
+  <!-- Bannières 300x250 tout en bas, isolées dans des iframes (id gardé : site.js les masque pour les comptes sans pub) -->
+  <div class="bas-ads" id="top-ad-frame">
+    <iframe src="/ad-frame.html" width="300" height="250" title="Publicité" loading="lazy" scrolling="no"></iframe>
+    <iframe src="/ad-frame.html" width="300" height="250" title="Publicité" loading="lazy" scrolling="no"></iframe>
+    <iframe src="/ad-frame.html" width="300" height="250" title="Publicité" loading="lazy" scrolling="no"></iframe>
+    <iframe src="/ad-frame.html" width="300" height="250" title="Publicité" loading="lazy" scrolling="no"></iframe>
+  </div>
+  <footer>
+    <span>SportStream — projet scolaire. Les vidéos sont des flux de démonstration publics.</span>
+  </footer>
+</main>
+
+<!-- LECTEUR -->
+<div class="modal-overlay" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" id="player-close" aria-label="Fermer le lecteur">✕</button>
+    <div class="video-wrap" id="video-wrap">
+      <video id="modal-video" playsinline muted></video>
+      <div class="web-view" id="web-view" hidden>
+        <form class="web-bar" id="web-bar" autocomplete="off">
+          <button type="button" class="web-btn" id="web-back" aria-label="Page précédente">←</button>
+          <button type="button" class="web-btn" id="web-reload" aria-label="Recharger">⟳</button>
+          <input id="web-url" type="hidden">
+          <a id="web-open" hidden></a>
+        </form>
+        <iframe id="web-frame" src="about:blank" title="Page du flux" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="modal-loading" id="modal-loading" hidden><div class="spinner"></div></div>
+      <div class="player-controls">
+        <button class="ctrl-btn" id="ctrl-play" aria-label="Lecture / pause">
+          <svg id="icon-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+          <svg id="icon-play" viewBox="0 0 24 24" style="display:none"><polygon points="5,3 19,12 5,21"/></svg>
+        </button>
+        <div class="ctrl-live-badge" id="ctrl-live-badge" hidden><div class="ctrl-live-dot"></div>EN DIRECT</div>
+        <div class="ctrl-spacer"></div>
+        <button class="ctrl-btn" id="ctrl-mute" aria-label="Couper / remettre le son">
+          <svg id="icon-vol-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <svg id="icon-vol-off" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <input type="range" class="ctrl-volume" id="ctrl-volume" min="0" max="1" step="0.02" value="1" aria-label="Volume">
+        <button class="ctrl-btn" id="ctrl-fs" aria-label="Plein écran">
+          <svg id="icon-fs-enter" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          <svg id="icon-fs-exit" viewBox="0 0 24 24" style="display:none"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
+        </button>
+      </div>
+      <div class="modal-error" id="modal-error" hidden>
+        <span style="font-size:36px" aria-hidden="true">📡</span>
+        <span style="font-weight:700" id="modal-error-title">Flux indisponible</span>
+        <span style="font-size:12px;color:var(--fg3)" id="modal-error-detail"></span>
+        <button id="player-retry">Réessayer</button>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <div class="src-switch" id="src-switch" role="group" aria-label="Choix de la source" hidden></div>
+      <div class="modal-live-tag" id="modal-live-tag" hidden><div class="ctrl-live-dot" style="background:var(--live)"></div>En direct</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONNEXION / INSCRIPTION -->
+<div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-label="Connexion">
+  <div class="auth-box">
+    <div class="auth-stripe"></div>
+    <button class="auth-close" id="auth-close" aria-label="Fermer">✕</button>
+    <div class="auth-inner">
+      <div class="auth-logo"><img class="logo-img" src="/logo.png" alt="">SportStream ⚽</div>
+      <div class="auth-tagline">Accède à toutes les chaînes sport en direct</div>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab" role="tab" id="tab-login" aria-selected="true" data-tab="login">Connexion</button>
+        <button class="auth-tab" role="tab" id="tab-register" aria-selected="false" data-tab="register">Inscription</button>
+      </div>
+
+      <form class="auth-form" id="form-login" novalidate>
+        <div class="auth-msg" id="login-msg" role="alert" hidden></div>
+        <div class="auth-field"><label for="login-email">Adresse e-mail</label><input id="login-email" type="email" placeholder="ton@email.fr" autocomplete="email"></div>
+        <div class="auth-field"><label for="login-pass">Mot de passe</label><input id="login-pass" type="password" autocomplete="current-password"></div>
+        <div class="auth-row">
+          <label class="auth-check"><input type="checkbox" id="remember-me"> Se souvenir de moi</label>
+          <button type="button" class="auth-link" id="forgot-btn">Mot de passe oublié ?</button>
+        </div>
+        <button type="submit" class="auth-submit">Se connecter</button>
+      </form>
+
+      <form class="auth-form" id="form-register" novalidate hidden>
+        <div class="auth-msg" id="reg-msg" role="alert" hidden></div>
+        <div class="auth-field"><label for="reg-prenom">Prénom</label><input id="reg-prenom" type="text" placeholder="Jean" autocomplete="given-name" maxlength="30"></div>
+        <div class="auth-field"><label for="reg-email">Adresse e-mail</label><input id="reg-email" type="email" placeholder="ton@email.fr" autocomplete="email"></div>
+        <div class="auth-field"><label for="reg-pass">Mot de passe</label><input id="reg-pass" type="password" placeholder="10 caractères min., lettres + chiffres" autocomplete="new-password"></div>
+        <div class="auth-field"><label for="reg-pass2">Confirmer</label><input id="reg-pass2" type="password" autocomplete="new-password"></div>
+        <label class="auth-check"><input type="checkbox" id="reg-cgu"> J'accepte les conditions d'utilisation</label>
+        <button type="submit" class="auth-submit">Créer mon compte</button>
+        <p class="auth-note">Ton mot de passe est chiffré (bcrypt) et n'est jamais stocké en clair.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Pubs latérales : gratte-ciel 160x600 (une par colonne) -->
+<div class="rail-ad left" aria-hidden="true"><iframe src="/ad-sky.html" title="Publicité" loading="lazy" scrolling="no"></iframe></div>
+<div class="rail-ad right" aria-hidden="true"><iframe src="/ad-sky.html" title="Publicité" loading="lazy" scrolling="no"></iframe></div>
+
+<!-- Overlay anti-adblock -->
+<div id="adblock-overlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,12,20,.97);align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:24px;">
+  <img src="/logo.png" style="width:72px;height:72px;border-radius:16px;margin-bottom:8px;" alt="">
+  <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;text-transform:uppercase;color:#fff;margin:0;">Bloqueur de publicité détecté</h2>
+  <p style="color:rgba(255,255,255,.7);font-size:15px;max-width:420px;line-height:1.6;margin:0;">SportStream est gratuit grâce à la publicité.<br>Désactive ton bloqueur de pub pour continuer à regarder.</p>
+  <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 24px;max-width:380px;">
+    <p style="color:rgba(255,255,255,.5);font-size:13px;margin:0 0 8px;">Comment désactiver uBlock Origin :</p>
+    <p style="color:#fff;font-size:14px;margin:0;line-height:1.7;">1. Clique sur l'icône uBlock en haut à droite<br>2. Clique sur le grand bouton bleu pour désactiver<br>3. Recharge la page</p>
+  </div>
+  <button onclick="location.reload()" style="margin-top:8px;background:#e63946;color:#fff;border:none;border-radius:8px;padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;">J'ai désactivé mon bloqueur →</button>
+</div>
+
+<script src="/js/common.js?v=12"></script>
+<script src="/js/site.js?v=12"></script>
+<!-- Passerelle : 3 pubs à cliquer avant d'accéder au lecteur -->
+<script src="/js/adgate.js"></script>
+
+<!-- Bandeau "site en développement" (bas à gauche, fermable) -->
+<script src="/js/devnotice.js"></script>
+
+<!-- Détection de bloqueur de pub : ads.js (appât) puis adblock.js (détecteur) -->
+<script src="/ads.js"></script>
+<script src="/js/adblock.js"></script>
+<script src="/js/chat.js"></script>
+
+
+
+<!-- Telegram popup -->
+<div id="tg-popup" style="
+  position:fixed; bottom:88px; right:18px; z-index:9999;
+  background:linear-gradient(135deg,#0d1b2e 0%,#0a2540 100%);
+  border:1px solid #2196f3; border-radius:14px;
+  padding:16px 18px 14px; max-width:300px; width:calc(100vw - 36px);
+  box-shadow:0 0 0 1px rgba(33,150,243,.25), 0 8px 32px rgba(0,0,0,.6);
+  font-family:inherit; color:#e8f0fe;
+  animation:tg-in .4s cubic-bezier(.22,1,.36,1);
+">
+  <button onclick="(function(){var el=document.getElementById('tg-popup');el.style.animation='tg-out .25s ease forwards';setTimeout(function(){el.remove()},260);localStorage.setItem('tg-popup-v1','1');})()" style="
+    position:absolute;top:10px;right:12px;background:none;border:none;
+    color:#8ca0b8;cursor:pointer;font-size:18px;line-height:1;padding:0
+  " aria-label="Fermer">×</button>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+    <span style="font-size:26px;flex-shrink:0">📣</span>
+    <div>
+      <div style="font-weight:800;font-size:14px;letter-spacing:.02em">Canal Telegram officiel</div>
+      <div style="font-size:11px;color:#90b4d4;margin-top:1px">Actu, nouveaux flux & concours</div>
+    </div>
+  </div>
+  <div style="font-size:13px;color:#b8d0f0;line-height:1.5;margin-bottom:12px">
+    🎁 <strong style="color:#fff">Concours en cours</strong> — 50 comptes sans pub tirés au sort dès 1200 membres !
+  </div>
+  <a href="https://t.me/sportingstream" target="_blank" rel="noopener" style="
+    display:block;text-align:center;background:#2196f3;color:#fff;
+    text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.04em;
+    padding:9px 16px;border-radius:8px;text-transform:uppercase;
+    transition:background .2s
+  " onmouseover="this.style.background='#1976d2'" onmouseout="this.style.background='#2196f3'">
+    Rejoindre le canal →
+  </a>
+</div>
+<style>
+@keyframes tg-in  { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes tg-out { from{opacity:1;transform:translateY(0)} to{opacity:0;transform:translateY(16px)} }
+</style>
+<script>
+(function(){
+  var KEY = 'tg-popup-v1';
+  var el = document.getElementById('tg-popup');
+  if (localStorage.getItem(KEY)) { el.remove(); return; }
+  // Apparaît après 3 secondes, reste jusqu'à fermeture manuelle
+  el.style.display = 'none';
+  setTimeout(function(){ el.style.display = ''; }, 3000);
+})();
+</script>
+
+
+</body>
+</html>

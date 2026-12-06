@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C6Z04QLBBE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-C6Z04QLBBE');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>frameXTV</title>
+  <link rel="canonical" href="https://framextv.xyz" />
+  <meta property="og:url" content="https://framextv.xyz" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@frameXTV" />
+  <meta name="twitter:creator" content="@frameXTV" />
+  <script>
+    window.__onGCastApiAvailable = function (isAvailable) {
+      if (isAvailable && window.cast && window.cast.framework) {
+        try {
+          const appId = (window.chrome && window.chrome.cast && window.chrome.cast.media && window.chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID) || 'CC1AD845';
+          const autoJoin = (window.chrome && window.chrome.cast && window.chrome.cast.AutoJoinPolicy && window.chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED) || 'origin_scoped';
+          window.cast.framework.CastContext.getInstance().setOptions({
+            receiverApplicationId: appId,
+            autoJoinPolicy: autoJoin
+          });
+        } catch (e) {
+          console.warn('Cast context init warning:', e);
+        }
+      }
+    };
+  </script>
+  <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
+  <script type="module" crossorigin src="/assets/index-CQFz0NtI.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-Ct0G_dhG.js">
+  <link rel="modulepreload" crossorigin href="/assets/config-CEPaNwEy.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CcNumiDq.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "70b05d6e0c524495af9b0bce7c335515"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body>
+
+</html>

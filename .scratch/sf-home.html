@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="StreamFlix V2 — Plateforme de streaming premium" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!--
+      frame-ancestors est volontairement omis ici : les navigateurs l'ignorent dans une
+      balise <meta> (avertissement console inoffensif) et il est déjà appliqué via le
+      header HTTP nginx (scripts/vps-apply-security-headers.sh) qui, lui, le respecte.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com https://*.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src 'self' https://northlive.lol https://*.northlive.lol https://blinkflux.lol https://challenges.cloudflare.com https://www.google.com https://www.gstatic.com; worker-src 'self' blob:;"
+    />
+    <link rel="canonical" href="https://stream-flix.lol/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="StreamFlix" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StreamFlix" />
+    <meta property="og:title" content="StreamFlix — Streaming premium" />
+    <meta property="og:description" content="Films, séries et animes en streaming premium sur StreamFlix." />
+    <meta property="og:url" content="https://stream-flix.lol/" />
+    <meta property="og:image" content="https://stream-flix.lol/og-image.png" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StreamFlix — Streaming premium" />
+    <meta name="twitter:description" content="Films, séries et animes en streaming premium sur StreamFlix." />
+    <meta name="twitter:image" content="https://stream-flix.lol/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" /></noscript>
+    <title>StreamFlix</title>
+    <script type="module" crossorigin src="/assets/index-c9sYp_BI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-DJL8qUfr.js">
+    <link rel="modulepreload" crossorigin href="/assets/query-DRQ1Pz77.js">
+    <link rel="modulepreload" crossorigin href="/assets/catalog--p5k9mt7.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-Dp7KywWl.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-BHGGzckS.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CARGsVoj.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

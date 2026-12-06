@@ -413,11 +413,12 @@
      * poster is exposed; the wide affiche stays in `banner`. */
     if (banner) out.banner = banner;
 
-    var total = 0, unknown = [], u;
+    var total = 0, unknown = [], u, seasonCount = 0;
     for (i = 0; i < seasons.length; i++) {
       /* The grid only lists numeric seasons, so side content ("1hs", "oav")
        * must not inflate the advertised total. */
       if (!/^\d+$/.test(String(seasons[i] && seasons[i].id))) continue;
+      seasonCount += 1;
       var count = seasonEpisodeCount(seasons[i]);
       total += count;
       if (!count) unknown.push(seasons[i]);
@@ -439,7 +440,30 @@
       out.films = films.names.length;
       total += films.names.length;
     }
-    if (total) out.episodes = total;
+    if (total) {
+      out.episodes = total;
+      out.episodeCount = total;
+    }
+    out.isMovie = !!(films && !seasonCount && films.names.length === 1);
+
+    /* Advertise the language set the player can offer for this title. The
+     * playback lane is chosen per episode, but the app also labels the title
+     * from the catalogue's announced languages: VOSTFR and/or VF. */
+    var langs = { sub: false, dub: false };
+    function noteLangs(keys) {
+      var kk = keysAvailability(keys);
+      if (kk.sub) langs.sub = true;
+      if (kk.dub) langs.dub = true;
+    }
+    for (i = 0; i < seasons.length; i++) {
+      var langSeason = seasons[i] || {};
+      noteLangs(Array.isArray(langSeason.langKeys) ? langSeason.langKeys : Object.keys(langSeason.lang || {}));
+    }
+    if (films) noteLangs(Object.keys(films.lang || {}));
+    var languages = [];
+    if (langs.sub) languages.push('VOSTFR');
+    if (langs.dub) languages.push('VF');
+    if (languages.length) out.languages = languages;
     return out;
   }
 
@@ -507,25 +531,6 @@
     return parseScriptRows(js.text);
   }
 
-  async function releasedCount(slug, season, deadline) {
-    var page = await fetchText(siteUrl(slug) + '/episodes/saison' + enc(season.id), HTML_HEADERS, left(deadline, 8000));
-    if (page.status !== 200) return 0;
-    var anime = animeOfSeason(page.text);
-    if (!anime) return 0;
-
-    var list = Array.isArray(anime.options.saisons) ? anime.options.saisons : [];
-    var self = null, i;
-    for (i = 0; i < list.length; i++) {
-      if (list[i] && String(list[i].id) === String(season.id)) { self = list[i]; break; }
-    }
-    var count = self ? maxRowLength(self.lang) : 0;
-    if (count) return count;
-
-    var lecture = anime.options.EPISODES_OPTIONS ? anime.options.EPISODES_OPTIONS.lecture : '';
-    var rows = await seasonScriptRows(lecture, String(season.id), 'vostfr', deadline);
-    return maxRowLength(rows);
-  }
-
   async function mapLimit(items, limit, fn) {
     var out = new Array(items.length), next = 0;
     async function worker() {
@@ -555,27 +560,34 @@
       ? options.EPISODES_OPTIONS.names : [];
     var deadline = now() + 25000;
 
-    var counts = [], missing = [], s;
-    for (s = 0; s < seasons.length; s++) {
-      var handled = /^\d+$/.test(String(seasons[s] && seasons[s].id));
-      counts.push(handled ? seasonEpisodeCount(seasons[s]) : 0);
-      if (handled && !counts[s]) missing.push(s);
-    }
-    if (missing.length) {
-      var derived = await mapLimit(missing, 5, function (idx) {
-        return releasedCount(ref.slug, seasons[idx], deadline).catch(function () { return 0; });
-      });
-      for (s = 0; s < missing.length; s++) counts[missing[s]] = derived[s];
-    }
+    var films = filmOptionsOf(options);
+    var filmLinks = films ? filmLinksFrom(page.text, ref.slug) : [];
 
-    var out = [], offset = 0;
+    /* Episode availability and film coverage run together: seasons naming a
+     * single language answer from the payload, while both-language and airing
+     * seasons read the season page or the public script feed. The film page
+     * fetch is one extra request and stays inside the same 6-slot budget. */
+    var filmTask = films
+      ? filmCoverage(ref.slug, films, filmLinks, deadline).catch(function () { return null; })
+      : Promise.resolve(null);
+    var coverage = await mapLimit(seasons, 4, function (season) {
+      if (!season || !/^\d+$/.test(String(season.id))) return Promise.resolve(null);
+      return seasonCoverage(ref.slug, season, options, deadline).catch(function () { return null; });
+    });
+    var filmFlags = await filmTask;
+
+    var out = [], offset = 0, s;
     for (s = 0; s < seasons.length; s++) {
       var season = seasons[s] || {};
       var id = String(season.id == null ? '' : season.id);
       if (!/^\d+$/.test(id)) continue; /* side content ("1hs", "oav") stays out */
-      var count = counts[s];
+      var cover = coverage[s];
+      var count = cover && cover.count ? cover.count : seasonEpisodeCount(season);
       if (!count) continue;
       var ownNames = Array.isArray(season.episodesName) ? season.episodesName : [];
+      var seasonKnown = keysAvailability(Array.isArray(season.langKeys)
+        ? season.langKeys
+        : Object.keys(season.lang || {}));
 
       var image = assetUrl(ref.slug, season.image, 300);
       for (var e = 1; e <= count; e++) {
@@ -586,11 +598,18 @@
         }
         var entry = {
           number: e,
+          episodeNumber: e,
           href: episodeUrl(ref.slug, id, e),
           title: title || ('Episode ' + e),
           season: Number(id)
         };
         if (image) entry.image = image;
+        /* Flags are per episode: a dub can stop before the sub, and the app
+         * must not offer VF for an episode that has no VF player. Every entry
+         * carries both booleans; if the exact rows could not be read, fall
+         * back to the season's announced languages instead of omitting them. */
+        entry.subAvailable = cover ? !!(cover.sub && cover.sub[e]) : seasonKnown.sub;
+        entry.dubAvailable = cover ? !!(cover.dub && cover.dub[e]) : seasonKnown.dub;
         out.push(entry);
       }
       if (!ownNames.length) offset += count;
@@ -598,20 +617,24 @@
 
     /* Films live in FILM_OPTIONS.names and have no seasons at all, so they are
      * appended as season-less entries ("5 Centimeters per Second" was empty). */
-    var films = filmOptionsOf(options);
     if (films) {
-      var links = filmLinksFrom(page.text, ref.slug);
       for (s = 0; s < films.names.length; s++) {
         var filmName = clean(films.names[s] && films.names[s].name);
         if (!filmName) continue;
-        var film = links[s] || filmSlug(filmName);
+        var film = filmLinks[s] || filmSlug(filmName);
         if (!film) continue;
-        out.push({
+        var filmEntry = {
           number: s + 1,
+          episodeNumber: s + 1,
           href: filmUrl(ref.slug, film) + '#film-' + s,
           title: filmName,
           season: null
-        });
+        };
+        var filmFlag = (filmFlags && filmFlags[s]) || keysAvailability(Object.keys(films.lang || {}));
+        filmEntry.subAvailable = !!filmFlag.sub;
+        filmEntry.dubAvailable = !!filmFlag.dub;
+        filmEntry.isMovie = true;
+        out.push(filmEntry);
       }
     }
 
@@ -661,6 +684,205 @@
 
   function languageKeys(season, tag) {
     return languageKeysIn(season && season.lang, tag);
+  }
+
+  /* The app shows its VF/VOSTFR choice from the per-episode availability
+   * flags, so a season-level language list is not enough: a VF dub can lag
+   * behind the VOSTFR release. These helpers read the same host rows playback
+   * uses and report availability for each episode number. */
+  function keysAvailability(keys) {
+    var sub = false, dub = false, i;
+    for (i = 0; i < (keys || []).length; i++) {
+      var k = String(keys[i] || '');
+      if (/^vostfr/i.test(k)) sub = true;
+      if (/^vf/i.test(k)) dub = true;
+    }
+    return { sub: sub, dub: dub };
+  }
+
+  function rowsHaveValue(rows, index) {
+    if (!Array.isArray(rows) || index < 1) return false;
+    for (var i = 0; i < rows.length; i++) {
+      if (Array.isArray(rows[i]) && String(rows[i][index - 1] == null ? '' : rows[i][index - 1]).trim()) return true;
+    }
+    return false;
+  }
+
+  function coverageFromRows(rows, count) {
+    var out = [], e;
+    for (e = 1; e <= count; e++) out[e] = rowsHaveValue(rows, e);
+    return out;
+  }
+
+  function fillCoverage(count, value) {
+    var out = [], e;
+    for (e = 1; e <= count; e++) out[e] = value;
+    return out;
+  }
+
+  function coverageFromLang(lang, count) {
+    var subKeys = languageKeysIn(lang, 'sub');
+    var dubKeys = languageKeysIn(lang, 'dub');
+    var sub = [], dub = [], e, i;
+    for (e = 1; e <= count; e++) {
+      var s = false, d = false;
+      for (i = 0; i < subKeys.length; i++) if (rowsHaveValue(lang[subKeys[i]], e)) { s = true; break; }
+      for (i = 0; i < dubKeys.length; i++) if (rowsHaveValue(lang[dubKeys[i]], e)) { d = true; break; }
+      sub[e] = s;
+      dub[e] = d;
+    }
+    return { sub: sub, dub: dub };
+  }
+
+  /* One numeric season -> released episode count plus per-episode VOSTFR/VF
+   * availability. Completed seasons expose host rows on their season page;
+   * airing seasons expose no rows and are read from the public script feed. */
+  async function seasonCoverage(slug, season, options, deadline) {
+    var id = String(season && season.id == null ? '' : season.id);
+    var count = seasonEpisodeCount(season);
+    var lang = season && season.lang && typeof season.lang === 'object' ? season.lang : null;
+    var keys = Array.isArray(season && season.langKeys)
+      ? season.langKeys.slice()
+      : (lang ? Object.keys(lang) : []);
+    var lecture = options && options.EPISODES_OPTIONS ? options.EPISODES_OPTIONS.lecture : '';
+    var rowsCount = lang ? maxRowLength(lang) : 0;
+    var known = keysAvailability(keys);
+
+    /* The caller's 25 s budget also bounds the whole enrichment pass: once it
+     * is spent, use the payload's language list instead of starting requests
+     * that cannot finish in time. */
+    if (now() > deadline) {
+      var capped = Math.max(count, rowsCount);
+      if (!capped) return { count: 0, sub: [], dub: [], known: false };
+      return {
+        count: capped,
+        sub: fillCoverage(capped, known.sub),
+        dub: fillCoverage(capped, known.dub),
+        known: keys.length > 0
+      };
+    }
+
+    if (rowsCount) {
+      count = Math.max(count, rowsCount);
+      var ownCover = coverageFromLang(lang, count);
+      return { count: count, sub: ownCover.sub, dub: ownCover.dub, known: true };
+    }
+
+    /* A season that names only one language cannot hide another one, so the
+     * detail payload already answers every episode without a request. */
+    if (count && keys.length && known.sub !== known.dub) {
+      return {
+        count: count,
+        sub: fillCoverage(count, known.sub),
+        dub: fillCoverage(count, known.dub),
+        known: true
+      };
+    }
+
+    /* A both-language season can still have holes (the VF of One Piece S10
+     * covers 211 of 222 episodes). The season page carries the same rows
+     * playback reads and gives the exact per-episode answer in one request. */
+    var page = null;
+    try {
+      page = await fetchText(siteUrl(slug) + '/episodes/saison' + enc(id), HTML_HEADERS, left(deadline, 8000));
+    } catch (_) { page = null; }
+    if (page && page.status === 200) {
+      var anime = animeOfSeason(page.text);
+      var list = anime && Array.isArray(anime.options.saisons) ? anime.options.saisons : [];
+      var self = null, i;
+      for (i = 0; i < list.length; i++) {
+        if (list[i] && String(list[i].id) === id) { self = list[i]; break; }
+      }
+      if (self) {
+        if (anime.options.EPISODES_OPTIONS && anime.options.EPISODES_OPTIONS.lecture) {
+          lecture = anime.options.EPISODES_OPTIONS.lecture;
+        }
+        var selfLang = self.lang && typeof self.lang === 'object' ? self.lang : null;
+        var selfCount = selfLang ? maxRowLength(selfLang) : 0;
+        if (selfCount) {
+          count = Math.max(count, selfCount);
+          var pageCover = coverageFromLang(selfLang, count);
+          return { count: count, sub: pageCover.sub, dub: pageCover.dub, known: true };
+        }
+        if (!keys.length) {
+          keys = Array.isArray(self.langKeys)
+            ? self.langKeys.slice()
+            : (Array.isArray(self.langToShow) ? self.langToShow.slice() : []);
+          known = keysAvailability(keys);
+        }
+      }
+    }
+
+    /* The season page announced both languages but its rows were unavailable:
+     * keep the announced flags rather than inventing per-episode gaps. */
+    if (count && known.sub && known.dub) {
+      return {
+        count: count,
+        sub: fillCoverage(count, true),
+        dub: fillCoverage(count, true),
+        known: true
+      };
+    }
+
+    /* Airing seasons have no host rows in the flight payload. The public
+     * episodes-script feed is the released-episode list for each language. */
+    var subRows = [], dubRows = [];
+    if (lecture) {
+      var pair = await Promise.all([
+        seasonScriptRows(lecture, id, 'vostfr', deadline).catch(function () { return []; }),
+        seasonScriptRows(lecture, id, 'vf', deadline).catch(function () { return []; })
+      ]);
+      subRows = pair[0] || [];
+      dubRows = pair[1] || [];
+    }
+    var subMax = maxRowLength(subRows), dubMax = maxRowLength(dubRows);
+    if (!count) count = Math.max(subMax, dubMax);
+    if (!count) return { count: 0, sub: [], dub: [], known: false };
+    return {
+      count: count,
+      sub: subMax ? coverageFromRows(subRows, count) : fillCoverage(count, known.sub),
+      dub: dubMax ? coverageFromRows(dubRows, count) : fillCoverage(count, known.dub),
+      known: !!(subMax || dubMax || keys.length)
+    };
+  }
+
+  /* Film pages repeat the full FILM_OPTIONS block (all films of the title),
+   * so one page yields the language rows for every film card at once. */
+  async function filmCoverage(slug, films, links, deadline) {
+    var names = films && Array.isArray(films.names) ? films.names : [];
+    if (!names.length) return null;
+    var first = links[0] || filmSlug(names[0] && names[0].name);
+    if (!first) return null;
+    var page = null;
+    try {
+      page = await fetchText(filmUrl(slug, first), HTML_HEADERS, left(deadline, 9000));
+    } catch (_) { page = null; }
+    if (!page || page.status !== 200) return null;
+    var anime = animeOfSeason(page.text);
+    var pageFilms = anime && filmOptionsOf(anime.options);
+    if (!pageFilms) return null;
+    var lang = pageFilms.lang && typeof pageFilms.lang === 'object' ? pageFilms.lang : null;
+    if (!lang || !maxRowLength(lang)) return null;
+
+    var subKeys = languageKeysIn(lang, 'sub');
+    var dubKeys = languageKeysIn(lang, 'dub');
+    var pageNames = Array.isArray(pageFilms.names) ? pageFilms.names : [];
+    var bySlug = {}, i, k;
+    for (i = 0; i < pageNames.length; i++) {
+      var pageSlug = filmSlug(pageNames[i] && pageNames[i].name);
+      if (pageSlug && !bySlug[pageSlug]) bySlug[pageSlug] = i + 1;
+    }
+    var out = [];
+    for (i = 0; i < names.length; i++) {
+      var key = filmSlug(names[i] && names[i].name);
+      var index = bySlug[key] || (pageNames.length === names.length ? i + 1 : 0);
+      if (!index) { out.push(null); continue; }
+      var sub = false, dub = false;
+      for (k = 0; k < subKeys.length; k++) if (rowsHaveValue(lang[subKeys[k]], index)) { sub = true; break; }
+      for (k = 0; k < dubKeys.length; k++) if (rowsHaveValue(lang[dubKeys[k]], index)) { dub = true; break; }
+      out.push({ sub: sub, dub: dub });
+    }
+    return out;
   }
 
   function embedAt(rows, index) {

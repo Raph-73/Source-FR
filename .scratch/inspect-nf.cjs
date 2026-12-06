@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const n = JSON.parse(fs.readFileSync(path.join(process.env.TEMP, 'nf-novel.json'), 'utf8'));
+console.log('genres', JSON.stringify(n.genres));
+console.log('tags', JSON.stringify(n.tags));
+console.log('_count', JSON.stringify(n._count));
+console.log('firstChapter', JSON.stringify(n.firstChapter));
+console.log('status/type', n.status, n.type, 'year', n.year, 'rating', n.rating);
+const s = JSON.parse(fs.readFileSync(path.join(process.env.TEMP, 'nf-search.json'), 'utf8'));
+console.log('search first', JSON.stringify(s.novels[0], null, 1));

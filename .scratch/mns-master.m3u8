@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=2095280,RESOLUTION=1920x1080,FRAME-RATE=23.980,CODECS="avc1.4d4028,mp4a.40.2",VIDEO-RANGE=SDR
+https://gate-2-an-p.vmnow.online/hls2/03/00543/lc7zmnjnwiqg_n/index-v1-a1.m3u8?t=wqHWDCdbI8JZ-fu4MXGGFe-mDxXETzPJpSLW_yE81zc=&s=1794402085&e=43200&v=&srv=box-c-o-l-5&i=0.4&sp=0&asn=12322
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=612295,RESOLUTION=852x480,FRAME-RATE=23.974,CODECS="avc1.4d401f,mp4a.40.2"
+https://gate-2-an-p.vmnow.online/hls2/03/00543/lc7zmnjnwiqg_l/index-v1-a1.m3u8?t=wqHWDCdbI8JZ-fu4MXGGFe-mDxXETzPJpSLW_yE81zc=&s=1794402085&e=43200&v=&srv=box-c-o-l-5&i=0.4&sp=0&asn=12322
+
+#EXT-X-I-FRAME-STREAM-INF:BANDWIDTH=288250,RESOLUTION=1920x1080,CODECS="avc1.4d4028",URI="https://gate-2-an-p.vmnow.online/hls2/03/00543/lc7zmnjnwiqg_n/iframes-v1-a1.m3u8?t=wqHWDCdbI8JZ-fu4MXGGFe-mDxXETzPJpSLW_yE81zc=&s=1794402085&e=43200&v=&srv=box-c-o-l-5&i=0.4&sp=0&asn=12322",VIDEO-RANGE=SDR
+#EXT-X-I-FRAME-STREAM-INF:BANDWIDTH=124584,RESOLUTION=852x480,CODECS="avc1.4d401f",URI="https://gate-2-an-p.vmnow.online/hls2/03/00543/lc7zmnjnwiqg_l/iframes-v1-a1.m3u8?t=wqHWDCdbI8JZ-fu4MXGGFe-mDxXETzPJpSLW_yE81zc=&s=1794402085&e=43200&v=&srv=box-c-o-l-5&i=0.4&sp=0&asn=12322"

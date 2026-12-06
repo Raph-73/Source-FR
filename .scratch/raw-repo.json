@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "repositoryId": "ney-source",
+  "name": "Ney Source",
+  "enabled": true,
+  "publishedAtMs": 1795254639513,
+  "bundle": {
+    "version": 29,
+    "minAppVersion": "8.0.0",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-29.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-29.zip",
+    "sha256": "239db477b253cd10490a8d24c6a96ba00b9e13284fd89723b6cb30acf882ebc5",
+    "signature": ""
+  },
+  "modules": [
+    {
+      "moduleId": "franime-v1",
+      "moduleFamilyId": "franime_v1",
+      "moduleIdentity": "SP-VID-9001-FRANIME",
+      "moduleIdentityNumber": 9001,
+      "contentType": "video",
+      "version": "1.0.0-beta.11",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.11.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.11.zip",
+      "sha256": "bf82285bbfde32ea38adfea29fee8d869f66ef2671ab869b8e9840edf9eb7793",
+      "publishedAtMs": 1793280199477,
+      "changelog": [
+        "1.0.0-beta.11: Home header artwork restored to the look that rendered correctly. Hero cards carry the portrait Kitsu poster as their image and no longer send a `backdrop`: the app paints `backdrop` across the full-screen header, so the 4:1 Kitsu cover was being crop-filled into a narrow, zoomed slice (only the rare 16:9 cover survived). Detail pages use the same poster and also stop sending `backdrop`. Titles, search and players are unchanged.",
+        "1.0.0-beta.10: Home hero cards use the wide Kitsu cover artwork again (the original header look), while grid cards and detail pages keep the full portrait poster. Titles, search and players are unchanged.",
+        "1.0.0-beta.9: Hero cards and detail pages go back to the original portrait poster artwork. The 2.7-4.2:1 Kitsu cover had been used as the main image, so the app crop-filled it into a narrow slice and the header looked massively zoomed; the wide cover is now only exposed as banner/backdrop. This also stops the detail page from showing a cropped banner instead of the whole poster.",
+        "1.0.0-beta.8: Search now answers in about 1-2 s (streaming worker pool that starts on the first source, a 2.6 s verification budget, negative caching of franime misses and a 3-minute query cache). Titles are always English or French, never romaji or Japanese (Blue Box stays Blue Box, The Apothecary Diaries keeps its French subtitle). Home rows use the 550x780 Kitsu posters. vidmoly is the default player when available, then sibnet, and every verified player is listed in the Quality picker.",
+        "1.0.0-beta.7: Hero cards now use the 1981-2048 px Kitsu banner artwork instead of the small portrait poster, and text search is rebuilt around French titles (AniList search mapped to Kitsu, in parallel with Kitsu text search, 8.5 s deadline, bounded verification, Kitsu-card fallback): a French query now answers in about 2 s instead of failing after a delay.",
+        "1.0.0-beta.6: High-resolution posters (original Kitsu artwork instead of the 284x402 thumbnails), a square 512x512 header icon, and search reworked to finish inside the app budget (9 s deadline, 4-way franime verification, Kitsu-card fallback when franime is rate-limited) so it no longer fails after a delay.",
+        "1.0.0-beta.5: Private repository identity SP-VID-9001-FRANIME allocated. No playback code change; the package was rebuilt so the repository index has unique module identities."
+      ],
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French (VOSTFR / VF) Anime",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "nova-streaming",
+      "moduleFamilyId": "nova_streaming_v1",
+      "moduleIdentity": "SP-VID-9002-NOVA-STREAM",
+      "moduleIdentityNumber": 9002,
+      "contentType": "video",
+      "version": "1.0.0-beta.5",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.5.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.5.zip",
+      "sha256": "d344a1a6197085b9e188232acdb1cbfaea7f732bb5bb4a3865cbb7265d1b2880",
+      "publishedAtMs": 1793213890865,
+      "changelog": [
+        "1.0.0-beta.5: Signed HLS masters carried by the catalogue are played directly, quality labels are normalised to standard tiers (1076p becomes 1080p) and deduplicated, and a title whose upload only offers 360p now lists every available quality with an explicit notice instead of silently capping playback. The maximum quality still depends on the uploaded file.",
+        "1.0.0-beta.4: Quality picker now lists every HLS rendition exposed by the uqload source, highest first, plus an adaptive Auto option; numeric title suffixes no longer trigger a false source-mismatch block. The maximum quality still depends on the uploaded file.",
+        "1.0.0-beta.3: Private repository identity SP-VID-9002-NOVA-STREAM allocated. No playback code change; the package was rebuilt so the repository index has unique module identities.",
+        "1.0.0-beta.2: Previous NOVA package (public catalogue with films, series, search, details, episodes and VF playback through public uqload embeds)."
+      ],
+      "presentation": {
+        "category": "Films & Series",
+        "purpose": "Catalogue francophone",
+        "recommended": false,
+        "language": "Francais",
+        "languages": [
+          "dub"
+        ],
+        "iconUrl": "https://watchnova.win/icon-192.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "cineregal-v1",
+      "moduleFamilyId": "cineregal_v1",
+      "moduleIdentity": "SP-VID-9003-CINEREGAL",
+      "moduleIdentityNumber": 9003,
+      "contentType": "video",
+      "version": "1.0.0-beta.6",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.6.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.6.zip",
+      "sha256": "3dd75938c5426275ad8349b80a971967bc1f7c2cae37bf7af0fa5a4ecdc54149",
+      "publishedAtMs": 1794399603626,
+      "changelog": [
+        "1.0.0-beta.6: Highest checked quality is now the default. Vidzy's own files cap at 480p (its master carries a single 864x488 rendition), while the moviez source of the same catalogue exposes 1080p and 720p for many titles, so the picker was opening the 480p file while taller renditions sat unused. Every checked rendition from every reader is now listed highest first and the tallest one opens: L'Odyssee, Masterplan and Fall 2 start at Moviez 1080p, Vidzy 480p and Moviez 720p remain selectable, and a title where only Vidzy exists (Outer Banks S01E01/E02) still plays. Each entry keeps its player name and quality. The Vidzy Firefox-UA fix from beta.5 is unchanged.",
+        "1.0.0-beta.5: Outer Banks S01E01/E02 and every title that only exposes Vidzy now start. The Vidzy CDN answers a 176-byte self-looping decoy to Chrome/Edge fingerprints whose Accept-Encoding lacks br+zstd, which is what most player stacks send, and hard-blocks ExoPlayer/VLC/ffmpeg user agents, so the old headers left those episodes spinning on \"starting the video player\" forever while titles with an HD/Moviez fallback recovered. Vidzy requests now use a Firefox user agent with identity encoding: the CDN returns the real 488-byte master and its 330-segment media playlist whatever the player sends. The ladder is verified before returning; HD and Moviez fallbacks are unchanged.",
+        "1.0.0-beta.4: Vidzy is now the default player and always appears first. Its CDN filters non-browser clients, so the module no longer discards it when its own probe receives the 177-byte decoy: the signed HLS master is handed to the app's player, which uses the device network stack, and is parsed into a real ladder when the probe does return it. Every picker entry now carries its player name (Vidzy, HD, Moviez) because the app relabels height-bearing entries, and HD/Moviez stay as labelled fallbacks where they offer a taller rendition.",
+        "1.0.0-beta.3: Player and quality in one picker. Vidzy (the site's first player) is now the default reader: its page, embed, HLS key and playlist are resolved first, and it is only offered when its media playlist and first segment answer as real media. The HD reader and the moviez source are resolved in parallel and their renditions appear in the same Quality list (for example \"Moviez VOSTFR · 1080p\"), so the viewer switches player and quality from one menu.",
+        "1.0.0-beta.2: Playback now starts on the titles the HD reader does not index. The resolver reads the reader session id from its own script, tries every announced source in availability order (including the one it first flags unverified), waits out the warming answer instead of mistaking it for a failure, follows the HLS proxy player used by recent releases, and stops rejecting playable playlists because of a host-name check. When the HD reader has no usable lane, the moviez source of the same catalogue takes over in VF (VOSTFR when VF is missing). Popular titles that used to end on \"le lecteur HD n a pas fourni de flux lisible\" now play.",
+        "1.0.0-beta.1: New CineRegal module (cineregal.onl): French TMDB catalogue with multi search, details, seasons/episodes and discovery (trending, popular, top rated). Playback goes through the site's public HD reader (fluxora.sbs): the signed HLS gateway is resolved from the embed page, validated, and every available rendition is exposed highest first. Titles without an available source fail with an explicit message."
+      ],
+      "presentation": {
+        "category": "Films & Series",
+        "purpose": "Catalogue francophone (VF)",
+        "recommended": false,
+        "language": "Francais (VF)",
+        "languages": [
+          "dub",
+          "sub"
+        ],
+        "iconUrl": "https://cineregal.onl/images/cineregal_logo.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "mugiwara-v1",
+      "moduleFamilyId": "mugiwara_v1",
+      "moduleIdentity": "SP-VID-9005-MUGIWARA",
+      "moduleIdentityNumber": 9005,
+      "contentType": "video",
+      "version": "1.0.0-beta.9",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.9.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.9.zip",
+      "sha256": "326968aad879776f4d7c3887af94b6540b2cfc3cc8576704a9cdaa5a0b384803",
+      "publishedAtMs": 1795254639513,
+      "changelog": [
+        "1.0.0-beta.9: Opening an anime fiche no longer hands the app a 1920x2880 poster. The details image/poster now uses the 600-wide season poster (71-119 KB, 0.54 Mpx) instead of the 1920 one (169-529 KB, 5.5 Mpx, about 25 MB decoded), which the app decoded during the page-opening animation and which showed up as stutter; the home hero still uses the 1920 artwork because it is painted full-screen. The module own work was measured clean on the same fiches (250-532 ms, 1 KB payload, event-loop gaps at most 21 ms), so the artwork was the only heavy item it handed over. Descriptions, episode counts, markers and playback are unchanged.",
+        "1.0.0-beta.8: Playback no longer stalls on the skip-marker lookups. The MAL id is reused from the title page the fiche and the episode list already read, season 1 asks AniSkip directly instead of going through AniList first, and the whole lookup now runs on a 2.2 s budget (1 s title page, 0.7 s per AniList and AniSkip call) started after the season page, instead of a 9 s budget started before it. Measured on One Piece: the fiche-then-play flow drops from 7 requests to 5 and playback returns in 259-374 ms with intro/outro intact; seasons past the first still validate the boundary through AniList. Markers, VF support and the caches are unchanged.",
+        "1.0.0-beta.7: VF playback now receives the same intro/outro markers as VOSTFR. AniSkip times the original TV cut, so a French dub that was re-cut can sit a few seconds off, but the ranges are forwarded as-is on both languages: measured on One Piece S1E1 the VF lane (1080p) returns op 28.783-118.783 / ed 1387.996-1500 and Bleach S1E1 op 0.557-90.557, with playback resolved in 261-304 ms, no slower than before. The beta.6 mapping is unchanged: MAL id from the title page, AniList released totals, exact season-boundary check, markers fetched in parallel and silent on any failure.",
+        "1.0.0-beta.6: VOSTFR episodes now carry intro/outro skip timings from AniSkip. The MyAnimeList id comes from the title page and AniList's released episode counts place each site season on the MAL numbering: arc-split long-runners by offset (One Piece S2E1 is MAL episode 62) and franchises that publish one MAL entry per TV season through the sequel chain (Apothecary S2, Bleach TYBW parts), and a mapping is used only when a season boundary matches exactly. Measured: One Piece S1E1 op 28.783-118.783 / ed 1387.996-1500, Bleach S2-3E1 ed 1160-1240, Apothecary S3E1 op 69.13-154.13; episodes where AniSkip has no data keep no markers, and the VF receives none because a French dub can be re-cut while the app auto-seeks on these ranges. Markers are requested in parallel with the player probes and cached (ids 7 days, chain and markers 6 hours), so the player is not delayed and any failure is silent. Also fixes hyphenated season references: /episodes/saison2-2 was parsed as season 2 and played part 1 (Bleach TYBW), and mugiwara:<slug>:s2:e1 was rejected; both now resolve the requested season.",
+        "1.0.0-beta.5: Fiches now carry the current season's poster, the way the site's own catalogue does. Les Carnets de l'Apothicaire showed its season 1 artwork while the home header already used season 3; the fiche now uses season 3 (the wheat-field artwork). Bleach uses its latest cour poster and The Ramparts of Ice its largest one. A poster below the 1920 size threshold is skipped for the newest one that clears it, so a fiche never drops to a 700 px image. The home header is curated: Bleach and The Ramparts of Ice open the rotation and Bocchi the Rock! and Journal with Witch are excluded. Episode lists, playback and discovery rows are unchanged.",
+        "1.0.0-beta.4: Titles that exposed no episode now list everything the catalogue actually publishes. Films (5 Centimeters per Second and every other film of a series) appear as entries named after the film and open their own film page: the detail page names the films, the film page carries one reader per film in release order, and playback picks the same index in VOSTFR or VF. Airing seasons (Les Carnets de l'Apothicaire S3, Blue Box S2, The Detective Is Already Dead S2) have no declared episode count on the site, so the module now reads the same public episode feed the site's own player uses and lists the episodes already released (measured: Apothecary 54 episodes over 3 seasons, Blue Box 30 over 2, Detective 17 over 2, HLS 1080p on the new episodes). A released season whose detail page omits a count is recovered the same way instead of showing nothing, and the fiche's episode total now counts the airing episodes (48 became 54) instead of advertising the stale figure. Titles without any playable source still fail with the explicit message from beta.1.",
+        "1.0.0-beta.3: The home header no longer receives a wide `backdrop` from details. The app paints that field full-screen and crop-filled the 16:9 affiche down to a narrow slice, so the header still looked massively zoomed even after hero cards switched to portrait posters. Detail pages now expose the portrait season poster as image/poster at the 1920 variant and keep the wide affiche only as `banner`, which is the combination the other French modules render correctly. Detail pages also probe the first and last season posters of a title (up to six HEAD requests, about 300 ms in parallel with the page read) and keep the heaviest one, so a title whose season 1 poster is only 736 px wide (One Piece) is served its 1920 px current-season poster instead. Playback is unchanged.",
+        "1.0.0-beta.2: The home header now rotates through the best-rated catalogue instead of always replaying the site's static premiere (JoJo's Bizarre Adventure), presenting six titles at a time and excluding the static premiere. Hero artwork switches from the 16:9 key art to the portrait season poster at its largest variant and no longer sends `backdrop`, so the app's tall header no longer crop-fills a narrow slice of a landscape image. Source posters range from 300x400 to 1920x2880 with no dimensions exposed, so the module HEAD-checks the 1920 variant of each candidate and keeps only files of 160 KB or more (about 1200 px wide and above, measured 1200x1600 to 1920x2880; the 300-750 px posters weigh 16-90 KB) before choosing the six. The header shows exactly the artwork that was checked, never a smaller season image from the detail page. Hero cards also carry genres, themes, status, season and episode counts. Playback code is unchanged.",
+        "1.0.0-beta.1: New Mugiwara module (mugiwara-no-streaming.com): public French anime catalogue in VOSTFR and VF with search, details, seasons/episodes and discovery (a la une, best rated, Action, A-Z catalogue). Playback reads the public ansembed/voembed embed of the selected episode, extracts the signed HLS master and lists the renditions actually present (1080p and 480p measured on checked titles), highest first. Audio keys are matched by language (vf, vf1/vf2, named VF rows) and the requested language is never silently swapped for the other one; a title or an episode without a reader fails with an explicit message. Side seasons (hs/oav), films and season-less one-shots stay out."
+      ],
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French anime catalogue (VOSTFR / VF)",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://www.mugiwara-no-streaming.com/icone-512.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "metaflix-v1",
+      "moduleFamilyId": "metaflix_v1",
+      "moduleIdentity": "SP-VID-9007-METAFLIX",
+      "moduleIdentityNumber": 9007,
+      "contentType": "video",
+      "version": "1.0.0-beta.2",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.2.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.2.zip",
+      "sha256": "4272b2f76dc7078d20d496f9e1da35001f30f1a9d6b9932e00e7ecb6475ed873",
+      "publishedAtMs": 1795202566529,
+      "changelog": [
+        "1.0.0-beta.2: Fixed the interface lag felt while browsing the module. The request pacing used a microtask wait loop, which starved the app event loop for up to ~650 ms during title, episode and playback loads (measured). Pacing is removed and bursts are bounded by the request graph instead (season pages two at a time, playback at most four requests); a measured burst of nine parallel calls answered without HTTP 429. Cold handler times dropped from 1.2 s to 0.3 s for playback and from 1.3 s to under 0.1 s for a six-season list. Playback, sources and captions are unchanged.",
+        "1.0.0-beta.1: New MetaFlix module (metaflix.fr): French catalogue with search, details, seasons/episodes and discovery (a la une, top 10, tendances, nouveautes, mieux notes, populaires, genres). Playback mirrors the site's own choice between its signed zen-cdn MP4 (verified with a one-byte Range, site Referer) and its segmented HLS (/api/v/, French and English audio, source VTT subtitles); the MP4 stays the default unless the title is flagged heavy, mixed-audio or low quality for the season. Intro markers from the site are forwarded, lists are cached and HTTP 429 is reported with a retry message. Local checks passed on Better Call Saul, The Mentalist, Spider-Man: Brand New Day; One Piece resolves its fMP4 HLS but the kit probe cannot sample init maps, and device playback, language and downloads remain unverified."
+      ],
+      "presentation": {
+        "category": "Films & Series",
+        "purpose": "Catalogue francophone (VF)",
+        "recommended": false,
+        "language": "Francais (VF)",
+        "languages": [
+          "dub"
+        ],
+        "iconUrl": "https://metaflix.fr/apple-touch-icon.png"
+      },
+      "signature": ""
+    },
+    {
+      "moduleId": "sportingstream-v1",
+      "moduleFamilyId": "sportingstream_v1",
+      "moduleIdentity": "SP-VID-9008-SPORTINGSTREAM",
+      "moduleIdentityNumber": 9008,
+      "contentType": "video",
+      "version": "1.0.0-beta.1",
+      "minAppVersion": "8.0.0",
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.1.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.1.zip",
+      "sha256": "955000d605ec01645c1a98a1b9cc6c4551e55b341f35a96d12a119d59883f06c",
+      "publishedAtMs": 1795254639513,
+      "changelog": [
+        "1.0.0-beta.1: New SportingStream module (sportingstream.site), a live sport source. Search by channel, competition or match; channel and programme fiches; the site seven-day EPG with a day guide per channel; and discovery rows (live now, next 24 hours, one row per channel category, all channels). Playback asks the site for its short-lived token, then reads the one to three proxied HLS playlists it publishes and answers isLive=true, so the app keeps live-safe playback (no resume, no download, no seek, no markers). No stats provider is involved, so no liveEvent is exposed. Local checks: search, details, episodes, stream and discovery passed on CANAL FOOT and CANAL + SPORT, and one sampled segment of each of the three routes answered as mpeg-ts. Channels with a single source and channels with three both resolve; nothing is cached, so an expired token is refreshed by the next call. Device playback, the app Live tab routing and the source lifetime over a full day remain unverified."
+      ],
+      "presentation": {
+        "category": "Live sport",
+        "purpose": "Live French sport channels",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://sportingstream.site/logo.png"
+      },
+      "signature": ""
+    }
+  ],
+  "signature": ""
+}

@@ -1,0 +1,18 @@
+HTTP/1.1 206 Partial Content
+Date: Fri, 20 Nov 2026 18:13:17 GMT
+Content-Type: video/mp2t
+Content-Length: 1024
+Connection: keep-alive
+etag: "974bf8532052adf9bc1652f596cc039a"
+Last-Modified: Mon, 06 Jul 2026 04:09:19 GMT
+Vary: Origin
+Age: 3875
+Access-Control-Allow-Origin: *
+Server: cloudflare
+content-range: bytes 0-1023/1038888
+Cache-Control: max-age=3600
+cf-cache-status: HIT
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=b6KLJ1Nlny0t8FtZazZSLmYupSi1PMVp3pPBbf4HtqMhQ3CqFhGbHHdQkeqrkUliUWdJZLdmpu9m4jea3tIJLg0lblnOzsnepAhO01%2BMdTNxJ2Q8hl43d%2FlaTSWA0GAQ0%2BRUFQ%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+CF-RAY: a5d96d812f98890e-MRS
+

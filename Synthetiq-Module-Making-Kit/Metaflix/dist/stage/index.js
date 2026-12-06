@@ -71,6 +71,16 @@
   function now() { return Date.now(); }
   function left(deadline, cap) { return Math.max(600, Math.min(deadline - now(), cap || 12000)); }
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+
+  /* fetchv2 implementations differ: some return a parsed object from json(),
+   * others hand back the JSON text (or leave text() empty for JSON routes).
+   * Accept every shape and only ever expose a real object/array. */
+  function parseJsonText(value) {
+    if (typeof value !== 'string') return value;
+    var text = String(value).replace(/^\uFEFF/, '').trim();
+    if (!text) return null;
+    try { return JSON.parse(text); } catch (_) { return null; }
+  }
   function merge(a, b) {
     var out = {}, k;
     for (k in a) if (Object.prototype.hasOwnProperty.call(a, k)) out[k] = a[k];
@@ -148,8 +158,15 @@
     } else if (res && res.json != null) {
       data = res.json;
     }
-    if (data == null && res && typeof res.body === 'string' && res.body) {
-      try { data = JSON.parse(res.body); } catch (_) { data = null; }
+    data = parseJsonText(data);
+    if (data == null && res) {
+      var rawBody = res.body;
+      if (typeof rawBody === 'string') data = parseJsonText(rawBody);
+      else if (rawBody && typeof rawBody === 'object' &&
+        (Array.isArray(rawBody) || Object.prototype.toString.call(rawBody) === '[object Object]')) data = rawBody;
+    }
+    if (data == null && res && typeof res.text === 'function') {
+      try { data = parseJsonText(await res.text()); } catch (_) { data = null; }
     }
     return { status: status, data: data, headers: (res && res.headers) || {} };
   }
@@ -905,21 +922,40 @@
     'thriller-movie': { kinds: ['movie'], sort: 'popular', genre: 'thriller' }
   };
 
-  function homeSections() {
-    return fetchJson(SITE + '/api/home', JSON_HEADERS, 9000);
+  function homeSections(timeoutMs) {
+    return fetchJson(SITE + '/api/home', JSON_HEADERS, timeoutMs || 6500);
   }
 
-  async function discoveryHome() {
-    var cached = cacheGet('home');
-    if (cached) return cached;
-    if (isLimited()) return { sections: [] };
-    var r;
-    try { r = await homeSections(); } catch (_) { return { sections: [] }; }
-    if (r.status === 429 || r.status !== 200 || !Array.isArray(r.data)) return { sections: [] };
+  /* /api/home is an array, but a runtime may hand back the same body as JSON
+   * text, under {sections}, {data} or {items}, or keyed by section id. Accept
+   * all of those so a transport difference cannot blank the home screen. */
+  function homeList(r) {
+    if (!r || r.status !== 200) return null;
+    var data = parseJsonText(r.data);
+    if (Array.isArray(data)) return data;
+    if (data && typeof data === 'object') {
+      if (Array.isArray(data.sections)) return data.sections;
+      if (Array.isArray(data.data)) return data.data;
+      if (Array.isArray(data.results)) return data.results;
+      if (Array.isArray(data.items)) {
+        return [{ key: 'home', title: 'A la une', layout: 'poster', items: data.items }];
+      }
+      var out = [], keys = Object.keys(data), i;
+      for (i = 0; i < keys.length; i++) {
+        var section = data[keys[i]];
+        if (!section || typeof section !== 'object' || !Array.isArray(section.items)) continue;
+        if (!section.key) section.key = keys[i];
+        out.push(section);
+      }
+      if (out.length) return out;
+    }
+    return null;
+  }
 
+  function sectionsFromHome(list) {
     var sections = [];
-    for (var i = 0; i < r.data.length && sections.length < 12; i++) {
-      var raw = r.data[i] || {};
+    for (var i = 0; i < list.length && sections.length < 12; i++) {
+      var raw = list[i] || {};
       var id = String(raw.key || '');
       if (!/^[a-z0-9_-]{1,64}$/.test(id)) continue;
       var isHero = raw.layout === 'spotlight' || id === 'hero';
@@ -937,15 +973,75 @@
       if (FEEDS[id]) section.viewAll = { mode: 'feed', feedId: id };
       sections.push(section);
     }
+    return sections;
+  }
+
+  /* If /api/home is slow or answers an unusable shape, build three sections
+   * from the public catalogue route. Four requests run together inside the
+   * discovery budget; a partial answer is still better than a blank home. */
+  async function catalogFallback(deadline) {
+    var specs = [
+      { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', style: 'top10', limit: 10 },
+      { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 18 },
+      { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', style: 'poster', limit: 18 }
+    ];
+    var tasks = specs.map(function (spec) {
+      return Promise.all(spec.kinds.map(function (kind) {
+        return catalogPage(kind, spec, 1, left(deadline, 2800)).catch(function () {
+          return { items: [], totalPages: 0 };
+        });
+      })).then(function (pages) {
+        var merged = [], cursor = 0, p;
+        while (merged.length < spec.limit) {
+          var added = false;
+          for (p = 0; p < pages.length && merged.length < spec.limit; p++) {
+            if (cursor < pages[p].items.length) { merged.push(pages[p].items[cursor]); added = true; }
+          }
+          if (!added) break;
+          cursor++;
+        }
+        var items = cardsFrom(merged, spec.limit, 'w500');
+        if (!items.length) return null;
+        return {
+          id: spec.id,
+          title: spec.title,
+          style: spec.style,
+          items: items,
+          viewAll: { mode: 'feed', feedId: spec.id }
+        };
+      });
+    });
+    var out = await Promise.all(tasks);
+    return out.filter(function (section) { return !!section; });
+  }
+
+  async function discoveryHome() {
+    var cached = cacheGet('home');
+    if (cached) return cached;
+    if (isLimited()) return { sections: [] };
+
+    /* The app allows discoveryHome 8 s. Keep the whole handler below that:
+     * /api/home gets 4 s, then a short catalogue fallback. */
+    var deadline = now() + 7000;
+    var r = null;
+    try { r = await homeSections(left(deadline, 4000)); } catch (_) { r = null; }
+    if (r && r.status === 429) return { sections: [] };
+
+    var sections = sectionsFromHome(homeList(r) || []);
+    if (!sections.length) {
+      var fallback = [];
+      try { fallback = await catalogFallback(deadline); } catch (_) { fallback = []; }
+      if (fallback.length) sections = fallback;
+    }
     if (sections.length) cacheSet('home', { sections: sections }, 300000);
     return { sections: sections };
   }
 
-  async function catalogPage(kind, feed, page) {
+  async function catalogPage(kind, feed, page, timeoutMs) {
     var url = SITE + '/api/catalog?kind=' + kind + '&page=' + page +
       '&sort=' + encodeURIComponent(feed.sort) + '&limit=25' +
       (feed.genre ? '&genre=' + encodeURIComponent(feed.genre) : '');
-    var r = await fetchJson(url, JSON_HEADERS, 9000);
+    var r = await fetchJson(url, JSON_HEADERS, timeoutMs || 9000);
     if (r.status !== 200 || !r.data || !Array.isArray(r.data.items)) {
       return { items: [], totalPages: 0 };
     }

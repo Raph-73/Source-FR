@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const h = fs.readFileSync(path.join(process.env.TEMP, 'ps-chapter.html'), 'utf8');
+const re = /\\"originalUrl\\":\\"([^"\\]+)\\",\\"order\\":(\d+)/g;
+const out = [];
+let m;
+while ((m = re.exec(h))) out.push([Number(m[2]), m[1]]);
+out.sort((a, b) => a[0] - b[0]);
+console.log('count', out.length);
+console.log(out.map(x => x[0] + ' ' + x[1].split('/').pop()).join('\n'));

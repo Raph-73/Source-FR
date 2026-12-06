@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "repositoryId": "ney-source",
+  "name": "Ney Source",
+  "enabled": true,
+  "bundleVersion": 23,
+  "bundleFile": "bundles/Ney-Source-Bundle-23.zip",
+  "minAppVersion": "8.0.0",
+  "modules": [
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.11.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French (VOSTFR / VF) Anime",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
+      },
+      "changelog": [
+        "1.0.0-beta.11: Home header artwork restored to the look that rendered correctly. Hero cards carry the portrait Kitsu poster as their image and no longer send a `backdrop`: the app paints `backdrop` across the full-screen header, so the 4:1 Kitsu cover was being crop-filled into a narrow, zoomed slice (only the rare 16:9 cover survived). Detail pages use the same poster and also stop sending `backdrop`. Titles, search and players are unchanged.",
+        "1.0.0-beta.10: Home hero cards use the wide Kitsu cover artwork again (the original header look), while grid cards and detail pages keep the full portrait poster. Titles, search and players are unchanged.",
+        "1.0.0-beta.9: Hero cards and detail pages go back to the original portrait poster artwork. The 2.7-4.2:1 Kitsu cover had been used as the main image, so the app crop-filled it into a narrow slice and the header looked massively zoomed; the wide cover is now only exposed as banner/backdrop. This also stops the detail page from showing a cropped banner instead of the whole poster.",
+        "1.0.0-beta.8: Search now answers in about 1-2 s (streaming worker pool that starts on the first source, a 2.6 s verification budget, negative caching of franime misses and a 3-minute query cache). Titles are always English or French, never romaji or Japanese (Blue Box stays Blue Box, The Apothecary Diaries keeps its French subtitle). Home rows use the 550x780 Kitsu posters. vidmoly is the default player when available, then sibnet, and every verified player is listed in the Quality picker.",
+        "1.0.0-beta.7: Hero cards now use the 1981-2048 px Kitsu banner artwork instead of the small portrait poster, and text search is rebuilt around French titles (AniList search mapped to Kitsu, in parallel with Kitsu text search, 8.5 s deadline, bounded verification, Kitsu-card fallback): a French query now answers in about 2 s instead of failing after a delay.",
+        "1.0.0-beta.6: High-resolution posters (original Kitsu artwork instead of the 284x402 thumbnails), a square 512x512 header icon, and search reworked to finish inside the app budget (9 s deadline, 4-way franime verification, Kitsu-card fallback when franime is rate-limited) so it no longer fails after a delay.",
+        "1.0.0-beta.5: Private repository identity SP-VID-9001-FRANIME allocated. No playback code change; the package was rebuilt so the repository index has unique module identities."
+      ]
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.5.zip",
+      "presentation": {
+        "category": "Films & Series",
+        "purpose": "Catalogue francophone",
+        "recommended": false,
+        "language": "Francais",
+        "languages": [
+          "dub"
+        ],
+        "iconUrl": "https://watchnova.win/icon-192.png"
+      },
+      "changelog": [
+        "1.0.0-beta.5: Signed HLS masters carried by the catalogue are played directly, quality labels are normalised to standard tiers (1076p becomes 1080p) and deduplicated, and a title whose upload only offers 360p now lists every available quality with an explicit notice instead of silently capping playback. The maximum quality still depends on the uploaded file.",
+        "1.0.0-beta.4: Quality picker now lists every HLS rendition exposed by the uqload source, highest first, plus an adaptive Auto option; numeric title suffixes no longer trigger a false source-mismatch block. The maximum quality still depends on the uploaded file.",
+        "1.0.0-beta.3: Private repository identity SP-VID-9002-NOVA-STREAM allocated. No playback code change; the package was rebuilt so the repository index has unique module identities.",
+        "1.0.0-beta.2: Previous NOVA package (public catalogue with films, series, search, details, episodes and VF playback through public uqload embeds)."
+      ]
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.6.zip",
+      "presentation": {
+        "category": "Films & Series",
+        "purpose": "Catalogue francophone (VF)",
+        "recommended": false,
+        "language": "Francais (VF)",
+        "languages": [
+          "dub",
+          "sub"
+        ],
+        "iconUrl": "https://cineregal.onl/images/cineregal_logo.png"
+      },
+      "changelog": [
+        "1.0.0-beta.6: Highest checked quality is now the default. Vidzy's own files cap at 480p (its master carries a single 864x488 rendition), while the moviez source of the same catalogue exposes 1080p and 720p for many titles, so the picker was opening the 480p file while taller renditions sat unused. Every checked rendition from every reader is now listed highest first and the tallest one opens: L'Odyssee, Masterplan and Fall 2 start at Moviez 1080p, Vidzy 480p and Moviez 720p remain selectable, and a title where only Vidzy exists (Outer Banks S01E01/E02) still plays. Each entry keeps its player name and quality. The Vidzy Firefox-UA fix from beta.5 is unchanged.",
+        "1.0.0-beta.5: Outer Banks S01E01/E02 and every title that only exposes Vidzy now start. The Vidzy CDN answers a 176-byte self-looping decoy to Chrome/Edge fingerprints whose Accept-Encoding lacks br+zstd, which is what most player stacks send, and hard-blocks ExoPlayer/VLC/ffmpeg user agents, so the old headers left those episodes spinning on \"starting the video player\" forever while titles with an HD/Moviez fallback recovered. Vidzy requests now use a Firefox user agent with identity encoding: the CDN returns the real 488-byte master and its 330-segment media playlist whatever the player sends. The ladder is verified before returning; HD and Moviez fallbacks are unchanged.",
+        "1.0.0-beta.4: Vidzy is now the default player and always appears first. Its CDN filters non-browser clients, so the module no longer discards it when its own probe receives the 177-byte decoy: the signed HLS master is handed to the app's player, which uses the device network stack, and is parsed into a real ladder when the probe does return it. Every picker entry now carries its player name (Vidzy, HD, Moviez) because the app relabels height-bearing entries, and HD/Moviez stay as labelled fallbacks where they offer a taller rendition.",
+        "1.0.0-beta.3: Player and quality in one picker. Vidzy (the site's first player) is now the default reader: its page, embed, HLS key and playlist are resolved first, and it is only offered when its media playlist and first segment answer as real media. The HD reader and the moviez source are resolved in parallel and their renditions appear in the same Quality list (for example \"Moviez VOSTFR · 1080p\"), so the viewer switches player and quality from one menu.",
+        "1.0.0-beta.2: Playback now starts on the titles the HD reader does not index. The resolver reads the reader session id from its own script, tries every announced source in availability order (including the one it first flags unverified), waits out the warming answer instead of mistaking it for a failure, follows the HLS proxy player used by recent releases, and stops rejecting playable playlists because of a host-name check. When the HD reader has no usable lane, the moviez source of the same catalogue takes over in VF (VOSTFR when VF is missing). Popular titles that used to end on \"le lecteur HD n a pas fourni de flux lisible\" now play.",
+        "1.0.0-beta.1: New CineRegal module (cineregal.onl): French TMDB catalogue with multi search, details, seasons/episodes and discovery (trending, popular, top rated). Playback goes through the site's public HD reader (fluxora.sbs): the signed HLS gateway is resolved from the embed page, validated, and every available rendition is exposed highest first. Titles without an available source fail with an explicit message."
+      ]
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.5.zip",
+      "presentation": {
+        "category": "Anime",
+        "purpose": "French anime catalogue (VOSTFR / VF)",
+        "recommended": false,
+        "language": "French (VOSTFR / VF)",
+        "languages": [
+          "sub",
+          "dub"
+        ],
+        "iconUrl": "https://www.mugiwara-no-streaming.com/icone-512.png"
+      },
+      "changelog": [
+        "1.0.0-beta.5: Fiches now carry the current season's poster, the way the site's own catalogue does. Les Carnets de l'Apothicaire showed its season 1 artwork while the home header already used season 3; the fiche now uses season 3 (the wheat-field artwork). Bleach uses its latest cour poster and The Ramparts of Ice its largest one. A poster below the 1920 size threshold is skipped for the newest one that clears it, so a fiche never drops to a 700 px image. The home header is curated: Bleach and The Ramparts of Ice open the rotation and Bocchi the Rock! and Journal with Witch are excluded. Episode lists, playback and discovery rows are unchanged.",
+        "1.0.0-beta.4: Titles that exposed no episode now list everything the catalogue actually publishes. Films (5 Centimeters per Second and every other film of a series) appear as entries named after the film and open their own film page: the detail page names the films, the film page carries one reader per film in release order, and playback picks the same index in VOSTFR or VF. Airing seasons (Les Carnets de l'Apothicaire S3, Blue Box S2, The Detective Is Already Dead S2) have no declared episode count on the site, so the module now reads the same public episode feed the site's own player uses and lists the episodes already released (measured: Apothecary 54 episodes over 3 seasons, Blue Box 30 over 2, Detective 17 over 2, HLS 1080p on the new episodes). A released season whose detail page omits a count is recovered the same way instead of showing nothing, and the fiche's episode total now counts the airing episodes (48 became 54) instead of advertising the stale figure. Titles without any playable source still fail with the explicit message from beta.1.",
+        "1.0.0-beta.3: The home header no longer receives a wide `backdrop` from details. The app paints that field full-screen and crop-filled the 16:9 affiche down to a narrow slice, so the header still looked massively zoomed even after hero cards switched to portrait posters. Detail pages now expose the portrait season poster as image/poster at the 1920 variant and keep the wide affiche only as `banner`, which is the combination the other French modules render correctly. Detail pages also probe the first and last season posters of a title (up to six HEAD requests, about 300 ms in parallel with the page read) and keep the heaviest one, so a title whose season 1 poster is only 736 px wide (One Piece) is served its 1920 px current-season poster instead. Playback is unchanged.",
+        "1.0.0-beta.2: The home header now rotates through the best-rated catalogue instead of always replaying the site's static premiere (JoJo's Bizarre Adventure), presenting six titles at a time and excluding the static premiere. Hero artwork switches from the 16:9 key art to the portrait season poster at its largest variant and no longer sends `backdrop`, so the app's tall header no longer crop-fills a narrow slice of a landscape image. Source posters range from 300x400 to 1920x2880 with no dimensions exposed, so the module HEAD-checks the 1920 variant of each candidate and keeps only files of 160 KB or more (about 1200 px wide and above, measured 1200x1600 to 1920x2880; the 300-750 px posters weigh 16-90 KB) before choosing the six. The header shows exactly the artwork that was checked, never a smaller season image from the detail page. Hero cards also carry genres, themes, status, season and episode counts. Playback code is unchanged.",
+        "1.0.0-beta.1: New Mugiwara module (mugiwara-no-streaming.com): public French anime catalogue in VOSTFR and VF with search, details, seasons/episodes and discovery (a la une, best rated, Action, A-Z catalogue). Playback reads the public ansembed/voembed embed of the selected episode, extracts the signed HLS master and lists the renditions actually present (1080p and 480p measured on checked titles), highest first. Audio keys are matched by language (vf, vf1/vf2, named VF rows) and the requested language is never silently swapped for the other one; a title or an episode without a reader fails with an explicit message. Side seasons (hs/oav), films and season-less one-shots stay out."
+      ]
+    }
+  ],
+  "retiredPackages": [
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.1.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.1",
+      "sha256": "b2fd375eccc616a13f32cf44d7af2d3ad2ffd20444e166960b350fe07639811d",
+      "retiredAtMs": 1793209318446
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.2.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.2",
+      "sha256": "ab10ac1c5dc13545ad0383dad19d58fda6d349ee8e4c53799f6c123cb0e7e8d7",
+      "retiredAtMs": 1793209318446
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.3.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.3",
+      "sha256": "d3409854438ecf960d4b01eb4800fb440f2ae8523adebe794adb9404ac2e8d64",
+      "retiredAtMs": 1793209318446
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.4.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.4",
+      "sha256": "ce1e609fe423f0ee811896ef1b9426ed77095e35ac33c5afdbff22c0d55ddd42",
+      "retiredAtMs": 1793209318446
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.5.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.5",
+      "sha256": "50d3d347999ae120a32d8a6cefc90dbc060dbe66eb094e937f991aee48f2a99b",
+      "retiredAtMs": 1793210945284
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.2.zip",
+      "moduleId": "nova-streaming",
+      "version": "1.0.0-beta.2",
+      "sha256": "bc7a250fa47ca3e70e623a760fbf4e142dcd23d48dff5c81ab5714f039174601",
+      "retiredAtMs": 1793209318446
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.3.zip",
+      "moduleId": "nova-streaming",
+      "version": "1.0.0-beta.3",
+      "sha256": "728c7afe3f5c2225d9d101708827093a2ded22f1f817de88aae407b41a1a883a",
+      "retiredAtMs": 1793210945284
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.6.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.6",
+      "sha256": "423c9228c8e1e341ccaae258bd5d73d660b00b6a7c1787131d382710cb73a095",
+      "retiredAtMs": 1793213890865
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.4.zip",
+      "moduleId": "nova-streaming",
+      "version": "1.0.0-beta.4",
+      "sha256": "cc2d0f29ee0be5f5870c936d62b8234a5c83d2a53cf6e17e78c568850f8cf4f0",
+      "retiredAtMs": 1793213890865
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.7.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.7",
+      "sha256": "5c25aa117e3be58af965c52923f3bf1965e414bdc554e47251581096ff133164",
+      "retiredAtMs": 1793267507988
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.8.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.8",
+      "sha256": "3aedffe5772d7094d9f5c0d9a470e09109c4800e72ac07b30105d78aa8fa160c",
+      "retiredAtMs": 1793268918829
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.1.zip",
+      "moduleId": "cineregal-v1",
+      "version": "1.0.0-beta.1",
+      "sha256": "b3664cf775082f1b3b24d4e03b5733c47361aa9634295768b734891797c6ab2d",
+      "retiredAtMs": 1793273602676
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.2.zip",
+      "moduleId": "cineregal-v1",
+      "version": "1.0.0-beta.2",
+      "sha256": "7c226046eda69447869351c0e9acf364707ea3b15792a772404bdfecc837a86a",
+      "retiredAtMs": 1793277718078
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.9.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.9",
+      "sha256": "48340f896fa2dba2e25587233898e7571a9346c77c8b5f2c0386f1d56ea705b1",
+      "retiredAtMs": 1793277718078
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Franime/dist/Franime-1.0.0-beta.10.zip",
+      "moduleId": "franime-v1",
+      "version": "1.0.0-beta.10",
+      "sha256": "040ab1da3bf74bc9ed594ea778d7751996a4e36c18f64000fbfff857f9c70b6d",
+      "retiredAtMs": 1793279687623
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.3.zip",
+      "moduleId": "cineregal-v1",
+      "version": "1.0.0-beta.3",
+      "sha256": "e2d16bdd86e055bf4f5deaf86c09485f92175c32944b35e02ffa5a95037f42d9",
+      "retiredAtMs": 1793279687623
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.4.zip",
+      "moduleId": "cineregal-v1",
+      "version": "1.0.0-beta.4",
+      "sha256": "e1e3a5e0a15ddac718642d939d2b53960a0b525a657c8ed45d881014f720b138",
+      "retiredAtMs": 1794398547229
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.5.zip",
+      "moduleId": "cineregal-v1",
+      "version": "1.0.0-beta.5",
+      "sha256": "be507eb9a34e4c6ccf2d6d28deed18d7142951b06ce967151b07197ac84de5af",
+      "retiredAtMs": 1794399603626
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/StreamFlix/dist/StreamFlix-1.0.0-beta.1.zip",
+      "moduleId": "streamflix-v1",
+      "version": "1.0.0-beta.1",
+      "sha256": "a03204b1931649bc96cc1f1ed532b2b8d4fc98036a0945315c56d6bf553a2349",
+      "retiredAtMs": 1794401513648
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.1.zip",
+      "moduleId": "mugiwara-v1",
+      "version": "1.0.0-beta.1",
+      "sha256": "ddfc6c52c0b1fe6d9370a08285466b5c100d1f3305d127f591f77cb745fa2384",
+      "retiredAtMs": 1794404385257
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.2.zip",
+      "moduleId": "mugiwara-v1",
+      "version": "1.0.0-beta.2",
+      "sha256": "6c0a498e55c9325c30723aa2dc5503aad4620f4b6ee2b77514f0e2b3957fbc54",
+      "retiredAtMs": 1794407471065
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.3.zip",
+      "moduleId": "mugiwara-v1",
+      "version": "1.0.0-beta.3",
+      "sha256": "356fbf352de871c007acc7955d55f27ab027485e1458eb7d5a66e22d07e4dce5",
+      "retiredAtMs": 1794422374015
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.4.zip",
+      "moduleId": "mugiwara-v1",
+      "version": "1.0.0-beta.4",
+      "sha256": "6f52d3f5aa4a6108e3ad877facd75ca7374038f4247b08f2f8147e4f9d4c1057",
+      "retiredAtMs": 1794512800381
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/StreamFlix/dist/StreamFlix-1.0.0-beta.2.zip",
+      "moduleId": "streamflix-v1",
+      "version": "1.0.0-beta.2",
+      "sha256": "a61b2c7100d6de007b256dd3a08de792f0eec2f8a7728d8ba9e4d583814cafc6",
+      "retiredAtMs": 1794513647423
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/StreamFlix/dist/StreamFlix-1.0.0-beta.3.zip",
+      "moduleId": "streamflix-v1",
+      "version": "1.0.0-beta.3",
+      "sha256": "2462c183a1588dd2ce61a3b96d3fb2acc6275ffe9cbe43562102b775d3d42eac",
+      "retiredAtMs": 1795028986297
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Miaw/dist/Miaw-1.0.0-beta.1.zip",
+      "moduleId": "miaw-v1",
+      "version": "1.0.0-beta.1",
+      "sha256": "be5c2877adacc9ebe0ce43e4cce3e187ef7908ca0038edb411f89e0531d46156",
+      "retiredAtMs": 1795197208531
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Miaw/dist/Miaw-1.0.0-beta.2.zip",
+      "moduleId": "miaw-v1",
+      "version": "1.0.0-beta.2",
+      "sha256": "2feee6492bc865327849d71b585eaf0e145192896d5424ec124d082581eeab49",
+      "retiredAtMs": 1795197208531
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Miaw/dist/Miaw-1.0.0-beta.3.zip",
+      "moduleId": "miaw-v1",
+      "version": "1.0.0-beta.3",
+      "sha256": "d059630242c9b479a935a1cd75146f7693ce22f5c8717e1df6cc0b90601ca53c",
+      "retiredAtMs": 1795197208531
+    }
+  ]
+}

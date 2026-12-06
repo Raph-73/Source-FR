@@ -1,0 +1,104 @@
+{
+  "id": "synthetiq-anime-v1",
+  "name": "Synthetiq Anime",
+  "contentType": "video",
+  "contractVersion": 4,
+  "moduleVersion": "1.0.5-beta.9",
+  "version": "1.0.5-beta.9",
+  "moduleFamilyId": "synthetiq_anime_v1",
+  "moduleIdentity": "SP-VID-074-SYNTHETIQ-ANIME",
+  "moduleIdentityNumber": 74,
+  "releaseTrack": "beta",
+  "moduleStatus": "active",
+  "description": "English anime Sub/Dub. Fresh Vidhawk HLS with a hard media check on every play; labelled AniKage rescue routes report their real verified resolution (no bare Auto on single-height streams).",
+  "presentation": {
+    "category": "Anime",
+    "purpose": "English Anime",
+    "recommended": false,
+    "language": "English Sub/Dub",
+    "languages": [
+      "sub",
+      "dub"
+    ],
+    "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq-anime-1.0.2.png"
+  },
+  "config": {
+    "language": "English",
+    "contentLanguage": "en",
+    "baseUrl": "https://anikage.cc/",
+    "presentation": {
+      "category": "Anime",
+      "purpose": "English Anime",
+      "recommended": false,
+      "language": "English Sub/Dub",
+      "languages": [
+        "sub",
+        "dub"
+      ],
+      "iconUrl": "https://raw.githubusercontent.com/kas021/Synthetiq-Modules/main/assets/module-icons/synthetiq-anime-1.0.2.png"
+    },
+    "runtime": {
+      "entry": "index.js",
+      "mode": "local"
+    },
+    "capabilities": {
+      "discovery_v1": true
+    },
+    "caps": {
+      "homeMaxResults": 40,
+      "maxResponseBytes": 2500000,
+      "timeoutMs": 25000,
+      "maxConcurrentRequests": 4
+    },
+    "streamHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+      "Referer": "https://vidhawk.buzz/",
+      "Origin": "https://vidhawk.buzz"
+    }
+  },
+  "anigo": {
+    "contract": 1,
+    "hosts": [
+      "vidhawk.buzz",
+      "anikage.cc",
+      "anicrowd.xyz",
+      "graphql.anilist.co",
+      "api.jikan.moe",
+      "megaplay.buzz",
+      "og.bakayaro.live",
+      "play.echovideo.ru"
+    ],
+    "mediaGrant": {
+      "path": "/api/play",
+      "tracks": "tracks[].src"
+    },
+    "episodeRef": {
+      "anilist": "anicrowd:{anilist}:{episode}",
+      "mal": "anicrowd:mal:{mal}:{episode}"
+    },
+    "languages": [
+      "sub",
+      "dub"
+    ],
+    "audioLanguage": "en",
+    "captions": "sub",
+    "captionLanguages": [
+      "en"
+    ],
+    "captionsRequired": true,
+    "idSpace": "mal",
+    "needsAnilistId": true,
+    "seasons": [
+      1
+    ],
+    "requires": {
+      "timers": true
+    },
+    "data": {
+      "catalogue": "https://raw.githubusercontent.com/kas021/AnyGo-Packs/main/source/clip-db.json",
+      "artwork": "https://raw.githubusercontent.com/kas021/AnyGo-Packs/main/source/lab-artwork.json",
+      "markers": "https://raw.githubusercontent.com/kas021/AnyGo-Packs/main/source/markers.v1.json",
+      "genres": "https://raw.githubusercontent.com/kas021/AnyGo-Packs/main/source/discovery-genres.json"
+    }
+  }
+}

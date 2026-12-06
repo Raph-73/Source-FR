@@ -1,0 +1,1 @@
+import{s as r}from"./catalog--p5k9mt7.js";import{a as e}from"./apiService-DbFp3Ed8.js";async function n(t={}){const{data:a}=await r.get("/api/users",{params:t});return a}async function c(t){return e.deleteWatchParty(t)}export{n as f,c as t};

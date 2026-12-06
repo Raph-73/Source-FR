@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Date: Wed, 11 Nov 2026 12:58:39 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: s-maxage=300, stale-while-revalidate=31535700
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+content-security-policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://discord.com
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=RJiC7owOobn%2F6VLDNQB0ySPWN0QCvaH%2Fz0Sp7LUhfuabCBvkP%2BgZbCL65spNDyOEZUzL7OwBbK8veotOdHNEIgQ2WIxjcTeF6DifYUV%2BV0ABVeIwjDLhMmyJX4qF4SMzyGol90Mr4fSn2zaXWHSX2A%3D%3D"}]}
+permissions-policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: Accept-Encoding
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 4294967294
+cf-cache-status: DYNAMIC
+Server: cloudflare
+CF-RAY: a58d783e3ba81624-MRS
+

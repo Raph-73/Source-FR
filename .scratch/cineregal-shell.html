@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="fr"><head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f59e0b">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&amp;display=swap"></noscript>
+<meta property="og:locale" content="fr_FR">
+<link rel="alternate" hreflang="fr-FR" href="https://cineregal.onl/">
+<link rel="alternate" hreflang="x-default" href="https://cineregal.onl/">
+
+<title>CineRegal – Films populaires, séries et nouveautés en France</title>
+<meta name="description" content="Découvrez CineRegal : films populaires, séries du moment, nouveautés et sélections cinéma. Explorez les genres, fiches et tendances en France dans une interface élégante.">
+<meta name="application-name" content="CineRegal">
+<meta name="format-detection" content="telephone=no">
+<meta name="author" content="CineRegal">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://cineregal.onl/">
+
+<!-- Icônes du site : dimensions réelles et versionnées pour Chrome -->
+<link rel="icon" href="/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/cineregal-icon-32-v1.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/cineregal-icon-192-v1.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/cineregal-icon-180-v1.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cineregal.onl/">
+<meta property="og:site_name" content="CineRegal">
+<meta property="og:title" content="CineRegal – Films populaires, séries du moment et nouveautés">
+<meta property="og:description" content="Explorez les films populaires, séries du moment et nouveautés cinéma sur CineRegal, votre espace de découverte en France.">
+<meta property="og:image" content="https://cineregal.onl/images/cineregal_og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="CineRegal : films populaires et séries du moment, identité dorée">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://cineregal.onl/">
+<meta name="twitter:title" content="CineRegal – Découvrez films et séries en France">
+<meta name="twitter:description" content="Films populaires, séries du moment, nouveautés et tendances cinéma à explorer sur CineRegal.">
+<meta name="twitter:image" content="https://cineregal.onl/images/cineregal_og.webp">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://cineregal.onl/#organization",
+      "name": "CineRegal",
+      "url": "https://cineregal.onl/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cineregal.onl/images/cineregal_logo.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cineregal.onl/#website",
+      "url": "https://cineregal.onl/",
+      "name": "CineRegal",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://cineregal.onl/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://cineregal.onl/movies?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cineregal.onl/#webpage",
+      "url": "https://cineregal.onl/",
+      "name": "CineRegal – Films populaires, séries et nouveautés en France",
+      "description": "Explorez les films populaires, les séries du moment et les nouveautés cinéma sur CineRegal.",
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@id": "https://cineregal.onl/#website"
+      },
+      "about": {
+        "@id": "https://cineregal.onl/#organization"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+.banner-sidebar {
+  position: fixed;
+
+}
+.banner-sidebar.banner-right {
+    right: 0;
+    left: auto;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 100;
+    bottom: 0;
+}
+.banner-ngang {
+  z-index: 100;
+  position: fixed;
+  left: 50%;  
+  transform:translateX(-50%); 
+  bottom: 0;
+  display: flex;
+}
+          </style>
+
+          <!-- Optimisations mobiles et application web -->
+          <meta name="mobile-web-app-capable" content="yes">
+          <meta name="apple-mobile-web-app-capable" content="yes">
+          <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+          <meta name="apple-mobile-web-app-title" content="CINEREGAL">
+
+          <!-- Optimisations de performances -->
+          <!-- Les images TMDB transitent par /api/tmdb-img. -->
+          <link rel="stylesheet" href="/css/tailwind-production.css">
+      <style>
+      body {
+        background-color: #0a0a0a;
+        color: #fff;
+        -webkit-tap-highlight-color: transparent; /* Remove tap highlight on mobile */
+      }
+      /* Masquer la barre de défilement sur Chrome, Safari et Opera */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      /* Masquer la barre de défilement sur les autres navigateurs */
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+      /* Zone de sécurité sur mobile */
+      .safe-pb {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      </style>
+      <link rel="stylesheet" href="/css/cineregal-theme-v1.css">
+      <link rel="stylesheet" href="/css/cineregal-brand-v1.css">
+      <script defer src="/js/cineregal-seo-v1.js"></script>
+      <script defer src="/js/cineregal-players.js"></script>
+      <script>
+      // Initialiser l’interface seulement après la fin du chargement initial.
+      // Les images, requêtes TMDB et lecteurs externes ne bloquent pas la fin de navigation Chrome.
+      (() => {
+        let booted = false;
+        const boot = () => {
+          if (booted) return;
+          booted = true;
+          const app = document.createElement('script');
+          app.type = 'module';
+          app.src = '/js/cineregal-app-v1.js';
+          document.head.appendChild(app);
+        };
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+      })();
+      </script>
+      <script defer src="/js/cineregal-ads-v1.js"></script>
+    </head>
+    <body>
+      <div id="root"></div>
+    
+      <div id="mobile-banner"></div>
+
+      <div id="desktop-banner"></div>
+
+
+
+
+
+
+
+  </body></html>

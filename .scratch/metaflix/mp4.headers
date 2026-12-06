@@ -1,0 +1,34 @@
+HTTP/1.1 302 Found
+Date: Fri, 20 Nov 2026 18:08:56 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Location: https://falzey.lol/api/video_proxy.php?file=/series/VF/Better-Call-Saul-2015/S01/better-call-saul-2015-S01-E01.mp4&cdn=cdn81.zen-cdn.store
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=B6EPHmDuimUZnnC8fBoe7LXvRAxKNalZ%2Ba5W4vKTd80dMu3c0YK6CV2hr5h1e0ytIfj4yVp1IF%2B2VggniOcQAkJ%2FgiOm759LnqSCtLr9EwxGmeMFaFhccFZNsvvjBZmdiR21Y9cO"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5d96721b94de1f5-MRS
+
+HTTP/1.1 302 Found
+cache-control: no-store
+location: https://t.me/zenhsvr
+content-type: text/html; charset=UTF-8
+content-length: 0
+date: Fri, 20 Nov 2026 18:08:56 GMT
+server: LiteSpeed
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+connection: Keep-Alive
+
+HTTP/1.1 200 OK
+Server: nginx/1.30.7
+Date: Fri, 20 Nov 2026 18:08:56 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 9579
+Connection: keep-alive
+Set-Cookie: stel_ssid=4118bdaf96c7dd3701_17354048953393495721; expires=Sat, 21 Nov 2026 18:08:56 GMT; path=/; samesite=None; secure; HttpOnly
+Pragma: no-cache
+Cache-control: no-store
+X-Frame-Options: ALLOW-FROM https://web.telegram.org
+Content-Security-Policy: frame-ancestors https://web.telegram.org
+Strict-Transport-Security: max-age=35768000
+

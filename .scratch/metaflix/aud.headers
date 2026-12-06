@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Date: Fri, 20 Nov 2026 18:09:25 GMT
+Content-Type: application/vnd.apple.mpegurl; charset=utf-8
+Content-Length: 30182
+Connection: keep-alive
+Cache-Control: private, max-age=300
+content-security-policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://image.tmdb.org; media-src 'self' https: blob:; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com https://api.moviez.ac https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+cross-origin-opener-policy: same-origin-allow-popups
+etag: W/"75e6-SUXAiUDZmI6mEvh1yxllyZ08cmk"
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+cf-cache-status: DYNAMIC
+Speculation-Rules: "/cdn-cgi/speculation"
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=KgamxjiQ%2BajNXG7WKM%2BhOKapm4ZdC%2BHQ0fhQ5l6GjuxmtjkWtynN9Hj2U1ZnIY8%2BCCpAVSIALDsplTLt8H63zeURSXPRaB3xlOOvS8Oibe86sPPMemaIVJo8oQ73fA%3D%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5d967d32e7eaead-MRS
+alt-svc: h3=":443"; ma=86400
+
