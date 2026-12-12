@@ -26,32 +26,26 @@ function pointInPolygon(x, y, poly) {
 }
 
 // Skew helper: top of the glyph sits to the right (italic lean).
-const SKEW = 0.1;
+const SKEW = 0.06;
 function skew(x, y) {
   return [x + (N - y) * SKEW, y];
 }
 
-const stem = 62 * SS;
-const glyphW = 236 * SS;
+const glyphW = 240 * SS;
 const glyphH = 650 * SS;
 const top = 190 * SS;
-const bottom = top + glyphH;
-const barTop = top + glyphH * 0.42;
-const barBottom = barTop + 74 * SS;
-const h1 = 266 * SS;
-const h2 = 522 * SS;
+const bolt1 = 250 * SS;
+const bolt2 = 534 * SS;
 
-function bar(x0, y0, x1, y1) {
-  return [skew(x0, y0), skew(x1, y0), skew(x1, y1), skew(x0, y1)];
-}
-function glyph(x0) {
-  return [
-    bar(x0, top, x0 + stem, bottom),
-    bar(x0 + glyphW - stem, top, x0 + glyphW, bottom),
-    bar(x0, barTop, x0 + glyphW, barBottom)
+// One lightning bolt, as a seven-point polygon. Two bolts make the mark.
+function bolt(x0) {
+  const shape = [
+    [0.60, 0.00], [1.00, 0.00], [0.55, 0.45], [0.90, 0.45],
+    [0.10, 1.00], [0.35, 0.52], [0.00, 0.52]
   ];
+  return shape.map(([fx, fy]) => skew(x0 + fx * glyphW, top + fy * glyphH));
 }
-const polygons = [...glyph(h1), ...glyph(h2)].map((poly) => {
+const polygons = [bolt(bolt1), bolt(bolt2)].map((poly) => {
   const xs = poly.map((p) => p[0]);
   const ys = poly.map((p) => p[1]);
   return { poly, minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
