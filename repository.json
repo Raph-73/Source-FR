@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1796553562829,
+  "publishedAtMs": 1797108048665,
   "bundle": {
-    "version": 36,
+    "version": 37,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-36.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-36.zip",
-    "sha256": "f2f681d003b4901511a7151cbc7292f64d245765c330d1e38d49c916f7ab25f3",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-37.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-37.zip",
+    "sha256": "40caea42078b325b0823b2c845c8855e02a187e2185724ec232a30ad36a48d92",
     "signature": ""
   },
   "modules": [
@@ -184,13 +184,14 @@
       "moduleIdentity": "SP-VID-9008-SPORTINGSTREAM",
       "moduleIdentityNumber": 9008,
       "contentType": "video",
-      "version": "1.0.0-beta.3",
+      "version": "1.0.0-beta.4",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.3.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.3.zip",
-      "sha256": "2f279b9b56e269c246fdb1b2cfbe4d568c6efffbe8f1e1c65adcf4c58975c124",
-      "publishedAtMs": 1795897178319,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.4.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.4.zip",
+      "sha256": "8a23a1e0d2227cbadfa602c6d657e1439644f7db155272dbbbc471f07d48049d",
+      "publishedAtMs": 1797108048665,
       "changelog": [
+        "1.0.0-beta.4: The stream route answers again. The site now requires its anti-adblock session on /api/stream: without the session id (sid) that its own page registers, the route answers 403 {\"error\":\"adblock_required\"} and no URL, which is the device log (200 on the token, 403 on the stream, then \"aucune source pour cette chaine\"). The module now registers a sid with POST /api/pub-beacon, sends &sid= on the token and stream calls, and registers once more if a session is refused. Player pages (xstream.st) are resolved to their signed m3u8 links instead of being handed to the player as HLS; duplicate routes are dropped and at most three sources are returned. Tests actually run locally with the kit runtime over real HTTP: CANAL+ SPORT (id 2) and CANAL FOOT (id 1) returned two candyshop HLS routes whose first segments sampled as mpeg-ts, and their northlive route answered 403 from this network. TF1 (id 20) returned only its northlive route, which answered 403 from this network. Device playback was not tested and remains unverified.",
         "1.0.0-beta.3: The Live tab now accepts the URL-resolved channel and programme ids used by the app, opts in to the response-size cap required by the 172 KB public snapshot, and keeps a 31-channel embedded fallback when the source is unavailable. Channels and Schedule are populated together: up to 36 upcoming programmes in the next 48 h are returned as dated events, time labels no longer repeat the hour, and live episode rows carry the fuller id/href/seriesId schema. Locally liveHome returned 31 channels plus upcoming events, all tested resolved-id forms opened their fiche, a programme fiche resolved its stream, the offline fallback returned 31 channels, and 3/3 sampled HLS routes carried mpeg-ts. Physical-device Live-tab rendering and playback remain unverified."
       ],
       "presentation": {

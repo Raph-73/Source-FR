@@ -5,10 +5,14 @@
  * /api/public (categories, channels, live streams and a seven-day EPG). Every
  * channel carries a public source (has_url=1); the source is only handed out
  * through the site's own signed flow:
- *   GET /api/stream-token/<channelId>  -> { t }
- *   GET /api/stream/<channelId>?t=...  -> { urls: [1-3 proxied HLS playlists] }
- * The playlists are live media playlists on northlive.lol's proxy and accept a
- * plain browser user agent. The module answers with isLive=true, so the app
+ *   GET /api/stream-token/<channelId>      -> { t }
+ *   POST /api/pub-beacon { sid }            -> { ok: true }
+ *   GET /api/stream/<channelId>?t=&sid=...  -> { urls: [1-3 HLS routes] }
+ * The stream route answers 403 {"error":"adblock_required"} until it sees the
+ * session id its own page registered through the beacon, so the module does the
+ * same. Returned routes can be the site's player pages (xstream.st), whose
+ * signed m3u8 links are read from the page, or northlive proxy playlists that
+ * accept a plain browser user agent. The module answers with isLive=true, so the app
  * keeps live-safe playback (no resume, no download, no seek, bounded retry).
  *
  * One card = one channel; an EPG entry gets its own card (href keeps the
@@ -83,6 +87,61 @@
       try { data = JSON.parse(res.body); } catch (_) { data = null; }
     }
     return { status: status, data: data };
+  }
+
+  /* The site gates /api/stream behind its anti-adblock session: its page sends
+   * POST /api/pub-beacon { sid } once, then adds &sid=<same id> to the stream
+   * call. Without that id the route answers 403 {"error":"adblock_required"}
+   * and no URL is ever returned. */
+  var SESSION_ID = '';
+
+  function sessionId() {
+    if (!SESSION_ID) SESSION_ID = 'ss' + Math.random().toString(36).slice(2) + now().toString(36);
+    return SESSION_ID;
+  }
+
+  async function registerSession(deadline) {
+    try {
+      await fetchv2(API + '/pub-beacon', {
+        'User-Agent': UA,
+        'Accept': 'application/json, text/plain, */*',
+        'Content-Type': 'application/json',
+        'Referer': SITE + '/'
+      }, 'POST', JSON.stringify({ sid: sessionId() }), {
+        timeoutMs: left(deadline, 4000),
+        maxBytesHint: 65536
+      });
+    } catch (_) { /* the stream call reports any real failure */ }
+  }
+
+  async function fetchText(url, deadline, cap) {
+    var res = await fetchv2(url, JSON_HEADERS, 'GET', null, {
+      timeoutMs: left(deadline, cap),
+      maxBytesHint: 1048576
+    });
+    var status = num(res && (res.status || res.statusCode));
+    var text = '';
+    if (res && typeof res.text === 'function') {
+      try { text = await res.text(); } catch (_) { text = ''; }
+    }
+    if (!text && res && typeof res.body === 'string') text = res.body;
+    return { status: status, text: String(text || '') };
+  }
+
+  /* Some public sources are the site's player pages (xstream.st) rather than
+   * playlists. Each page carries the signed live HLS links it plays, so they are
+   * read from it instead of handing HTML to the player. */
+  async function pageStreams(pageUrl, deadline) {
+    var page = await fetchText(pageUrl, deadline, 6000);
+    if (page.status !== 200 || !page.text) return [];
+    var text = page.text.replace(/\\u0026/gi, '&').replace(/\\\//g, '/');
+    var out = [], seen = {}, re = /https?:\/\/[^\s"'<>]+?\.m3u8(?:\?[^\s"'<>]*)?/gi, m, u;
+    while ((m = re.exec(text)) !== null) {
+      u = httpsUrl(m[0]);
+      if (u && !seen[u]) { seen[u] = true; out.push(u); }
+      if (out.length >= 2) break;
+    }
+    return out;
   }
 
   async function publicData(deadline) {
@@ -568,19 +627,41 @@
     }
     if (!id) throw new Error('SportingStream : identifiant invalide.');
 
-    /* The site's own flow: a short-lived token, then the proxied playlists.
-     * Nothing is cached here; a new call always asks for a fresh token. */
+    /* The site's own flow: register the session id, ask for a short-lived
+     * token, then read the routes with that id. Nothing is cached here. */
+    await registerSession(deadline);
+
     var token = await fetchJson(API + '/stream-token/' + id, deadline, 6000);
     if (token.status === 429) throw new Error('SportingStream : le site limite les requetes (HTTP 429). Reessayez dans une minute.');
     var t = token.status === 200 && token.data && token.data.t ? String(token.data.t) : '';
     if (!t) throw new Error('SportingStream : aucune source disponible pour cette chaine (HTTP ' + (token.status || '?') + ').');
 
-    var stream = await fetchJson(API + '/stream/' + id + '?t=' + encodeURIComponent(t), deadline, 8000);
+    var streamUrl = API + '/stream/' + id + '?t=' + encodeURIComponent(t) + '&sid=' + encodeURIComponent(sessionId());
+    var stream = await fetchJson(streamUrl, deadline, 8000);
+    if (stream.status === 403 && stream.data && stream.data.error === 'adblock_required') {
+      /* A stale session id is the only recoverable 403: register it again. */
+      await registerSession(deadline);
+      stream = await fetchJson(streamUrl, deadline, 8000);
+    }
+
     var raw = stream.status === 200 && stream.data && Array.isArray(stream.data.urls) ? stream.data.urls : [];
-    var urls = [], i, u;
+    var urls = [], seen = {}, i, j, u, resolved;
     for (i = 0; i < raw.length && urls.length < 3; i++) {
       u = httpsUrl(raw[i]);
-      if (u && urls.indexOf(u) === -1) urls.push(u);
+      if (!u || seen[u] || urls.indexOf(u) !== -1) continue;
+      seen[u] = true;
+      if (/\.m3u8(\?|#|$)/i.test(u) || /northlive\.lol\/api\/tv_proxy\.php/i.test(u)) {
+        urls.push(u);
+        continue;
+      }
+      /* A player page: keep the playlists it publishes, never the HTML. */
+      try { resolved = await pageStreams(u, deadline); } catch (_) { resolved = []; }
+      for (j = 0; j < resolved.length && urls.length < 3; j++) {
+        if (urls.indexOf(resolved[j]) === -1) urls.push(resolved[j]);
+      }
+    }
+    if (!urls.length && stream.status === 403 && stream.data && stream.data.error === 'adblock_required') {
+      throw new Error('SportingStream : le site a refuse la session anti-adblock, aucune source pour cette chaine.');
     }
     if (!urls.length) throw new Error('SportingStream : aucune source pour cette chaine.');
 
