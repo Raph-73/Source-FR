@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1797108753582,
+  "publishedAtMs": 1797109044326,
   "bundle": {
-    "version": 38,
+    "version": 39,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-38.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-38.zip",
-    "sha256": "cf70d9c1c4226550e8a17f73603f865b1fc0f60726273ac19f1d02aef071f240",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-39.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-39.zip",
+    "sha256": "80c224fa8b7e295ca85a8adb6f828856550e0b048cc60c8f1edfa782bd819582",
     "signature": ""
   },
   "modules": [
@@ -234,13 +234,14 @@
       "moduleIdentity": "SP-IMG-9011-SUSHISCAN",
       "moduleIdentityNumber": 9011,
       "contentType": "image",
-      "version": "1.0.0-beta.1",
+      "version": "1.0.0-beta.2",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.1.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.1.zip",
-      "sha256": "f1c4f24659d2f29e97ff6c6fa11a7e5d2ae223bad9534568b9ae05b0c90294ac",
-      "publishedAtMs": 1797108753582,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.2.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.2.zip",
+      "sha256": "32252a5859d793915362dced1c28bae00512c8d192c76decc29a7d255b4be813",
+      "publishedAtMs": 1797109044326,
       "changelog": [
+        "1.0.0-beta.2: Sushi Scan now shows its own logo (black disc, white ring, white italic HH mark) instead of the site webp logo. The parser and handlers are unchanged; the fixture suite still passes. Live access from this network is still blocked by the Cloudflare challenge.",
         "1.0.0-beta.1: New Sushi Scan module (sushiscan.net): French manga, manhwa and manhua catalogue with search, details, complete chapter lists (chapters and compiled volumes) and page-by-page reading from the reader JSON payload or its lazy images. Discovery returns the latest releases and pages through the catalogue. The site can answer a Cloudflare browser challenge to non-browser clients; the module detects that page and returns an empty list instead of bypassing it. Fixture checks pass on the Nvel-fr HTML fixtures (search, unsafe and foreign-host filtering, details, six chapters, three image URLs, payload fallback, lazy reader, malformed page, challenge page). Live checks from this network are blocked by the Cloudflare challenge, so device reading remains unverified."
       ],
       "presentation": {
@@ -248,7 +249,7 @@
         "purpose": "Manga, manhwa & scans",
         "recommended": false,
         "language": "French",
-        "iconUrl": "https://sushiscan.net/wp-content/uploads/sushiscanlogo.webp"
+        "iconUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/icon.png"
       },
       "signature": ""
     },

@@ -3,8 +3,8 @@
   "name": "Sushi Scan",
   "contentType": "image",
   "contractVersion": 4,
-  "moduleVersion": "1.0.0-beta.1",
-  "version": "1.0.0-beta.1",
+  "moduleVersion": "1.0.0-beta.2",
+  "version": "1.0.0-beta.2",
   "moduleFamilyId": "sushiscan_v1",
   "moduleIdentity": "SP-IMG-9011-SUSHISCAN",
   "moduleIdentityNumber": 9011,
@@ -16,7 +16,7 @@
     "purpose": "Manga, manhwa & scans",
     "recommended": false,
     "language": "French",
-    "iconUrl": "https://sushiscan.net/wp-content/uploads/sushiscanlogo.webp"
+    "iconUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/icon.png"
   },
   "config": {
     "capabilities": {
