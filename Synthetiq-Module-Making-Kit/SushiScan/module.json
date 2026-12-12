@@ -1,0 +1,42 @@
+{
+  "id": "sushiscan-v1",
+  "name": "Sushi Scan",
+  "contentType": "image",
+  "contractVersion": 4,
+  "moduleVersion": "1.0.0-beta.1",
+  "version": "1.0.0-beta.1",
+  "moduleFamilyId": "sushiscan_v1",
+  "moduleIdentity": "SP-IMG-9011-SUSHISCAN",
+  "moduleIdentityNumber": 9011,
+  "releaseTrack": "beta",
+  "moduleStatus": "trial",
+  "description": "Lecture manga, manhwa et manhua francais depuis sushiscan.net : catalogue, recherche, fiches, liste complete des chapitres (y compris les tomes), images de lecture dans l'ordre du site et decouverte des dernieres sorties. Le site peut repondre par un controle Cloudflare aux clients non navigateur ; le module signale cette page de controle et renvoie une liste vide, sans contournement de challenge, de compte ou de paywall.",
+  "presentation": {
+    "category": "Manga",
+    "purpose": "Manga, manhwa & scans",
+    "recommended": false,
+    "language": "French",
+    "iconUrl": "https://sushiscan.net/wp-content/uploads/sushiscanlogo.webp"
+  },
+  "config": {
+    "capabilities": {
+      "discovery_v1": true
+    },
+    "runtime": {
+      "entry": "index.js",
+      "mode": "local"
+    },
+    "caps": {
+      "homeMaxResults": 24,
+      "maxResponseBytes": 4194304,
+      "timeoutMs": 30000,
+      "maxConcurrentRequests": 2
+    },
+    "baseUrl": "https://sushiscan.net",
+    "streamHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "Referer": "https://sushiscan.net/",
+      "Origin": "https://sushiscan.net"
+    }
+  }
+}

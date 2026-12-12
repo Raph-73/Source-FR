@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 37,
-  "bundleFile": "bundles/Ney-Source-Bundle-37.zip",
+  "bundleVersion": 38,
+  "bundleFile": "bundles/Ney-Source-Bundle-38.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -143,6 +143,19 @@
       "changelog": [
         "1.0.0-beta.2: Fix missing catalogue covers by using the canonical /api/covers/<slug> route instead of fragile storage filenames. The previous filenames returned 404 for 153 titles with apostrophes or special characters. All 814 catalogue cards now use the slug route, every slug URL returned real image bytes in local checks, sampled formerly broken titles passed in search and details, and the reader regression suite still passed. Physical-device rendering remains unverified.",
         "1.0.0-beta.1: New Poseidon Scan image module for the public French manga/manhwa catalogue. Search pagination, JSON-LD synopsis and portrait covers, free chapters in ascending order, direct chapter images sorted by their published order, and catalogue discovery are implemented. Premium chapters still inside their premium window are excluded and extractImages repeats the access check from the chapter page before returning any page. Local checks passed on Pick Me Up (227 free chapters, chapters 1 and 2, real first/last image bytes, locked chapter 229 refused) and One Piece (1,207 currently free chapter entries, chapter 1 with 58 images); discovery and pagination had no duplicates. Physical-device reader rendering remains unverified."
+      ]
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.1.zip",
+      "presentation": {
+        "category": "Manga",
+        "purpose": "Manga, manhwa & scans",
+        "recommended": false,
+        "language": "French",
+        "iconUrl": "https://sushiscan.net/wp-content/uploads/sushiscanlogo.webp"
+      },
+      "changelog": [
+        "1.0.0-beta.1: New Sushi Scan module (sushiscan.net): French manga, manhwa and manhua catalogue with search, details, complete chapter lists (chapters and compiled volumes) and page-by-page reading from the reader JSON payload or its lazy images. Discovery returns the latest releases and pages through the catalogue. The site can answer a Cloudflare browser challenge to non-browser clients; the module detects that page and returns an empty list instead of bypassing it. Fixture checks pass on the Nvel-fr HTML fixtures (search, unsafe and foreign-host filtering, details, six chapters, three image URLs, payload fallback, lazy reader, malformed page, challenge page). Live checks from this network are blocked by the Cloudflare challenge, so device reading remains unverified."
       ]
     },
     {
