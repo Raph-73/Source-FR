@@ -697,12 +697,64 @@
 
   const detailsCache = new Map();
   const chaptersCache = new Map();
+  const detailsInFlight = new Map();
+  // Details and chapters read the same series page, so opening a title must
+  // cost one download and one parse, not two. Series pages are kept briefly
+  // (and refreshed on use) to cover the app's back-and-forth calls.
+  const seriesPages = new Map();
+  const seriesPagesInFlight = new Map();
+  const SERIES_PAGE_TTL_MS = 120000;
+  const MAX_SERIES_PAGES = 6;
+  const MAX_CACHED_TITLES = 12;
+
+  function remember(cache, key, value) {
+    cache.set(key, value);
+    while (cache.size > MAX_CACHED_TITLES) cache.delete(cache.keys().next().value);
+  }
+
+  async function seriesPage(ref) {
+    const cacheKey = ref.id.toLowerCase();
+    const now = Date.now();
+    const cached = seriesPages.get(cacheKey);
+    if (cached && now - cached.at < SERIES_PAGE_TTL_MS) {
+      cached.at = now;
+      return cached.html;
+    }
+    // Details and chapters arrive together: one download serves both.
+    if (seriesPagesInFlight.has(cacheKey)) return seriesPagesInFlight.get(cacheKey);
+    const pending = requestHTML(ref.href)
+      .then((html) => {
+        for (const [oldKey, entry] of seriesPages) {
+          if (now - entry.at >= SERIES_PAGE_TTL_MS) seriesPages.delete(oldKey);
+        }
+        seriesPages.set(cacheKey, { at: now, html });
+        while (seriesPages.size > MAX_SERIES_PAGES) seriesPages.delete(seriesPages.keys().next().value);
+        return html;
+      })
+      .finally(() => seriesPagesInFlight.delete(cacheKey));
+    seriesPagesInFlight.set(cacheKey, pending);
+    return pending;
+  }
 
   async function extractDetails(id) {
     const ref = seriesRefFromID(id);
     const cacheKey = ref.id.toLowerCase();
     if (detailsCache.has(cacheKey)) return detailsCache.get(cacheKey);
-    const html = await requestHTML(ref.href);
+    // The app asks for details and chapters together: share that one parse.
+    if (detailsInFlight.has(cacheKey)) return detailsInFlight.get(cacheKey);
+    const pending = buildDetails(ref);
+    detailsInFlight.set(cacheKey, pending);
+    try {
+      const details = await pending;
+      remember(detailsCache, cacheKey, details);
+      return details;
+    } finally {
+      detailsInFlight.delete(cacheKey);
+    }
+  }
+
+  async function buildDetails(ref) {
+    const html = await seriesPage(ref);
     const title = pageTitle(html);
     if (!title) throw new Error("Sushi Scan title is empty after cleaning.");
     if (hasUnsafeMarker(title)) throw new Error("Sushi Scan title failed the safety filter.");
@@ -728,7 +780,6 @@
       status: parseStatus(cleanText(infoValue(rows, "statut", "status"))),
       language: "fr",
     };
-    detailsCache.set(cacheKey, details);
     return details;
   }
 
@@ -776,9 +827,23 @@
     const shaped = /^\/([^/]+)-(chapitre|volume|vol)-\d+(?:-\d+)?\/?$/i;
     const slugFolded = fold(seriesSlug);
     const candidates = [];
+    // Row labels ("data-num") are read in one linear pass. Slicing the page
+    // again in front of every anchor was wasted work on 1000-chapter titles.
+    const rowNumbers = [];
+    const rowPattern = /<li\b[^>]*data-num="([^"]*)"[^>]*>/gi;
+    let row;
+    while ((row = rowPattern.exec(text)) !== null) rowNumbers.push({ index: row.index, value: row[1] });
+    let rowCursor = 0;
+    let lastRowNumber = "";
     const pattern = /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
     let match;
     while ((match = pattern.exec(text)) !== null) {
+      while (rowCursor < rowNumbers.length && rowNumbers[rowCursor].index < match.index) {
+        lastRowNumber = rowNumbers[rowCursor].value;
+        rowCursor += 1;
+      }
+      // Cheap prefilter: only chapter and volume links need URL parsing.
+      if (!/-(?:chapitre|chapter|volume|vol)-\d/i.test(match[1])) continue;
       const href = absoluteURL(match[1], pageURL, true);
       if (!href) continue;
       const parsed = parseHttpURL(href);
@@ -787,9 +852,7 @@
       const shape = pathname.match(shaped);
       if (!shape) continue;
       const numbered = (match[2].match(/<span\b[^>]*class="[^"]*chapternum[^"]*"[^>]*>([\s\S]*?)<\/span>/i) || [])[1];
-      const behind = text.slice(Math.max(0, match.index - 600), match.index);
-      const dataNum = (behind.match(/<li\b[^>]*data-num="([^"]+)"[^>]*>(?!.*<li\b[^>]*data-num=)/is) || [])[1];
-      const title = cleanText(numbered || dataNum || match[2]);
+      const title = cleanText(numbered || lastRowNumber || match[2]);
       if (!title || hasUnsafeMarker(title)) continue;
       candidates.push({ href, title, stem: shape[1].toLowerCase(), direct: owned.test(pathname) });
     }
@@ -830,20 +893,31 @@
     const ref = seriesRefFromID(id);
     const cacheKey = ref.id.toLowerCase();
     if (chaptersCache.has(cacheKey)) return chaptersCache.get(cacheKey);
-    const html = await requestHTML(ref.href);
+    const html = await seriesPage(ref);
     // The series page carries its complete chapter list: every kept row is
-    // returned oldest-first, never capped to a UI-sized window. The series
-    // cover rides along on each chapter — flat fields plus a nested manga
-    // object — so "Continue Reading" and library screens can always display
-    // it whatever property name they read.
-    const cover = coverOrDefault(coverImage(html, ref.href), ref.href);
-    const seriesTitle = pageTitle(html) || humanizeSlug(ref.id);
+    // returned oldest-first, never capped to a UI-sized window.
+    // Reuse the parsed details for the series title and poster: both handlers
+    // read the same page, and a 1000-row title must not be parsed twice.
+    let seriesTitle = "";
+    let cover = "";
+    try {
+      const details = await extractDetails(ref.id);
+      seriesTitle = details.title;
+      cover = details.image;
+    } catch (_) {
+      // Details can be rejected by the safety filter; the chapter list still
+      // has to open, so fall back to a direct read of the same page.
+    }
+    if (!cover) cover = coverOrDefault(coverImage(html, ref.href), ref.href);
+    if (!seriesTitle) seriesTitle = pageTitle(html) || humanizeSlug(ref.id);
+    // One chapter row carries the poster it needs, not the fourteen aliases
+    // of a list card. On a 1100-chapter title the old shape sent the app a
+    // 2.5 MB payload, which is what made opening a title stutter.
     const manga = {
       id: ref.id,
       href: ref.href,
-      url: ref.href,
       title: seriesTitle,
-      ...posterFields(cover),
+      image: cover,
     };
     const collected = parseChapterEntries(html, ref.href, ref.id).map((entry) => ({
       id: chapterID(entry.href),
@@ -851,14 +925,14 @@
       url: entry.href,
       title: entry.title,
       number: chapterNumber(entry.title),
-      ...posterFields(cover),
+      image: cover,
       manga,
     }));
     collected.sort((a, b) => {
       if (a.number !== null && b.number !== null && a.number !== b.number) return a.number - b.number;
       return 0;
     });
-    chaptersCache.set(cacheKey, collected);
+    remember(chaptersCache, cacheKey, collected);
     return collected;
   }
 

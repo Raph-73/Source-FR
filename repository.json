@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1797164390448,
+  "publishedAtMs": 1797180510082,
   "bundle": {
-    "version": 44,
+    "version": 45,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-44.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-44.zip",
-    "sha256": "b27ec4a2ca0f44deebcd9a1a74b03f199aad10af0bc4b6646ad93b64982bdcbb",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-45.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-45.zip",
+    "sha256": "6826c28764795e636687b14a06f05adaf4d23e41ab072b36c3d1bd312c76a3a2",
     "signature": ""
   },
   "modules": [
@@ -238,13 +238,14 @@
       "moduleIdentity": "SP-IMG-9011-SUSHISCAN",
       "moduleIdentityNumber": 9011,
       "contentType": "image",
-      "version": "1.0.0-beta.3",
+      "version": "1.0.0-beta.4",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.3.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.3.zip",
-      "sha256": "a5f2aae950f1f4550d26c3a62b3a9cd2e293ab85d7eaf688d756f9829a8caf80",
-      "publishedAtMs": 1797109204415,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.4.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.4.zip",
+      "sha256": "ac0aadfeadddec3654748464e2bbc72a63049f43aac30e8d19dfee1a15ff1bb7",
+      "publishedAtMs": 1797180510082,
       "changelog": [
+        "1.0.0-beta.4: Opening a title is smooth again. Details and chapters read the same series page, so the module downloads and parses it once instead of twice, and each chapter row now carries one poster (image plus a small nested manga object) instead of fourteen duplicated aliases: a 1,100-chapter title sends the app 488 KB instead of 2.5 MB. On a 1,100-row fixture page, details plus chapters answered in 27 ms with one request (43 ms and two requests before). Row labels are read in a single pass and the title caches are bounded to 12 entries. Handler shapes for search, discovery, details and reading are unchanged and the fixture suite still passes. Live access from this network is still blocked by the Cloudflare challenge, so smoothness on a phone remains unverified.",
         "1.0.0-beta.3: The module logo now shows two white lightning bolts instead of the two H shapes drawn in beta.2. Parser and handlers are unchanged.",
         "1.0.0-beta.2: Sushi Scan now shows its own logo (black disc, white ring, white italic HH mark) instead of the site webp logo. The parser and handlers are unchanged; the fixture suite still passes. Live access from this network is still blocked by the Cloudflare challenge.",
         "1.0.0-beta.1: New Sushi Scan module (sushiscan.net): French manga, manhwa and manhua catalogue with search, details, complete chapter lists (chapters and compiled volumes) and page-by-page reading from the reader JSON payload or its lazy images. Discovery returns the latest releases and pages through the catalogue. The site can answer a Cloudflare browser challenge to non-browser clients; the module detects that page and returns an empty list instead of bypassing it. Fixture checks pass on the Nvel-fr HTML fixtures (search, unsafe and foreign-host filtering, details, six chapters, three image URLs, payload fallback, lazy reader, malformed page, challenge page). Live checks from this network are blocked by the Cloudflare challenge, so device reading remains unverified."
