@@ -243,6 +243,25 @@
     return lastData() || staticData();
   }
 
+  /* Home rows and the Live tab are opened again while the site is still busy
+   * with the stream session, and the app gives those two screens a short
+   * budget. They therefore wait at most QUICK_WAIT_MS for the snapshot and
+   * answer from memory or from the published channel table otherwise, while a
+   * refresh keeps running for the next call. Search and fiche keep the long
+   * budget they are given. */
+  var QUICK_WAIT_MS = 1500;
+
+  async function quickData() {
+    var data = freshData();
+    if (data) {
+      refreshData();
+      return data;
+    }
+    var value = await dataOrStatic(now() + QUICK_WAIT_MS);
+    refreshData();
+    return value;
+  }
+
   /* ------------------------------------------------------------ identities */
   /* Accepted: sportingstream:<channelId>, sportingstream:<channelId>:p<programId>,
    * ch/<channelId>[/p<programId>], a site hash (#ch-<id>), a plain channel id,
@@ -476,14 +495,10 @@
    * at most 3.5 s and then falls back to the last snapshot or the published
    * channel table. The tab must never answer with an empty list. */
   async function liveHome() {
-    var data = freshData();
-    if (data) {
-      refreshData();
-    } else {
-      data = await dataOrStatic(now() + 3500);
-      refreshData();
-    }
-    var items = liveItemsOf(data, new Date());
+    var data;
+    try { data = await quickData(); } catch (_) { data = lastData() || staticData(); }
+    var items = [];
+    try { items = liveItemsOf(data, new Date()); } catch (_) { items = []; }
     if (!items.length) items = liveItemsOf(staticData(), new Date());
     return { items: items };
   }
@@ -769,10 +784,30 @@
     return out;
   }
 
+  /* Last resort home: the published channel table as one row, so the module
+   * never answers a blank home. */
+  function staticSections(at) {
+    var channels = channelsSorted(staticData());
+    return [{
+      id: 'channels',
+      title: 'Toutes les chaines',
+      style: 'landscape',
+      items: channels.slice(0, 30).map(function (c) { return channelCard(c, at, null); }),
+      viewAll: { mode: 'feed', feedId: 'channels' }
+    }];
+  }
+
   async function discoveryHome() {
-    var deadline = now() + 7000;
-    var data = await dataOrStatic(deadline);
     var at = new Date();
+    var sections = [];
+    try { sections = await discoverySections(at); } catch (_) { sections = []; }
+    if (!sections.length) sections = staticSections(at);
+    return { sections: sections };
+  }
+
+  async function discoverySections(at) {
+    var deadline = now() + QUICK_WAIT_MS;
+    var data = await quickData();
     var sections = [], i;
 
     var live = liveEntries(data, at);
@@ -826,7 +861,7 @@
       viewAll: { mode: 'feed', feedId: 'channels' }
     });
 
-    return { sections: sections.slice(0, 10) };
+    return sections.slice(0, 10);
   }
 
   async function discoveryFeed(feedId, page) {
