@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 41,
-  "bundleFile": "bundles/Ney-Source-Bundle-41.zip",
+  "bundleVersion": 42,
+  "bundleFile": "bundles/Ney-Source-Bundle-42.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "file": "Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.4.zip",
+      "file": "Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.5.zip",
       "presentation": {
         "category": "Live TV",
         "purpose": "Sport",
@@ -128,6 +128,7 @@
         "iconUrl": "https://sportingstream.site/logo.png"
       },
       "changelog": [
+        "1.0.0-beta.5: The Live tab no longer empties itself after playback. The tab is asked again the moment the player closes, while the site is still busy with the stream session and can be slow, rate-limiting or offline, so liveHome now answers at once from the public snapshot it already holds and refreshes behind it; a cold tab waits at most 3.5 s and then uses the last snapshot or the embedded 31-channel table, and the handler never returns an empty list. The home rows use the same fallback, so a 429 after playback no longer blanks the module. Measured locally with the kit runtime (app-like fetch): live tab 854 ms cold, 18 ms warm and 10 ms right after playback, 56 entries (31 channels + 25 events) each time; 3 ms and 31 channels when the site answers 429, 11 ms keeping the 56 entries when 429 arrives after the cache expired, 3.5 s on a stalled site then 56 entries on the next open once the background refresh lands. Playback, tokens and the anti-adblock session are unchanged. The module checker still samples 2 of 3 stream routes (a mirror answers 403) exactly as with beta.4, an external condition; the Live tab after playback still needs a phone confirmation.",
         "1.0.0-beta.4: The stream route answers again. The site now requires its anti-adblock session on /api/stream: without the session id (sid) that its own page registers, the route answers 403 {\"error\":\"adblock_required\"} and no URL, which is the device log (200 on the token, 403 on the stream, then \"aucune source pour cette chaine\"). The module now registers a sid with POST /api/pub-beacon, sends &sid= on the token and stream calls, and registers once more if a session is refused. Player pages (xstream.st) are resolved to their signed m3u8 links instead of being handed to the player as HLS; duplicate routes are dropped and at most three sources are returned. Tests actually run locally with the kit runtime over real HTTP: CANAL+ SPORT (id 2) and CANAL FOOT (id 1) returned two candyshop HLS routes whose first segments sampled as mpeg-ts, and their northlive route answered 403 from this network. TF1 (id 20) returned only its northlive route, which answered 403 from this network. Device playback was not tested and remains unverified.",
         "1.0.0-beta.3: The Live tab now accepts the URL-resolved channel and programme ids used by the app, opts in to the response-size cap required by the 172 KB public snapshot, and keeps a 31-channel embedded fallback when the source is unavailable. Channels and Schedule are populated together: up to 36 upcoming programmes in the next 48 h are returned as dated events, time labels no longer repeat the hour, and live episode rows carry the fuller id/href/seriesId schema. Locally liveHome returned 31 channels plus upcoming events, all tested resolved-id forms opened their fiche, a programme fiche resolved its stream, the offline fallback returned 31 channels, and 3/3 sampled HLS routes carried mpeg-ts. Physical-device Live-tab rendering and playback remain unverified."
       ]
@@ -483,6 +484,13 @@
       "version": "1.0.0-beta.11",
       "sha256": "81fd4ab0471ec6706843e557a8bf8e45e272244e25b930e945a8cf3266a06cb5",
       "retiredAtMs": 1797151597430
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.4.zip",
+      "moduleId": "sportingstream-v1",
+      "version": "1.0.0-beta.4",
+      "sha256": "8a23a1e0d2227cbadfa602c6d657e1439644f7db155272dbbbc471f07d48049d",
+      "retiredAtMs": 1797152866670
     }
   ]
 }

@@ -41,9 +41,13 @@
   /* /api/public is the site's own 30 s snapshot (about 170 KB): eight
    * categories, 31 channels and a seven-day EPG. Home, a fiche and an episode
    * list all read the same snapshot, so it is kept briefly instead of being
-   * downloaded three times for one screen. */
+   * downloaded three times for one screen. The last snapshot is also kept for
+   * minutes as a fallback: the Live tab and the home rows must answer even when
+   * the site is slow, rate-limiting or offline. */
   var DATA_TTL = 45000;
+  var DATA_FALLBACK_TTL = 10 * 60 * 1000;
   var dataCache = null;
+  var dataPending = null;
 
   /* --------------------------------------------------------------- helpers */
   function now() { return Date.now(); }
@@ -208,8 +212,35 @@
     return { categories: [], channels: channels, streams: [], programs: [] };
   }
 
+  /* Last snapshot we hold, whatever its age: a stale channel table and EPG beat
+   * an empty screen. */
+  function lastData() {
+    return dataCache && dataCache.data ? dataCache.data : null;
+  }
+
+  /* Refresh started without being awaited, so a caller that already has a
+   * snapshot answers at once instead of waiting for the site. It also runs
+   * after a failed fetch, so the next visit gets the full channel and
+   * programme table without the user pulling to refresh. */
+  function refreshData() {
+    if (dataPending) return;
+    if (dataCache && now() - dataCache.at < DATA_TTL) return;
+    dataPending = publicData(now() + 8000)
+      .catch(function () { return null; })
+      .then(function () { dataPending = null; });
+  }
+
+  function freshData() {
+    if (!dataCache) return null;
+    return now() - dataCache.at < DATA_FALLBACK_TTL ? dataCache.data : null;
+  }
+
   async function dataOrStatic(deadline) {
-    try { return await publicData(deadline); } catch (_) { return staticData(); }
+    try {
+      var data = await publicData(deadline);
+      if (data && Array.isArray(data.channels) && data.channels.length) return data;
+    } catch (_) { /* site slow, rate-limited or offline: keep what we have */ }
+    return lastData() || staticData();
   }
 
   /* ------------------------------------------------------------ identities */
@@ -387,11 +418,10 @@
   /* The app's Live tab loads modules that declare
    * config.capabilities.live_discovery_v1 by calling liveHome(). One item is
    * one channel; the app opens it through extractDetails/extractEpisodes with
-   * the same id, and playback stays on extractStreamUrl. */
-  async function liveHome() {
-    var data = await dataOrStatic(now() + 7000);
+   * the same id, and playback stays on extractStreamUrl. One payload carries
+   * the channels first, then the dated events of the next 48 h. */
+  function liveItemsOf(data, at) {
     var channels = channelsSorted(data);
-    var at = new Date();
     var items = [], i, ch, logo;
     for (i = 0; i < channels.length; i++) {
       ch = channels[i];
@@ -437,6 +467,24 @@
       if (eventLogo) ev.imageUrl = eventLogo;
       items.push(ev);
     }
+    return items;
+  }
+
+  /* The Live tab is opened again the moment the player closes, while the site
+   * may still be busy with stream tokens or rate-limiting. A snapshot we hold
+   * answers at once and a refresh runs behind it; a cold tab asks the site for
+   * at most 3.5 s and then falls back to the last snapshot or the published
+   * channel table. The tab must never answer with an empty list. */
+  async function liveHome() {
+    var data = freshData();
+    if (data) {
+      refreshData();
+    } else {
+      data = await dataOrStatic(now() + 3500);
+      refreshData();
+    }
+    var items = liveItemsOf(data, new Date());
+    if (!items.length) items = liveItemsOf(staticData(), new Date());
     return { items: items };
   }
 
@@ -723,7 +771,7 @@
 
   async function discoveryHome() {
     var deadline = now() + 7000;
-    var data = await publicData(deadline);
+    var data = await dataOrStatic(deadline);
     var at = new Date();
     var sections = [], i;
 
@@ -783,7 +831,7 @@
 
   async function discoveryFeed(feedId, page) {
     var deadline = now() + 9000;
-    var data = await publicData(deadline);
+    var data = await dataOrStatic(deadline);
     var at = new Date();
     var pageNum = Math.max(1, Math.floor(num(page) || 1));
     var id = String(feedId == null ? '' : feedId);
