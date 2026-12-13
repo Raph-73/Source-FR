@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 45,
-  "bundleFile": "bundles/Ney-Source-Bundle-45.zip",
+  "bundleVersion": 46,
+  "bundleFile": "bundles/Ney-Source-Bundle-46.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "file": "Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.4.zip",
+      "file": "Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.5.zip",
       "presentation": {
         "category": "Manga",
         "purpose": "Manga, manhwa & scans",
@@ -159,6 +159,7 @@
         "iconUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/SushiScan/icon.png?v=3"
       },
       "changelog": [
+        "1.0.0-beta.5: Same code and parser as beta.4 (details and chapters share one download and one parse of the series page, each chapter row carries one poster instead of fourteen aliases, a 1,100-chapter title sends 488 KB instead of 2.5 MB). This release exists to check in-app update detection: the version number changes, the handlers do not.",
         "1.0.0-beta.4: Opening a title is smooth again. Details and chapters read the same series page, so the module downloads and parses it once instead of twice, and each chapter row now carries one poster (image plus a small nested manga object) instead of fourteen duplicated aliases: a 1,100-chapter title sends the app 488 KB instead of 2.5 MB. On a 1,100-row fixture page, details plus chapters answered in 27 ms with one request (43 ms and two requests before). Row labels are read in a single pass and the title caches are bounded to 12 entries. Handler shapes for search, discovery, details and reading are unchanged and the fixture suite still passes. Live access from this network is still blocked by the Cloudflare challenge, so smoothness on a phone remains unverified.",
         "1.0.0-beta.3: The module logo now shows two white lightning bolts instead of the two H shapes drawn in beta.2. Parser and handlers are unchanged.",
         "1.0.0-beta.2: Sushi Scan now shows its own logo (black disc, white ring, white italic HH mark) instead of the site webp logo. The parser and handlers are unchanged; the fixture suite still passes. Live access from this network is still blocked by the Cloudflare challenge.",
@@ -515,6 +516,13 @@
       "version": "1.0.0-beta.3",
       "sha256": "a5f2aae950f1f4550d26c3a62b3a9cd2e293ab85d7eaf688d756f9829a8caf80",
       "retiredAtMs": 1797180510082
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/SushiScan/dist/SushiScan-1.0.0-beta.4.zip",
+      "moduleId": "sushiscan-v1",
+      "version": "1.0.0-beta.4",
+      "sha256": "ac0aadfeadddec3654748464e2bbc72a63049f43aac30e8d19dfee1a15ff1bb7",
+      "retiredAtMs": 1797180980122
     }
   ]
 }
