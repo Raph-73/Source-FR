@@ -247,9 +247,11 @@
    * with the stream session, and the app gives those two screens a short
    * budget. They therefore wait at most QUICK_WAIT_MS for the snapshot and
    * answer from memory or from the published channel table otherwise, while a
-   * refresh keeps running for the next call. Search and fiche keep the long
-   * budget they are given. */
-  var QUICK_WAIT_MS = 1500;
+   * refresh keeps running for the next call. The cap stays under a second on
+   * purpose: a screen that answers late is shown empty by the app after a live
+   * playback, and a channel row is better than no screen at all. Search and
+   * fiche keep the long budget they are given. */
+  var QUICK_WAIT_MS = 600;
 
   async function quickData() {
     var data = freshData();
@@ -676,17 +678,15 @@
     if (!ref || (!ref.id && !ref.name)) throw new Error('SportingStream : identifiant invalide.');
     var deadline = now() + 15000;
 
-    /* Resolve the channel name to its id. The cached snapshot is enough and a
-     * failure there must not stop playback: the id may already be in the href. */
+    /* The id is already in the href of every card this module hands out, so
+     * playback asks the site only for the token and the routes. A name without
+     * an id (typed by hand) is resolved against the snapshot first. */
     var id = ref.id;
-    try {
+    if (!id) {
       var data = await publicData(deadline);
       var ch = channelOf(data, ref);
       if (!ch) throw new Error('SportingStream : chaine inconnue.');
-      if (!num(ch.has_url)) throw new Error('SportingStream : cette chaine est hors antenne.');
       id = num(ch.id);
-    } catch (e) {
-      if (!id) throw e;
     }
     if (!id) throw new Error('SportingStream : identifiant invalide.');
 
