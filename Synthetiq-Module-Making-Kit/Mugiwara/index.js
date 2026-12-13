@@ -106,6 +106,33 @@
     return IMG + '/w' + w + '/Animes/' + enc(slug) + '/' + encodeURI(p) + suffix;
   }
 
+  /* The same files without the /w* prefix are the uploaded originals and keep
+   * their own extension ("Saisons/saison2.jpg", not "saison2.jpg.webp"). */
+  function originalArtUrl(slug, path) {
+    var p = String(path == null ? '' : path).trim();
+    if (!p) return '';
+    if (/^https?:\/\//i.test(p)) return p;
+    if (/^\/\//.test(p)) return 'https:' + p;
+    p = p.replace(/^\/+/, '');
+    if (/^Animes\//i.test(p)) p = p.replace(/^Animes\/[^\/]+\//i, '');
+    return IMG + '/Animes/' + enc(slug) + '/' + encodeURI(p);
+  }
+
+  /* The /w* variants stop at 1920 px, while some uploaded originals are larger
+   * (One Piece: 2907x4096 against 1920x2705). The header is painted full-screen
+   * on high-density phones, so it takes the original when the file stays inside
+   * a sane budget and the 1920 variant otherwise. */
+  var HERO_SOURCE_MAX_BYTES = 2200000;
+
+  async function heroArtUrl(slug, path, deadline) {
+    var wide = assetUrl(slug, path, 1920);
+    var full = originalArtUrl(slug, path);
+    if (!full || full === wide) return wide;
+    var size = await headSize(full, left(deadline, 2500));
+    if (size > 0 && size <= HERO_SOURCE_MAX_BYTES) return full;
+    return wide;
+  }
+
   /* ------------------------------------------------------------ identities */
   /* Accepted: a site title URL, a season URL (…#ep-N), a film URL, a bare
    * slug, or mugiwara:<slug>[:s<season>:e<episode>]. */
@@ -377,13 +404,13 @@
      * variant falls back to the newest one that clears the size threshold. */
     var artPath = await bestArtPath(ref.slug, options, deadline) || paths[0] || '';
 
-    /* The fiche only needs a portrait thumbnail: the 1920 variant is a
-     * 1920x2880 bitmap (169-529 KB of webp, ~25 MB decoded) that the app
-     * decodes while opening the page, which made the transition stutter.
-     * The 600 variant keeps the same artwork at 71-119 KB; home hero cards
-     * still use 1920 because they are painted full-screen. */
-    var poster = artPath ? assetUrl(ref.slug, artPath, 600) : '';
-    var banner = assetUrl(ref.slug, options.affiche, 1280);
+    /* The fiche header is painted wide and full-bleed, so it gets the largest
+     * portrait variant that stays cheap to decode: the 1280 poster is
+     * 1280x1920 (~10 MB decoded, 126-330 KB) against 1920x2880 (~25 MB) for the
+     * 1920 variant, which made the page transition stutter. The 600 variant
+     * was visibly soft once upscaled on the device. */
+    var poster = artPath ? assetUrl(ref.slug, artPath, 1280) : '';
+    var banner = assetUrl(ref.slug, options.affiche, 1920);
     var genres = [], themes = [];
     var cats = Array.isArray(anime.category) ? anime.category : [];
     for (i = 0; i < cats.length; i++) {
@@ -1410,12 +1437,16 @@
     return paths.length ? paths[0] : '';
   }
 
-  function heroCardFrom(slug, item, anime) {
+  async function heroCardFrom(slug, item, anime, deadline) {
     var options = (anime && anime.options) || {};
+    var dl = deadline || now() + 5000;
     /* Same artwork the selector scored, so the header never swaps a checked
-     * 1920 px season poster for a smaller one from the detail page. */
+     * season poster for a smaller one from the detail page. The full-size
+     * original is preferred: the 1920 variant is the sharpest resized step the
+     * static host serves, and several originals are larger. */
     var portrait = (item && item.wallpaper) || firstSeasonImage(anime) || options.affiche || '';
-    var image = assetUrl(slug, portrait, 1920) || assetUrl(slug, options.affiche, 1920);
+    var image = portrait ? await heroArtUrl(slug, portrait, dl) : '';
+    if (!image && options.affiche) image = await heroArtUrl(slug, options.affiche, dl);
     if (!image) return null;
     var poster = assetUrl(slug, portrait, 600) || image;
     var href = siteUrl(slug);
@@ -1538,11 +1569,12 @@
     }
     if (!pool.length && !picks.length) return [];
 
-    /* Source posters range from 300x400 to 1920x2880 and the catalogue exposes
-     * no dimensions. The 1920 variant's byte size separates 500 px posters
-     * (40 KB) from 1200-1920 px ones (165-460 KB), so low-resolution titles are
-     * skipped. Chunks of six respect the request cap and stop as soon as six
-     * good posters are found. */
+    /* Source posters range from 300x400 to 2900x4100 and the catalogue exposes
+     * no dimensions. The 1920 variant is the gauge: the static host re-encodes
+     * it, so its byte size separates 500-600 px posters (30-110 KB; a 600 px
+     * JPEG weighs 200 KB as uploaded, so the original is not a safe gauge) from
+     * 1000 px and larger ones (169-529 KB). Chunks of six respect the request
+     * cap and stop as soon as six good posters are found. */
     var chosen = picks.slice(0, HERO_SIZE), fallback = [];
     for (i = 0; i < pool.length && chosen.length < HERO_SIZE; i += 6) {
       var chunk = pool.slice(i, i + 6);
@@ -1570,7 +1602,7 @@
           }
         } catch (_) { anime = null; }
       }
-      return heroCardFrom(slug, it, anime);
+      return heroCardFrom(slug, it, anime, deadline);
     }));
 
     var out = [];
@@ -1592,7 +1624,7 @@
       var detail = await fetchText(siteUrl(spot.slug), HTML_HEADERS, left(deadline, 3000));
       if (detail.status === 200) anime = animeOfDetail(detail.text);
     } catch (_) { anime = null; }
-    return heroCardFrom(spot.slug, spot, anime);
+    return heroCardFrom(spot.slug, spot, anime, deadline);
   }
 
   async function discoveryHome() {
