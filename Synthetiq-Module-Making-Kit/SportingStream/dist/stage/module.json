@@ -3,8 +3,8 @@
   "name": "SportingStream",
   "contentType": "video",
   "contractVersion": 4,
-  "moduleVersion": "1.0.0-beta.8",
-  "version": "1.0.0-beta.8",
+  "moduleVersion": "1.0.0-beta.9",
+  "version": "1.0.0-beta.9",
   "moduleFamilyId": "sportingstream_v1",
   "moduleIdentity": "SP-VID-9008-SPORTINGSTREAM",
   "moduleIdentityNumber": 9008,
@@ -35,7 +35,10 @@
     },
     "baseUrl": "https://sportingstream.site",
     "streamHeaders": {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36"
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+      "sec-fetch-dest": "video",
+      "sec-fetch-mode": "no-cors",
+      "sec-fetch-site": "cross-site"
     }
   }
 }

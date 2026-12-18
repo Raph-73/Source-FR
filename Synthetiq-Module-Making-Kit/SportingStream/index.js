@@ -34,9 +34,17 @@
     'Accept-Language': 'fr-FR,fr;q=0.9',
     'Referer': SITE + '/'
   };
-  /* northlive's proxy answers any user agent; a foreign Referer is pointless
-   * there, so the player only sends the same browser UA. */
-  var STREAM_HEADERS = { 'User-Agent': UA, 'Accept': '*/*' };
+  /* northlive's proxy only serves a route when the request looks like a
+   * browser <video> request: without sec-fetch-dest: video it answers 403
+   * (3 bytes). The site's own page plays it through a <video> tag, so the
+   * module sends the same fetch metadata with every stream request. */
+  var STREAM_HEADERS = {
+    'User-Agent': UA,
+    'Accept': '*/*',
+    'sec-fetch-dest': 'video',
+    'sec-fetch-mode': 'no-cors',
+    'sec-fetch-site': 'cross-site'
+  };
 
   /* /api/public is the site's own 30 s snapshot (about 170 KB): eight
    * categories, 31 channels and a seven-day EPG. Home, a fiche and an episode
@@ -162,6 +170,9 @@
       var res = await fetchv2(url, {
         'User-Agent': UA,
         'Accept': '*/*',
+        'sec-fetch-dest': 'video',
+        'sec-fetch-mode': 'no-cors',
+        'sec-fetch-site': 'cross-site',
         'Range': 'bytes=0-2047'
       }, 'GET', null, {
         timeoutMs: left(deadline, 4000),
