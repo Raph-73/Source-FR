@@ -118,10 +118,10 @@
     } catch (_) { /* the stream call reports any real failure */ }
   }
 
-  async function fetchText(url, deadline, cap) {
+  async function fetchText(url, deadline, cap, maxBytes) {
     var res = await fetchv2(url, JSON_HEADERS, 'GET', null, {
       timeoutMs: left(deadline, cap),
-      maxBytesHint: 1048576
+      maxBytesHint: maxBytes || 1048576
     });
     var status = num(res && (res.status || res.statusCode));
     var text = '';
@@ -133,19 +133,57 @@
   }
 
   /* Some public sources are the site's player pages (xstream.st) rather than
-   * playlists. Each page carries the signed live HLS links it plays, so they are
-   * read from it instead of handing HTML to the player. */
+   * playlists. Each page carries the signed live HLS links it plays near the end
+   * of a ~650 KB page, so the read gets a large body cap and a generous timeout;
+   * all the mirrors it lists (up to five) are kept so a failing edge can be
+   * replaced by the next one. */
   async function pageStreams(pageUrl, deadline) {
-    var page = await fetchText(pageUrl, deadline, 6000);
+    var page = await fetchText(pageUrl, deadline, 10000, 4194304);
     if (page.status !== 200 || !page.text) return [];
-    var text = page.text.replace(/\\u0026/gi, '&').replace(/\\\//g, '/');
+    var text = page.text
+      .replace(/\\u0026/gi, '&')
+      .replace(/\\\//g, '/')
+      .replace(/&amp;/gi, '&');
     var out = [], seen = {}, re = /https?:\/\/[^\s"'<>]+?\.m3u8(?:\?[^\s"'<>]*)?/gi, m, u;
     while ((m = re.exec(text)) !== null) {
       u = httpsUrl(m[0]);
       if (u && !seen[u]) { seen[u] = true; out.push(u); }
-      if (out.length >= 2) break;
+      if (out.length >= 5) break;
     }
     return out;
+  }
+
+  /* A route is only handed to the player when this device can read it: a 403,
+   * a 404 or an HTML page is dropped here instead of making the player fail
+   * with "Video failed to start". A timeout or a network error is not proof of
+   * a dead route, so it is kept as a last-resort candidate. */
+  async function checkRoute(url, deadline) {
+    try {
+      var res = await fetchv2(url, {
+        'User-Agent': UA,
+        'Accept': '*/*',
+        'Range': 'bytes=0-2047'
+      }, 'GET', null, {
+        timeoutMs: left(deadline, 4000),
+        maxBytesHint: 65536
+      });
+      var status = num(res && (res.status || res.statusCode));
+      if (status === 200 || status === 206) {
+        var text = '';
+        if (res && typeof res.text === 'function') {
+          try { text = await res.text(); } catch (_) { text = ''; }
+        }
+        if (!text && res && typeof res.body === 'string') text = res.body;
+        if (!text) return 'unknown';
+        if (/^\s*#EXTM3U/i.test(text)) return 'ok';
+        if (text.charCodeAt(0) === 0x47) return 'ok';
+        return 'dead';
+      }
+      if (status >= 400 && status < 500 && status !== 408 && status !== 429) return 'dead';
+      return 'unknown';
+    } catch (_) {
+      return 'unknown';
+    }
   }
 
   async function publicData(deadline) {
@@ -676,7 +714,7 @@
   async function extractStreamUrl(episodeHref) {
     var ref = parseRef(episodeHref);
     if (!ref || (!ref.id && !ref.name)) throw new Error('SportingStream : identifiant invalide.');
-    var deadline = now() + 15000;
+    var deadline = now() + 16000;
 
     /* The id is already in the href of every card this module hands out, so
      * playback asks the site only for the token and the routes. A name without
@@ -708,25 +746,39 @@
     }
 
     var raw = stream.status === 200 && stream.data && Array.isArray(stream.data.urls) ? stream.data.urls : [];
-    var urls = [], seen = {}, i, j, u, resolved;
-    for (i = 0; i < raw.length && urls.length < 3; i++) {
+    var fresh = [], direct = [], seen = {}, i, j, u, list;
+    for (i = 0; i < raw.length; i++) {
       u = httpsUrl(raw[i]);
-      if (!u || seen[u] || urls.indexOf(u) !== -1) continue;
+      if (!u || seen[u]) continue;
       seen[u] = true;
       if (/\.m3u8(\?|#|$)/i.test(u) || /northlive\.lol\/api\/tv_proxy\.php/i.test(u)) {
-        urls.push(u);
+        direct.push(u);
         continue;
       }
-      /* A player page: keep the playlists it publishes, never the HTML. */
-      try { resolved = await pageStreams(u, deadline); } catch (_) { resolved = []; }
-      for (j = 0; j < resolved.length && urls.length < 3; j++) {
-        if (urls.indexOf(resolved[j]) === -1) urls.push(resolved[j]);
+      /* A player page: keep the fresh playlists it publishes, never the HTML. */
+      try { list = await pageStreams(u, deadline); } catch (_) { list = []; }
+      for (j = 0; j < list.length; j++) {
+        if (fresh.indexOf(list[j]) === -1) fresh.push(list[j]);
       }
+    }
+
+    /* Player-page links are signed at play time, so they come first. Every
+     * route is then checked from this device: dead routes (stale northlive
+     * tokens answer 403) are dropped before the player ever sees them. */
+    var pool = fresh.concat(direct);
+    var urls = [], fallback = [], state;
+    for (i = 0; i < pool.length && urls.length < 3; i++) {
+      state = await checkRoute(pool[i], deadline);
+      if (state === 'ok') urls.push(pool[i]);
+      else if (state === 'unknown') fallback.push(pool[i]);
+    }
+    for (i = 0; i < fallback.length && urls.length < 3; i++) {
+      if (urls.indexOf(fallback[i]) === -1) urls.push(fallback[i]);
     }
     if (!urls.length && stream.status === 403 && stream.data && stream.data.error === 'adblock_required') {
       throw new Error('SportingStream : le site a refuse la session anti-adblock, aucune source pour cette chaine.');
     }
-    if (!urls.length) throw new Error('SportingStream : aucune source pour cette chaine.');
+    if (!urls.length) throw new Error('SportingStream : aucune source lisible pour cette chaine (les routes du site refusent la lecture).');
 
     var streams = [];
     for (i = 0; i < urls.length; i++) {

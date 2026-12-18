@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 46,
-  "bundleFile": "bundles/Ney-Source-Bundle-46.zip",
+  "bundleVersion": 47,
+  "bundleFile": "bundles/Ney-Source-Bundle-47.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "file": "Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.7.zip",
+      "file": "Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.8.zip",
       "presentation": {
         "category": "Live TV",
         "purpose": "Sport",
@@ -128,6 +128,7 @@
         "iconUrl": "https://sportingstream.site/logo.png"
       },
       "changelog": [
+        "1.0.0-beta.8: Fixes \"Video failed to start\" on device. The module used to hand the player the routes returned by /api/stream without checking them: the northlive proxy routes (northlive.lol and node2-4.northlive.lol) answer HTTP 403 because their partner tokens are stale, so the player stopped at once with startup attempts=0. The xstream player page is now read with a 10 s timeout and a 4 MB body cap (its signed links sit near the end of a ~650 KB page), all its HLS mirrors (up to five) are collected instead of two, and every candidate route is checked from the device with a small Range GET before extractStreamUrl returns it. Dead routes (403/404 or HTML) are dropped, verified playlists (candyshop.st edges) come first, and at most three sources are returned. When no route can be read, the module now throws an explicit French message instead of handing a dead URL to the player. Local checks: CANAL FOOT (1), CANAL+ SPORT 360 (3) and CANAL+ (4) returned 3 verified candyshop HLS sources whose first segment sampled as mpeg-ts; the northlive-only channels TF1 (20) and INFOSPORT+ (32) now report the explicit error. Device playback remains unverified.",
         "1.0.0-beta.7: Playback no longer downloads the 170 KB catalogue. Every card this module hands out already carries the channel id, so extractStreamUrl now asks the site only for its anti-adblock session, the token and the stream routes (3 calls, 1 ms in the kit runtime) instead of also re-reading /api/public while the site is busy serving the video. Home rows and the Live tab also answer faster after a playback: the screenshot budget is capped at 600 ms (was 1.5 s) and a snapshot younger than 10 minutes is served from memory at once, so the two screens come back in 12-17 ms instead of asking the site again. Measured with the kit runtime: cold home 950 ms, 6 rows, 57 cards on a free site; warm Live 12 ms with 56 entries; stalled site 602 ms with 31 channels; site offline 1 ms with 31 channels; neither screen can come back empty. Search, fiches, tokens, the anti-adblock session and playback are unchanged.",
         "1.0.0-beta.6: Home rows and the Live tab no longer wait on the site. Both screens are asked again the moment the player closes, when the site can be slow or rate-limiting, and the app gives them a much shorter budget than search, which kept working while home and Live stayed blank. They now answer in at most 1.5 s from the snapshot already in memory or from the published 31-channel table, and a refresh in the background fills the full listing for the next visit. discoveryHome also falls back to a single channel row instead of an empty result, and liveHome cannot fail: both wrap their work. Measured with the kit runtime: normal site, home 79 ms with 6 rows and Live 864 ms with 56 entries; site stalled, home and Live 1.5 s with 31 channels; site answering 429, both under 2 ms with 31 channels. Search, fiches, playback, tokens and the anti-adblock session are unchanged. If the app still shows an empty home right after this update, close it completely once: the app can keep the empty home it cached during playback.",
         "1.0.0-beta.5: The Live tab no longer empties itself after playback. The tab is asked again the moment the player closes, while the site is still busy with the stream session and can be slow, rate-limiting or offline, so liveHome now answers at once from the public snapshot it already holds and refreshes behind it; a cold tab waits at most 3.5 s and then uses the last snapshot or the embedded 31-channel table, and the handler never returns an empty list. The home rows use the same fallback, so a 429 after playback no longer blanks the module. Measured locally with the kit runtime (app-like fetch): live tab 854 ms cold, 18 ms warm and 10 ms right after playback, 56 entries (31 channels + 25 events) each time; 3 ms and 31 channels when the site answers 429, 11 ms keeping the 56 entries when 429 arrives after the cache expired, 3.5 s on a stalled site then 56 entries on the next open once the background refresh lands. Playback, tokens and the anti-adblock session are unchanged. The module checker still samples 2 of 3 stream routes (a mirror answers 403) exactly as with beta.4, an external condition; the Live tab after playback still needs a phone confirmation.",
@@ -523,6 +524,13 @@
       "version": "1.0.0-beta.4",
       "sha256": "ac0aadfeadddec3654748464e2bbc72a63049f43aac30e8d19dfee1a15ff1bb7",
       "retiredAtMs": 1797180980122
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/SportingStream/dist/SportingStream-1.0.0-beta.7.zip",
+      "moduleId": "sportingstream-v1",
+      "version": "1.0.0-beta.7",
+      "sha256": "d9dfee8e1bc048dd57c6756ea2711f16208e5ebb4fdd511660bee80148b4c2b9",
+      "retiredAtMs": 1797624226250
     }
   ]
 }
