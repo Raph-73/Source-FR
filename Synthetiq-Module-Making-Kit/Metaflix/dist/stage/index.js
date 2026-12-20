@@ -1,9 +1,12 @@
 /* ============================================================================
  * METAFLIX — Synthetiq Player (contract v4)
  * ----------------------------------------------------------------------------
- * Catalogue: metaflix.fr's public JSON API (/api/home, /api/search,
+ * Catalogue: MetaFlix's public JSON API (/api/home, /api/search,
  * /api/catalog, /api/title/<type>/<id>, /api/title/tv/<id>/season/<n>) in
  * fr-FR. Posters come from the TMDB image host the site uses.
+ *
+ * Domain: metaflix.fr now answers HTTP 410, so the module uses metaflix.cc and
+ * re-reads the official address from metaflix.live/status.json (see siteBase).
  *
  * Playback: three sources, chosen like the site's own player:
  *   - zen (site label "Lecteur MetaFlix · VF"): the API hands out a zen-cdn
@@ -29,7 +32,14 @@
 (function () {
   'use strict';
 
-  var SITE = 'https://metaflix.fr';
+  /* MetaFlix changes domain without notice: metaflix.fr now answers HTTP 410
+   * "Ce site a été supprimé." (a 512-byte HTML page, the app log) and the site
+   * lives at metaflix.cc. metaflix.live is the official, permanent address page
+   * and its /status.json publishes the current host. The module reads that
+   * file once per session and falls back to metaflix.cc when it fails or runs
+   * late; a 410 from the site clears the cache so the next call re-reads it. */
+  var SITE = 'https://metaflix.cc';
+  var OFFICIAL_DIRECTORY = 'https://metaflix.live';
   var IMG = 'https://image.tmdb.org/t/p';
   var MOVIEZ = 'https://api.moviez.ac';
   var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36';
@@ -37,20 +47,21 @@
   /* The stream routes (`/api/stream/...`, `/direct`, `/moviez`) answer
    * 403 {"error":"Lien refusé."} to a request without a site Referer/Origin.
    * The catalogue routes do not care, so the header is sent on every JSON
-   * call; it is harmless there and keeps playback working. */
+   * call; it is harmless there and keeps playback working. The Referer is
+   * built from the resolved host because the domain can change. */
   var JSON_HEADERS = {
     'User-Agent': UA, 'Accept': 'application/json, text/plain, */*',
-    'Accept-Language': 'fr-FR,fr;q=0.9', 'Referer': SITE + '/'
+    'Accept-Language': 'fr-FR,fr;q=0.9'
   };
   var HTML_HEADERS = {
     'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml',
     'Accept-Language': 'fr-FR,fr;q=0.9'
   };
-  /* zen-cdn redirects a bare request to a Telegram promo: the proxy hop needs
-   * this Referer to sign the file. The module also sends it while following the
-   * chain so every hop is treated like the site's player. */
+  /* The MP4 proxy hop needs the site Referer to sign the file. The module also
+   * sends it while following the chain so every hop is treated like the site's
+   * player. */
   var MP4_HEADERS = {
-    'User-Agent': UA, 'Referer': SITE + '/',
+    'User-Agent': UA,
     'Accept': '*/*', 'Accept-Encoding': 'identity'
   };
   /* /api/v/ playlists are answered to a plain fingerprint; the CDN behind them
@@ -59,13 +70,18 @@
     'User-Agent': UA, 'Accept': '*/*', 'Accept-Encoding': 'identity'
   };
   var MOVIEZ_PAGE_HEADERS = {
-    'User-Agent': UA, 'Referer': SITE + '/',
+    'User-Agent': UA,
     'Accept': 'text/html,application/xhtml+xml',
     'Accept-Language': 'fr-FR,fr;q=0.9'
   };
   var MOVIEZ_STREAM_HEADERS = { 'User-Agent': UA, 'Referer': MOVIEZ + '/' };
 
+  function siteJsonHeaders(site) { return merge(JSON_HEADERS, { 'Referer': site + '/' }); }
+  function siteMp4Headers(site) { return merge(MP4_HEADERS, { 'Referer': site + '/' }); }
+
   var LIMITED_MESSAGE = 'MetaFlix : le site limite les requetes (HTTP 429). Reessayez dans une minute.';
+  var siteInfo = null;
+  var lastGoneAt = 0;
 
   /* --------------------------------------------------------------- helpers */
   function now() { return Date.now(); }
@@ -86,6 +102,10 @@
     for (k in a) if (Object.prototype.hasOwnProperty.call(a, k)) out[k] = a[k];
     for (k in b) if (Object.prototype.hasOwnProperty.call(b, k)) out[k] = b[k];
     return out;
+  }
+
+  function validHost(host) {
+    return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(host);
   }
 
   function decodeEntities(s) {
@@ -152,6 +172,7 @@
     var res = await fetchv2(url, headers || {}, method || 'GET', body == null ? null : body, { timeoutMs: timeoutMs });
     var status = num(res && (res.status || res.statusCode));
     if (status === 429) markLimited();
+    if (status === 410) { siteInfo = null; lastGoneAt = now(); }
     var data = null;
     if (res && typeof res.json === 'function') {
       try { data = await res.json(); } catch (_) { data = null; }
@@ -175,10 +196,28 @@
     var res = await fetchv2(url, headers || {}, 'GET', null, { timeoutMs: timeoutMs });
     var status = num(res && (res.status || res.statusCode));
     if (status === 429) markLimited();
+    if (status === 410) { siteInfo = null; lastGoneAt = now(); }
     var text = '';
     if (res && typeof res.text === 'function') text = await res.text();
     else if (res && typeof res.body === 'string') text = res.body;
     return { status: status, text: String(text == null ? '' : text) };
+  }
+
+  /* Resolve the current official host from metaflix.live/status.json
+   * ({"current":"metaflix.cc","status":{...}}) and cache it for ten minutes.
+   * Any failure keeps the built-in metaflix.cc address. */
+  async function siteBase(deadline) {
+    if (siteInfo && siteInfo.exp > now()) return siteInfo.base;
+    var base = SITE;
+    try {
+      var r = await fetchJson(OFFICIAL_DIRECTORY + '/status.json', {
+        'User-Agent': UA, 'Accept': 'application/json, text/plain, */*'
+      }, left(deadline, 1200));
+      var host = r && r.status === 200 && r.data ? String(r.data.current || '').trim().toLowerCase() : '';
+      if (validHost(host)) base = 'https://' + host;
+    } catch (_) { /* keep the built-in address */ }
+    siteInfo = { base: base, exp: now() + 600000 };
+    return base;
   }
 
   /* ------------------------------------------------------------ identities */
@@ -259,8 +298,10 @@
     var cached = cacheGet(key);
     if (cached) return cached;
     if (isLimited()) throw limitedError();
-    var r = await fetchJson(SITE + '/api/search?q=' + encodeURIComponent(term),
-      JSON_HEADERS, 9000);
+    var deadline = now() + 9000;
+    var site = await siteBase(deadline);
+    var r = await fetchJson(site + '/api/search?q=' + encodeURIComponent(term),
+      siteJsonHeaders(site), left(deadline, 9000));
     if (r.status === 429) throw limitedError();
     var items = r.data && Array.isArray(r.data.items) ? r.data.items : [];
     if (r.status !== 200) throw new Error('MetaFlix : recherche indisponible (HTTP ' + r.status + ').');
@@ -270,13 +311,13 @@
   }
 
   /* --------------------------------------------------------------- details */
-  async function titleOf(ref, deadline) {
+  async function titleOf(ref, deadline, site) {
     var key = 'title:' + ref.type + ':' + ref.id;
     var hit = cacheGet(key);
     if (hit) return hit;
     if (isLimited()) throw limitedError();
-    var r = await fetchJson(SITE + '/api/title/' + ref.type + '/' + encodeURIComponent(ref.id),
-      JSON_HEADERS, left(deadline, 8000));
+    var r = await fetchJson(site + '/api/title/' + ref.type + '/' + encodeURIComponent(ref.id),
+      siteJsonHeaders(site), left(deadline, 8000));
     if (r.status === 429) throw limitedError();
     if (r.status !== 200 || !r.data || (!r.data.title && !r.data.name)) return null;
     cacheSet(key, r.data, 180000);
@@ -300,14 +341,15 @@
     if (cached) return cached;
 
     var deadline = now() + 15000;
-    var t = await titleOf(ref, deadline);
+    var site = await siteBase(deadline);
+    var t = await titleOf(ref, deadline, site);
     if (!t) throw new Error('MetaFlix : cette fiche est introuvable.');
 
     var href = hrefOf(ref);
     var title = clean(t.title || t.name || '');
     var poster = img(t.poster_path, 'w780');
     var out = {
-      id: href, href: href, url: SITE + '/watch/' + ref.type + '/' + ref.id,
+      id: href, href: href, url: site + '/watch/' + ref.type + '/' + ref.id,
       type: 'video',
       title: title,
       description: clean(t.overview || ''),
@@ -335,13 +377,13 @@
   }
 
   /* -------------------------------------------------------------- episodes */
-  async function seasonList(seriesId, season, deadline) {
+  async function seasonList(seriesId, season, deadline, site) {
     var key = 'season:' + seriesId + ':' + season;
     var cached = cacheGet(key);
     if (cached) return cached;
     if (isLimited()) throw limitedError();
-    var r = await fetchJson(SITE + '/api/title/tv/' + encodeURIComponent(seriesId) +
-      '/season/' + season + '?v=2', JSON_HEADERS, left(deadline, 9000));
+    var r = await fetchJson(site + '/api/title/tv/' + encodeURIComponent(seriesId) +
+      '/season/' + season + '?v=2', siteJsonHeaders(site), left(deadline, 9000));
     if (r.status === 429) throw limitedError();
     if (r.status !== 200 || !r.data || !Array.isArray(r.data.episodes)) return null;
 
@@ -396,7 +438,8 @@
     if (isLimited()) throw limitedError();
 
     var deadline = now() + 24000;
-    var t = await titleOf(ref, deadline);
+    var site = await siteBase(deadline);
+    var t = await titleOf(ref, deadline, site);
     if (!t) throw new Error('MetaFlix : cette serie est introuvable.');
 
     var numbers = [];
@@ -416,7 +459,7 @@
     var lists = await mapLimit(numbers, 2, async function (season) {
       if (now() >= deadline - 1000) return { season: season, list: null };
       try {
-        return { season: season, list: await seasonList(ref.id, season, deadline) };
+        return { season: season, list: await seasonList(ref.id, season, deadline, site) };
       } catch (e) {
         if (e && e.limited) throw e;
         return { season: season, list: null };
@@ -572,9 +615,10 @@
   /* The API names the zen-cdn file; every later hop is followed here with a
    * one-byte Range so the file itself is never downloaded. The proxy hop takes
    * 2-3 s on a cold title, hence the six-second budget. */
-  async function resolveZen(src, deadline, quality) {
+  async function resolveZen(src, deadline, quality, site) {
     var label = clean(quality && quality.label) || 'HD';
     var height = heightOfLabel(label);
+    var mp4Headers = siteMp4Headers(site);
     function readerAt(url) {
       /* The CDN names an MP4 in every case seen so far. If a hop ever lands on
        * a playlist, the file is still playable but its ladder is unknown, so it
@@ -585,15 +629,15 @@
         type: isHls ? 'hls' : 'mp4',
         height: isHls ? 0 : height, primary: false, safe: true, pref: 3,
         packed: isHls
-          ? packHls([{ url: url, height: 0 }], null, { headers: MP4_HEADERS, lang: 'dub' })
-          : packMp4(url, MP4_HEADERS, label, 'dub')
+          ? packHls([{ url: url, height: 0 }], null, { headers: mp4Headers, lang: 'dub' })
+          : packMp4(url, mp4Headers, label, 'dub')
       };
     }
     var cur = src, i;
     for (i = 0; i < 8 && now() < deadline; i++) {
       var res;
       try {
-        res = await fetchv2(cur, merge(MP4_HEADERS, { 'Range': 'bytes=0-1' }), 'GET', null,
+        res = await fetchv2(cur, merge(mp4Headers, { 'Range': 'bytes=0-1' }), 'GET', null,
           { timeoutMs: left(deadline, 3500), followRedirects: false });
       } catch (err) {
         /* The signed file normally honours the Range; when the CDN sends the
@@ -637,9 +681,9 @@
   /* Subtitles live on the same plain CDN as the segments and are listed by the
    * direct token. The token expires, so this runs right after the token is
    * fetched; a stale token answers 404 and simply leaves the list empty. */
-  async function subtitlesOf(token, deadline) {
+  async function subtitlesOf(token, deadline, site) {
     var base = String(token == null ? '' : token).replace(/\.m3u8(?:[?#].*)?$/i, '');
-    if (!/^https?:\/\//i.test(base)) base = SITE + (base.charAt(0) === '/' ? '' : '/') + base;
+    if (!/^https?:\/\//i.test(base)) base = site + (base.charAt(0) === '/' ? '' : '/') + base;
     if (!base) return [];
     var r = await fetchJson(base + '/subtitles', HLS_HEADERS, left(deadline, 2500));
     if (r.status !== 200 || !r.data || !Array.isArray(r.data.tracks)) return [];
@@ -663,8 +707,8 @@
     return out;
   }
 
-  async function resolveDirect(token, deadline) {
-    var masterUrl = /^https?:\/\//i.test(token) ? token : SITE + token;
+  async function resolveDirect(token, deadline, site) {
+    var masterUrl = /^https?:\/\//i.test(token) ? token : site + token;
     var master = await fetchText(masterUrl, HLS_HEADERS, left(deadline, 3500));
     if (master.status !== 200 || !master.text) return null;
     var variants = parseMaster(master.text, masterUrl);
@@ -673,7 +717,7 @@
       : packHls([{ url: masterUrl, height: 0 }], null, { headers: HLS_HEADERS, lang: 'dub' });
     if (!packed) return null;
     packed.streamType = 'hls';
-    packed.subtitles = await subtitlesOf(token, deadline).catch(function () { return []; });
+    packed.subtitles = await subtitlesOf(token, deadline, site).catch(function () { return []; });
     var top = variants[0] || {};
     return {
       player: 'MetaFlix HLS', provider: 'direct', type: 'hls',
@@ -691,14 +735,14 @@
   /* Partner reader, copied in spirit from the proven miaw resolver: the embed
    * page carries a window.P2 config whose token buys an HLS master. Only used
    * when neither site reader answered. */
-  async function resolveMoviez(embed, deadline) {
+  async function resolveMoviez(embed, deadline, site) {
     var pageUrl = /^https?:\/\//i.test(embed) ? embed : MOVIEZ + embed;
-    var page = await fetchText(pageUrl, MOVIEZ_PAGE_HEADERS, left(deadline, 8000));
+    var page = await fetchText(pageUrl, merge(MOVIEZ_PAGE_HEADERS, { 'Referer': site + '/' }), left(deadline, 8000));
     if (page.status !== 200 || !page.text) return null;
     var cfg = parseP2(page.text);
     if (!cfg || !cfg.t) return null;
 
-    var r = await fetchJson(MOVIEZ + '/api/v2/stream', merge(JSON_HEADERS, {
+    var r = await fetchJson(MOVIEZ + '/api/v2/stream', merge(siteJsonHeaders(site), {
       'Content-Type': 'application/json',
       'Referer': pageUrl,
       'Origin': MOVIEZ
@@ -721,11 +765,15 @@
     };
   }
 
-  async function markersFor(ref, deadline) {
+  /* The skips route now requires the video duration in seconds
+   * (`duration=`) and answers {"error":"Durée de la vidéo requise"} without
+   * it. The episode runtime from the title metadata gives that value. */
+  async function markersFor(ref, deadline, site, durationSec) {
     if (ref.type !== 'tv') return null;
-    var r = await fetchJson(SITE + '/api/skips/tv/' + encodeURIComponent(ref.id) +
-      '?season=' + (ref.season || 1) + '&episode=' + (ref.episode || 1),
-      JSON_HEADERS, left(deadline, 2500));
+    var url = site + '/api/skips/tv/' + encodeURIComponent(ref.id) +
+      '?season=' + (ref.season || 1) + '&episode=' + (ref.episode || 1);
+    if (durationSec > 0) url += '&duration=' + Math.round(durationSec);
+    var r = await fetchJson(url, siteJsonHeaders(site), left(deadline, 2500));
     var list = r.status === 200 && r.data && Array.isArray(r.data.intro) ? r.data.intro : [];
     for (var i = 0; i < list.length; i++) {
       var seg = list[i] || {};
@@ -825,43 +873,55 @@
     if (isLimited()) return streamFail(LIMITED_MESSAGE);
 
     var deadline = now() + 20000;
+    var startedAt = now();
+    var site = await siteBase(deadline);
+    var jsonHeaders = siteJsonHeaders(site);
     var title = null;
-    try { title = await titleOf(ref, deadline); } catch (e) { if (e && e.limited) return streamFail(LIMITED_MESSAGE); }
+    try { title = await titleOf(ref, deadline, site); } catch (e) { if (e && e.limited) return streamFail(LIMITED_MESSAGE); }
 
     var quality = title ? zenQualityOf(title, ref.season) : null;
     /* Same rule as the site's player: the MP4 is the default unless the title
      * is marked heavy, mixed-audio, or low quality for this season. */
     var zenPreferred = !(title && (title.zen_heavy || title.zen_mixed_audio || (quality && quality.low)));
 
+    /* Intro markers are timed against the video duration. The skips route
+     * needs it as a query parameter; the title carries the episode runtime. */
+    var markerSeconds = 0;
+    if (title && ref.type === 'tv') {
+      var runMin = Array.isArray(title.episode_run_time) && title.episode_run_time.length
+        ? num(title.episode_run_time[0]) : num(title.runtime);
+      if (runMin > 0) markerSeconds = runMin * 60;
+    }
+
     var params = ref.type === 'tv'
       ? ('?season=' + ref.season + '&episode=' + ref.episode)
       : '';
-    var zenPath = SITE + '/api/stream/' + ref.type + '/' + encodeURIComponent(ref.id) + params;
-    var directPath = SITE + '/api/stream/' + ref.type + '/' + encodeURIComponent(ref.id) + '/direct' + params;
-    var moviezPath = SITE + '/api/stream/' + ref.type + '/' + encodeURIComponent(ref.id) + '/moviez' + params;
+    var zenPath = site + '/api/stream/' + ref.type + '/' + encodeURIComponent(ref.id) + params;
+    var directPath = site + '/api/stream/' + ref.type + '/' + encodeURIComponent(ref.id) + '/direct' + params;
+    var moviezPath = site + '/api/stream/' + ref.type + '/' + encodeURIComponent(ref.id) + '/moviez' + params;
 
     var zenNote = '';
     var zenTask = (async function () {
-      var r = await fetchJson(zenPath, JSON_HEADERS, left(deadline, 6000));
+      var r = await fetchJson(zenPath, jsonHeaders, left(deadline, 6000));
       if (r.status === 429) throw limitedError();
       var src = r.data && r.data.url ? String(r.data.url) : '';
       if (!src) {
         if (r.data && r.data.error) zenNote = String(r.data.error);
         return null;
       }
-      return await resolveZen(/^https?:\/\//i.test(src) ? src : SITE + (src.charAt(0) === '/' ? '' : '/') + src,
-        deadline, quality);
+      return await resolveZen(/^https?:\/\//i.test(src) ? src : site + (src.charAt(0) === '/' ? '' : '/') + src,
+        deadline, quality, site);
     })().catch(function () { return null; });
 
     var directTask = (async function () {
-      var r = await fetchJson(directPath, JSON_HEADERS, left(deadline, 5000));
+      var r = await fetchJson(directPath, jsonHeaders, left(deadline, 5000));
       if (r.status === 429) throw limitedError();
       var token = r.data && (r.data.url || r.data.backup);
       if (!token) return null;
-      return await resolveDirect(String(token), deadline);
+      return await resolveDirect(String(token), deadline, site);
     })().catch(function () { return null; });
 
-    var markerTask = markersFor(ref, deadline).catch(function () { return null; });
+    var markerTask = markersFor(ref, deadline, site, markerSeconds).catch(function () { return null; });
 
     var settled = await Promise.all([zenTask, directTask, markerTask]);
     var zen = settled[0], hls = settled[1], intro = settled[2];
@@ -893,17 +953,20 @@
        * stream service needs several seconds and must not delay playback. */
       var embed = '';
       try {
-        var mz = await fetchJson(moviezPath, JSON_HEADERS, left(deadline, 3500));
+        var mz = await fetchJson(moviezPath, jsonHeaders, left(deadline, 3500));
         embed = mz.status === 200 && mz.data && mz.data.url ? String(mz.data.url) : '';
       } catch (_) { embed = ''; }
       if (embed) {
-        var partner = await resolveMoviez(embed, now() + 5000).catch(function () { return null; });
+        var partner = await resolveMoviez(embed, now() + 5000, site).catch(function () { return null; });
         if (partner) { partner.primary = true; composed = composeReaders([partner], [], intro); }
       }
     }
     if (composed) {
       cacheSet(cacheKey, composed, 60000);
       return composed;
+    }
+    if (lastGoneAt >= startedAt) {
+      return streamFail('MetaFlix : le site a ferme son adresse actuelle (HTTP 410). Reessayez dans quelques minutes.');
     }
     return streamFail('MetaFlix : les lecteurs du site n\'ont pas fourni de flux verifie pour ce titre.');
   }
@@ -922,8 +985,8 @@
     'thriller-movie': { kinds: ['movie'], sort: 'popular', genre: 'thriller' }
   };
 
-  function homeSections(timeoutMs) {
-    return fetchJson(SITE + '/api/home', JSON_HEADERS, timeoutMs || 6500);
+  function homeSections(site, timeoutMs) {
+    return fetchJson(site + '/api/home', siteJsonHeaders(site), timeoutMs || 6500);
   }
 
   /* /api/home is an array, but a runtime may hand back the same body as JSON
@@ -979,7 +1042,7 @@
   /* If /api/home is slow or answers an unusable shape, build three sections
    * from the public catalogue route. Four requests run together inside the
    * discovery budget; a partial answer is still better than a blank home. */
-  async function catalogFallback(deadline) {
+  async function catalogFallback(deadline, site) {
     var specs = [
       { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', style: 'top10', limit: 10 },
       { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 18 },
@@ -987,7 +1050,7 @@
     ];
     var tasks = specs.map(function (spec) {
       return Promise.all(spec.kinds.map(function (kind) {
-        return catalogPage(kind, spec, 1, left(deadline, 2800)).catch(function () {
+        return catalogPage(site, kind, spec, 1, left(deadline, 2800)).catch(function () {
           return { items: [], totalPages: 0 };
         });
       })).then(function (pages) {
@@ -1023,25 +1086,26 @@
     /* The app allows discoveryHome 8 s. Keep the whole handler below that:
      * /api/home gets 4 s, then a short catalogue fallback. */
     var deadline = now() + 7000;
+    var site = await siteBase(deadline);
     var r = null;
-    try { r = await homeSections(left(deadline, 4000)); } catch (_) { r = null; }
+    try { r = await homeSections(site, left(deadline, 4000)); } catch (_) { r = null; }
     if (r && r.status === 429) return { sections: [] };
 
     var sections = sectionsFromHome(homeList(r) || []);
     if (!sections.length) {
       var fallback = [];
-      try { fallback = await catalogFallback(deadline); } catch (_) { fallback = []; }
+      try { fallback = await catalogFallback(deadline, site); } catch (_) { fallback = []; }
       if (fallback.length) sections = fallback;
     }
     if (sections.length) cacheSet('home', { sections: sections }, 300000);
     return { sections: sections };
   }
 
-  async function catalogPage(kind, feed, page, timeoutMs) {
-    var url = SITE + '/api/catalog?kind=' + kind + '&page=' + page +
+  async function catalogPage(site, kind, feed, page, timeoutMs) {
+    var url = site + '/api/catalog?kind=' + kind + '&page=' + page +
       '&sort=' + encodeURIComponent(feed.sort) + '&limit=25' +
       (feed.genre ? '&genre=' + encodeURIComponent(feed.genre) : '');
-    var r = await fetchJson(url, JSON_HEADERS, timeoutMs || 9000);
+    var r = await fetchJson(url, siteJsonHeaders(site), timeoutMs || 9000);
     if (r.status !== 200 || !r.data || !Array.isArray(r.data.items)) {
       return { items: [], totalPages: 0 };
     }
@@ -1054,8 +1118,10 @@
     if (!feed) return { items: [], page: pageNum, hasMore: false };
     if (isLimited()) return { items: [], page: pageNum, hasMore: false };
 
+    var deadline = now() + 9000;
+    var site = await siteBase(deadline);
     var pages = await Promise.all(feed.kinds.map(function (kind) {
-      return catalogPage(kind, feed, pageNum).catch(function () { return { items: [], totalPages: 0 }; });
+      return catalogPage(site, kind, feed, pageNum, left(deadline, 9000)).catch(function () { return { items: [], totalPages: 0 }; });
     }));
 
     var merged = [], cursor = 0, more = false;

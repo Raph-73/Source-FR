@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 48,
-  "bundleFile": "bundles/Ney-Source-Bundle-48.zip",
+  "bundleVersion": 49,
+  "bundleFile": "bundles/Ney-Source-Bundle-49.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "file": "Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.4.zip",
+      "file": "Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.5.zip",
       "presentation": {
         "category": "Films & Series",
         "purpose": "Catalogue francophone (VF)",
@@ -109,9 +109,10 @@
         "languages": [
           "dub"
         ],
-        "iconUrl": "https://metaflix.fr/apple-touch-icon.png"
+        "iconUrl": "https://metaflix.cc/apple-touch-icon.png"
       },
       "changelog": [
+        "1.0.0-beta.5: Playback works again after the site deleted metaflix.fr (HTTP 410, the 512-byte \"Site supprimé\" page in the app log) and moved to metaflix.cc, the address metaflix.live now publishes. The module reads the current official host from metaflix.live/status.json (cached 10 minutes, metaflix.cc as built-in fallback, cache cleared on a 410) and builds every route, Referer and stream header from it, so a later domain change does not need a rebuild. Intro markers are requested with the duration parameter the new API requires. Local checks on metaflix.cc: home 12 sections, search, details, 63 Better Call Saul episodes, feeds; Matrix and Better Call Saul return the signed goliath MP4 (iso-media signature sampled) and the direct HLS master; One Piece S1E1/E2 have no MP4 on the new site and use HLS, with its intro marker 67.57-119.4 s; the moviez partner fallback still resolves. The finepulfe HLS segment CDN answered Cloudflare 403 from this test network, and iOS player decode remains unverified.",
         "1.0.0-beta.4: Home no longer falls back to \"Could not load home results\" when /api/home answers an unexpected shape or runs late on the device. The body is now accepted as a parsed array, JSON text, an object under sections/data/results/items, or one section per key, so a transport difference cannot blank the home screen. /api/home keeps a 4 s budget inside the 8 s discovery limit, and if it fails or yields no section the module builds Tendances, Films populaires and Series populaires from the public /api/catalog route in parallel. Local tests returned 12 sections in about 70 ms and still returned 3 fallback sections when /api/home was forced to time out or answer HTML/500. Apple TV confirmation still requires a device test.",
         "1.0.0-beta.3: Playback works again on every episode and film. The site stream routes (/api/stream/..., /direct and /moviez) now answer 403 {\"error\":\"Lien refusé.\"} unless the request carries a site Referer, which is exactly what the app log showed (two 403s, 25 bytes, application/json). Every JSON call now sends Referer: https://metaflix.fr/, so the site readers answer again. The signed zen MP4 is also accepted when the CDN mislabels it as text/html although the bytes are the media file (a 206 Range returns the MP4 box), instead of discarding a playable source. Local checks on films and series (Matrix, Fight Club, Oppenheimer, Game of Thrones, House of the Dragon, One Piece, Frenchie Shore) returned real MP4 and HLS media signatures in 268-512 ms per title. Device decode, language and downloads remain unverified.",
         "1.0.0-beta.2: Fixed the interface lag felt while browsing the module. The request pacing used a microtask wait loop, which starved the app event loop for up to ~650 ms during title, episode and playback loads (measured). Pacing is removed and bursts are bounded by the request graph instead (season pages two at a time, playback at most four requests); a measured burst of nine parallel calls answered without HTTP 429. Cold handler times dropped from 1.2 s to 0.3 s for playback and from 1.3 s to under 0.1 s for a six-season list. Playback, sources and captions are unchanged.",
@@ -539,6 +540,13 @@
       "version": "1.0.0-beta.8",
       "sha256": "e0b2fbc620ef3bf1b3e2fc8a437a4fe3fab8f9f8e9cbd53fd0d36a3c915b76e5",
       "retiredAtMs": 1797624570483
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.4.zip",
+      "moduleId": "metaflix-v1",
+      "version": "1.0.0-beta.4",
+      "sha256": "b01cc0701d74ed2a46353e63903c2a9db73c093458748c0fe5acf47acacce136",
+      "retiredAtMs": 1797772973283
     }
   ]
 }
