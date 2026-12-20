@@ -269,7 +269,10 @@
     if (!id || !title) return null;
     var image = img(item.poster_path, size || 'w500');
     var href = kind === 'movie' ? 'movie-' + id : 'tv-' + id;
-    var card = { id: href, href: href, type: 'video', title: title };
+    /* The kit reference example labels cards with their real kind (movie or
+     * tv) plus mediaType; the app badge then reads the content type instead of
+     * the generic contentType value "video". */
+    var card = { id: href, href: href, type: kind, mediaType: kind, title: title };
     if (image) { card.image = image; card.poster = image; }
     var year = yearOf(item.release_date || item.first_air_date);
     if (year) card.year = year;
@@ -350,7 +353,7 @@
     var poster = img(t.poster_path, 'w780');
     var out = {
       id: href, href: href, url: site + '/watch/' + ref.type + '/' + ref.id,
-      type: 'video',
+      type: ref.type, mediaType: ref.type,
       title: title,
       description: clean(t.overview || ''),
       genres: genresOf(t)
