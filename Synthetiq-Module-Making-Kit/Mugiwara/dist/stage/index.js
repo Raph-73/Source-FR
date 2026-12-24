@@ -1,8 +1,9 @@
 /* ============================================================================
  * Mugiwara — Synthetiq Player (contract v4)
  * ----------------------------------------------------------------------------
- * Catalogue: the site's public JSON endpoint (POST /api/catalogue-filters)
- * powers search and the discovery rows. Title and season pages are Next.js
+ * Catalogue: the site's public JSON endpoints power search (GET /api/search?q=,
+ * which replaced the old `input` field of /api/catalogue-filters) and the
+ * discovery rows (POST /api/catalogue-filters). Title and season pages are Next.js
  * App Router pages whose data lives in the RSC flight payload, so details and
  * episode lists are read from the embedded "anime"/"animeServer" objects.
  * Playback: each season page lists, per language, host rows of per-episode
@@ -376,10 +377,16 @@
   async function searchResults(query) {
     var deadline = now() + 16000;
     var term = clean(query);
-    var r = await catalogue(baseBody(term ? 'alpha' : 'note', [], term), deadline, 11000);
+    if (!term) return [];
+    /* The catalogue route ignores `input` since the site moved its search box
+     * to /api/search?q=, which answers {results:[{anime, slug, wallpaper, ...}]}.
+     * Old catalogue-filters rows are still accepted as a fallback shape. */
+    var r = await fetchJson(SITE + '/api/search?q=' + enc(term), JSON_HEADERS, 'GET', null, left(deadline, 11000));
     if (r.status === 429) throw new Error('Mugiwara : trop de requetes, reessayez dans un instant.');
-    if (r.status !== 200) throw new Error('Mugiwara : catalogue indisponible (HTTP ' + r.status + ').');
-    return resultCards(r, 24);
+    if (r.status !== 200) throw new Error('Mugiwara : recherche indisponible (HTTP ' + r.status + ').');
+    var list = r.data && Array.isArray(r.data.results) ? r.data.results
+      : (r.data && Array.isArray(r.data.animes) ? r.data.animes : []);
+    return cardsFrom(list, 24);
   }
 
   /* ---------------------------------------------------------------- details */

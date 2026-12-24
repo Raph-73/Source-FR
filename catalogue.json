@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 51,
-  "bundleFile": "bundles/Ney-Source-Bundle-51.zip",
+  "bundleVersion": 52,
+  "bundleFile": "bundles/Ney-Source-Bundle-52.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.12.zip",
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.13.zip",
       "presentation": {
         "category": "Anime",
         "purpose": "French anime catalogue (VOSTFR / VF)",
@@ -85,6 +85,7 @@
         "iconUrl": "https://www.mugiwara-no-streaming.com/icone-512.png"
       },
       "changelog": [
+        "1.0.0-beta.13: Search now asks the site's current search route (GET /api/search?q=) instead of the catalogue filter whose input field the site stopped reading. Before, every query returned the same alphabetical catalogue (7 Seeds, 91 Days...). Empty queries return no cards. Details, episodes, discovery and playback are unchanged. Local check: one piece returns One Piece, Monster 103 Mercies and One-Punch Man; naruto returns 7 matching titles; unknown word returns 0 cards; home still shows 4 sections.",
         "1.0.0-beta.12: The home header now takes the uploaded artwork instead of the site's resized w1920 variant, and that re-encode was the visible softening: Frieren's poster is 1528x2160 in both cases, 1.07 MB as uploaded against 460 KB at w1920. The originals are never smaller and are larger on some titles (One Piece 2907x4096 against 1920x2705, Les Carnets de l'Apothicaire 2000x3000 against 1920x2880), so the six header cards are painted from the sharpest file the site publishes. A file above 2.2 MB still falls back to the w1920 variant to keep the download sane, and the size gate that skips low-resolution posters now measures the file actually handed to the header. Fiches take the 1280 poster (1280x1920, 126-330 KB, about 10 MB decoded) instead of the 600 one, which looked upscaled on the page header, and their wide banner uses the 1920 affiche (276-283 KB). Measured on the live site: home header resolves in 1.5-2.9 s with 6 sharp cards, fiche in 410 ms. Playback, episodes, languages and markers are unchanged.",
         "1.0.0-beta.11: Aligns the episode shape with the modules whose VF/VOSTFR choice already works in the app. Every episode and film now always carries boolean subAvailable/dubAvailable (season-level fallback when exact rows cannot be read), an episodeNumber field, and isMovie on films. extractDetails now exposes the title language set (languages: VOSTFR/VF), episodeCount and isMovie, and the manifest declares config.language/contentLanguage plus config.presentation alongside the existing top-level presentation. Local checks: One Piece 1215 episodes with 0 missing flags (1154 both, 61 VOSTFR only; S12 VOSTFR only), Your Name film flagged both and isMovie true, VOSTFR and VF streams both resolve. Apple TV confirmation still requires a device test.",
         "1.0.0-beta.10: The VF/VOSTFR choice is now offered per episode, not per season. The app reads subAvailable/dubAvailable on each episode, so a season that lists VF no longer promises VF on an episode the dub has not reached. Completed seasons are read from the same language host rows playback uses; airing seasons use the public episodes-script feed for each language; films take their flags from the film page language rows. Measured on One Piece: S10 lists 211 of 222 episodes in VF, S11 52 of 74, S12 is VOSTFR only, and 14 of 17 films have a French audio reader, while S1-S9 remain complete in both languages (1215 entries, 0 missing flags, 381-478 ms). Episode counts, titles, markers and playback are unchanged.",
@@ -563,6 +564,13 @@
       "version": "1.0.0-beta.6",
       "sha256": "c44abe89902cd247fe975e97377bb0f7a881c119857473b4a627220c6e8f058f",
       "retiredAtMs": 1798147237229
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Mugiwara/dist/Mugiwara-1.0.0-beta.12.zip",
+      "moduleId": "mugiwara-v1",
+      "version": "1.0.0-beta.12",
+      "sha256": "062181ca82411cb801a7802ccc39997ebd547f52230160df498874b4c91390e5",
+      "retiredAtMs": 1798147696485
     }
   ]
 }
