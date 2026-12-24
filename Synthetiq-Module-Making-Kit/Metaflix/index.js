@@ -5,8 +5,10 @@
  * /api/catalog, /api/title/<type>/<id>, /api/title/tv/<id>/season/<n>) in
  * fr-FR. Posters come from the TMDB image host the site uses.
  *
- * Domain: metaflix.fr now answers HTTP 410, so the module uses metaflix.cc and
- * re-reads the official address from metaflix.live/status.json (see siteBase).
+ * Domain: metaflix.fr answered HTTP 410 and metaflix.cc is suspended at its
+ * registrar since 24 Dec 2026, so the module re-reads the official address
+ * from metaflix.live/status.json on every failure (see siteBase) and reports
+ * an explicit message when the hostname does not resolve.
  *
  * Playback: three sources, chosen like the site's own player:
  *   - zen (site label "Lecteur MetaFlix · VF"): the API hands out a zen-cdn
@@ -80,8 +82,23 @@
   function siteMp4Headers(site) { return merge(MP4_HEADERS, { 'Referer': site + '/' }); }
 
   var LIMITED_MESSAGE = 'MetaFlix : le site limite les requetes (HTTP 429). Reessayez dans une minute.';
+  /* When the hostname itself stops resolving (registrar suspension, DNS
+   * outage), the app would surface a raw English iOS error. Every network
+   * failure is translated to this explicit retry message instead. */
+  var NET_MESSAGE = 'MetaFlix : adresse du site introuvable (le domaine ne repond pas). Le site a peut-etre change d\'adresse ; reessayez dans quelques minutes.';
   var siteInfo = null;
   var lastGoneAt = 0;
+  var lastNetErrorAt = 0;
+
+  function isNetError(err) {
+    var m = String((err && err.message) || err || '');
+    return /hostname|resolve|nodename|name or service|host lookup|dns|socket|connection|network|offline|timed? ?out|unreachable|failed to connect/i.test(m);
+  }
+  function netError() {
+    var err = new Error(NET_MESSAGE);
+    err.net = true;
+    return err;
+  }
 
   /* --------------------------------------------------------------- helpers */
   function now() { return Date.now(); }
@@ -168,11 +185,19 @@
   function cacheSet(key, value, ttl) { CACHE[key] = { value: value, exp: now() + ttl }; }
 
   /* -------------------------------------------------------------- transport */
-  async function fetchJson(url, headers, timeoutMs, method, body) {
-    var res = await fetchv2(url, headers || {}, method || 'GET', body == null ? null : body, { timeoutMs: timeoutMs });
+  async function fetchJson(url, headers, timeoutMs, method, body, opts) {
+    var res;
+    try {
+      res = await fetchv2(url, headers || {}, method || 'GET', body == null ? null : body, { timeoutMs: timeoutMs });
+    } catch (err) {
+      if (isNetError(err)) { lastNetErrorAt = now(); throw netError(); }
+      throw err;
+    }
     var status = num(res && (res.status || res.statusCode));
-    if (status === 429) markLimited();
-    if (status === 410) { siteInfo = null; lastGoneAt = now(); }
+    if (!(opts && opts.quiet)) {
+      if (status === 429) markLimited();
+      if (status === 410) { siteInfo = null; lastGoneAt = now(); }
+    }
     var data = null;
     if (res && typeof res.json === 'function') {
       try { data = await res.json(); } catch (_) { data = null; }
@@ -192,11 +217,19 @@
     return { status: status, data: data, headers: (res && res.headers) || {} };
   }
 
-  async function fetchText(url, headers, timeoutMs) {
-    var res = await fetchv2(url, headers || {}, 'GET', null, { timeoutMs: timeoutMs });
+  async function fetchText(url, headers, timeoutMs, opts) {
+    var res;
+    try {
+      res = await fetchv2(url, headers || {}, 'GET', null, { timeoutMs: timeoutMs });
+    } catch (err) {
+      if (isNetError(err)) { lastNetErrorAt = now(); throw netError(); }
+      throw err;
+    }
     var status = num(res && (res.status || res.statusCode));
-    if (status === 429) markLimited();
-    if (status === 410) { siteInfo = null; lastGoneAt = now(); }
+    if (!(opts && opts.quiet)) {
+      if (status === 429) markLimited();
+      if (status === 410) { siteInfo = null; lastGoneAt = now(); }
+    }
     var text = '';
     if (res && typeof res.text === 'function') text = await res.text();
     else if (res && typeof res.body === 'string') text = res.body;
@@ -208,15 +241,18 @@
    * Any failure keeps the built-in metaflix.cc address. */
   async function siteBase(deadline) {
     if (siteInfo && siteInfo.exp > now()) return siteInfo.base;
-    var base = SITE;
+    var base = SITE, resolved = false;
     try {
       var r = await fetchJson(OFFICIAL_DIRECTORY + '/status.json', {
         'User-Agent': UA, 'Accept': 'application/json, text/plain, */*'
-      }, left(deadline, 1200));
+      }, left(deadline, 1800), 'GET', null, { quiet: true });
       var host = r && r.status === 200 && r.data ? String(r.data.current || '').trim().toLowerCase() : '';
-      if (validHost(host)) base = 'https://' + host;
+      if (validHost(host)) { base = 'https://' + host; resolved = true; }
     } catch (_) { /* keep the built-in address */ }
-    siteInfo = { base: base, exp: now() + 600000 };
+    /* A real answer is kept ten minutes; a failure only twenty seconds, so a
+     * new address is picked up quickly once the directory answers again.
+     * Directory rate limits (HTTP 429) must not lock the site itself. */
+    siteInfo = { base: base, exp: now() + (resolved ? 600000 : 20000) };
     return base;
   }
 
@@ -971,6 +1007,10 @@
     if (lastGoneAt >= startedAt) {
       return streamFail('MetaFlix : le site a ferme son adresse actuelle (HTTP 410). Reessayez dans quelques minutes.');
     }
+    if (lastNetErrorAt >= startedAt) {
+      siteInfo = null;
+      return streamFail(NET_MESSAGE);
+    }
     return streamFail('MetaFlix : les lecteurs du site n\'ont pas fourni de flux verifie pour ce titre.');
   }
 
@@ -1141,9 +1181,24 @@
     return { items: cards, page: pageNum, hasMore: more && cards.length > 0 };
   }
 
-  globalThis.searchResults = searchResults;
-  globalThis.extractDetails = extractDetails;
-  globalThis.extractEpisodes = extractEpisodes;
+  /* After a DNS/network failure the cached host is dropped so the next call
+   * asks the official directory again right away. */
+  function guard(fn) {
+    return async function () {
+      try { return await fn.apply(null, arguments); }
+      catch (e) {
+        if (!(e && e.net)) throw e;
+        /* The cached host may be stale: drop it, re-read the directory and
+         * retry the same call once with the freshly published address. */
+        siteInfo = null;
+        try { return await fn.apply(null, arguments); }
+        catch (e2) { if (e2 && e2.net) siteInfo = null; throw e2; }
+      }
+    };
+  }
+  globalThis.searchResults = guard(searchResults);
+  globalThis.extractDetails = guard(extractDetails);
+  globalThis.extractEpisodes = guard(extractEpisodes);
   globalThis.extractStreamUrl = extractStreamUrl;
   globalThis.discoveryHome = discoveryHome;
   globalThis.discoveryFeed = discoveryFeed;
