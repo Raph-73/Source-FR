@@ -5,17 +5,19 @@
  * /api/catalog, /api/title/<type>/<id>, /api/title/tv/<id>/season/<n>) in
  * fr-FR. Posters come from the TMDB image host the site uses.
  *
- * Domain: metaflix.fr answered HTTP 410 and metaflix.cc is suspended at its
- * registrar since 24 Dec 2026, so the module re-reads the official address
- * from metaflix.live/status.json on every failure (see siteBase) and reports
- * an explicit message when the hostname does not resolve.
+ * Domain: MetaFlix moved to metaflix.app (published on metaflix.live/status.json
+ * since 25 Dec 2026; metaflix.fr answered HTTP 410 and metaflix.cc was
+ * suspended at its registrar on 24 Dec 2026). The module re-reads the official
+ * address from metaflix.live/status.json on every failure (see siteBase) and
+ * reports an explicit message when the hostname does not resolve.
  *
  * Playback: three sources, chosen like the site's own player:
- *   - zen (site label "Lecteur MetaFlix · VF"): the API hands out a zen-cdn
- *     MP4. The first request only redirects when it carries the site Referer,
- *     and the proxy hop then signs the file with ?ff=. The module follows the
- *     chain with a one-byte Range and hands the player the signed URL. Its
- *     quality label comes from the title's zen_quality entry for the season.
+ *   - zen (site label "Lecteur MetaFlix · VF"): the API hands out a signed
+ *     MP4 (?ff=) on a CDN host. A hop on the site's own host needs the site
+ *     Referer to redirect; the CDN host answers 403 to any Referer, so only
+ *     the site host gets one. The module follows the chain with a one-byte
+ *     Range and hands the player the signed URL. Its quality label comes from
+ *     the title's zen_quality entry for the season.
  *   - direct (/api/v/<token>.m3u8, same label): an HLS master with French and
  *     English audio renditions. Variants and segments live on a plain CDN
  *     (finepulfe) that serves any user agent but answers 403 to a foreign
@@ -34,13 +36,13 @@
 (function () {
   'use strict';
 
-  /* MetaFlix changes domain without notice: metaflix.fr now answers HTTP 410
-   * "Ce site a été supprimé." (a 512-byte HTML page, the app log) and the site
-   * lives at metaflix.cc. metaflix.live is the official, permanent address page
-   * and its /status.json publishes the current host. The module reads that
-   * file once per session and falls back to metaflix.cc when it fails or runs
-   * late; a 410 from the site clears the cache so the next call re-reads it. */
-  var SITE = 'https://metaflix.cc';
+  /* MetaFlix changes domain without notice: metaflix.fr answered HTTP 410 and
+   * metaflix.cc was suspended, the site now lives at metaflix.app.
+   * metaflix.live is the official, permanent address page and its /status.json
+   * publishes the current host. The module reads that file once per session
+   * and falls back to metaflix.app when it fails or runs late; a 410 from the
+   * site clears the cache so the next call re-reads it. */
+  var SITE = 'https://metaflix.app';
   var OFFICIAL_DIRECTORY = 'https://metaflix.live';
   var IMG = 'https://image.tmdb.org/t/p';
   var MOVIEZ = 'https://api.moviez.ac';
@@ -59,9 +61,9 @@
     'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml',
     'Accept-Language': 'fr-FR,fr;q=0.9'
   };
-  /* The MP4 proxy hop needs the site Referer to sign the file. The module also
-   * sends it while following the chain so every hop is treated like the site's
-   * player. */
+  /* MP4 CDN hops are read without a Referer: pro1.goliath.website answers a
+   * Cloudflare 403 block to any Referer, while the site's own proxy hop needs
+   * the site Referer. MP4_HEADERS is the plain version used for CDN hosts. */
   var MP4_HEADERS = {
     'User-Agent': UA,
     'Accept': '*/*', 'Accept-Encoding': 'identity'
@@ -79,7 +81,15 @@
   var MOVIEZ_STREAM_HEADERS = { 'User-Agent': UA, 'Referer': MOVIEZ + '/' };
 
   function siteJsonHeaders(site) { return merge(JSON_HEADERS, { 'Referer': site + '/' }); }
-  function siteMp4Headers(site) { return merge(MP4_HEADERS, { 'Referer': site + '/' }); }
+  function hostOf(url) {
+    var m = String(url == null ? '' : url).match(/^https?:\/\/([^\/?#:]+)/i);
+    return m ? m[1].toLowerCase() : '';
+  }
+  /* A hop on the site's own host gets the site Referer; a foreign CDN host
+   * (pro1.goliath.website) refuses it with 403. */
+  function mp4HeadersFor(site, url) {
+    return hostOf(url) === hostOf(site) ? merge(MP4_HEADERS, { 'Referer': site + '/' }) : MP4_HEADERS;
+  }
 
   var LIMITED_MESSAGE = 'MetaFlix : le site limite les requetes (HTTP 429). Reessayez dans une minute.';
   /* When the hostname itself stops resolving (registrar suspension, DNS
@@ -237,8 +247,8 @@
   }
 
   /* Resolve the current official host from metaflix.live/status.json
-   * ({"current":"metaflix.cc","status":{...}}) and cache it for ten minutes.
-   * Any failure keeps the built-in metaflix.cc address. */
+   * ({"current":"metaflix.app","old":[...],"status":{...}}) and cache it
+   * for ten minutes. Any failure keeps the built-in metaflix.app address. */
   async function siteBase(deadline) {
     if (siteInfo && siteInfo.exp > now()) return siteInfo.base;
     var base = SITE, resolved = false;
@@ -651,14 +661,15 @@
     return fallback;
   }
 
-  /* The API names the zen-cdn file; every later hop is followed here with a
-   * one-byte Range so the file itself is never downloaded. The proxy hop takes
-   * 2-3 s on a cold title, hence the six-second budget. */
+  /* The API names the signed MP4 file (or a site proxy hop); every later hop
+   * is followed here with a one-byte Range so the file itself is never
+   * downloaded. The headers of a hop depend on its host: the site host wants
+   * the site Referer, the CDN host refuses it. The headers that actually
+   * answered are the ones given to the player. */
   async function resolveZen(src, deadline, quality, site) {
     var label = clean(quality && quality.label) || 'HD';
     var height = heightOfLabel(label);
-    var mp4Headers = siteMp4Headers(site);
-    function readerAt(url) {
+    function readerAt(url, mp4Headers) {
       /* The CDN names an MP4 in every case seen so far. If a hop ever lands on
        * a playlist, the file is still playable but its ladder is unknown, so it
        * is offered as Auto/HLS rather than mislabelled with the MP4 tier. */
@@ -672,20 +683,34 @@
           : packMp4(url, mp4Headers, label, 'dub')
       };
     }
-    var cur = src, i;
-    for (i = 0; i < 8 && now() < deadline; i++) {
-      var res;
+    async function probeHop(url, headers) {
       try {
-        res = await fetchv2(cur, merge(mp4Headers, { 'Range': 'bytes=0-1' }), 'GET', null,
+        return await fetchv2(url, merge(headers, { 'Range': 'bytes=0-1' }), 'GET', null,
           { timeoutMs: left(deadline, 3500), followRedirects: false });
       } catch (err) {
+        return { __err: err };
+      }
+    }
+    var cur = src, i;
+    for (i = 0; i < 8 && now() < deadline; i++) {
+      var mp4Headers = mp4HeadersFor(site, cur);
+      var res = await probeHop(cur, mp4Headers);
+      if (res && res.__err) {
         /* The signed file normally honours the Range; when the CDN sends the
          * whole file the sandbox aborts at its 5 MiB cap. That body can only be
          * the media file, so the signed URL is valid. A timeout is not. */
-        var msg = String((err && err.message) || '');
-        return /\.mp4\?ff=/i.test(cur) && /exceed|MiB/i.test(msg) ? readerAt(cur) : null;
+        var msg = String((res.__err && res.__err.message) || '');
+        return /\.mp4\?ff=/i.test(cur) && /exceed|MiB/i.test(msg) ? readerAt(cur, mp4Headers) : null;
       }
       var status = num(res && (res.status || res.statusCode));
+      /* A Referer that triggers a Cloudflare block is dropped and the same hop
+       * is tried once more without it. */
+      if (status === 403 && mp4Headers.Referer) {
+        mp4Headers = MP4_HEADERS;
+        res = await probeHop(cur, mp4Headers);
+        if (res && res.__err) return null;
+        status = num(res && (res.status || res.statusCode));
+      }
       var headers = (res && res.headers) || {};
       var loc = headers.location || headers.Location || '';
       if (status >= 300 && status < 400 && loc) {
@@ -693,10 +718,10 @@
         continue;
       }
       if (status !== 200 && status !== 206) return null;
-      if (/\.m3u8(?:$|[?#])/i.test(cur)) return readerAt(cur);
+      if (/\.m3u8(?:$|[?#])/i.test(cur)) return readerAt(cur, mp4Headers);
       if (!/\.mp4(?:$|[?#])/i.test(cur)) return null;
       var ct = String(headers['content-type'] || '');
-      /* The zen proxy now labels the signed MP4 as text/html even though the
+      /* The site proxy labels the signed MP4 as text/html even though the
        * response is the media file (a 206 Range returns the MP4 box bytes).
        * Reject only a body that actually starts like an HTML error page. */
       if (ct && /text\/html/i.test(ct)) {
@@ -705,7 +730,7 @@
       } else if (ct && !/video|octet-stream/i.test(ct)) {
         return null;
       }
-      return readerAt(cur);
+      return readerAt(cur, mp4Headers);
     }
     return null;
   }

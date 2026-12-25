@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1798147696485,
+  "publishedAtMs": 1798211199748,
   "bundle": {
-    "version": 52,
+    "version": 53,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-52.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-52.zip",
-    "sha256": "240d6473837eb7a9f62dbe8b5ae301969e348e195a83db41bb6fef244420e7c0",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-53.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-53.zip",
+    "sha256": "60a2a9643001512a81709fab146af5d444687c82c0eb1a3755c7525966c67ca4",
     "signature": ""
   },
   "modules": [
@@ -156,13 +156,14 @@
       "moduleIdentity": "SP-VID-9007-METAFLIX",
       "moduleIdentityNumber": 9007,
       "contentType": "video",
-      "version": "1.0.0-beta.7",
+      "version": "1.0.0-beta.8",
       "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.7.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.7.zip",
-      "sha256": "22a0b06fe85513a8de4dc2f9ebe472c92c1ddce010d59bbea5d9a9755e5899e8",
-      "publishedAtMs": 1798147237229,
+      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.8.zip",
+      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.8.zip",
+      "sha256": "aedcb43aefc6939c27bd50ec1a89e57f3db51176ebe6b336be1540477f100bb6",
+      "publishedAtMs": 1798211199748,
       "changelog": [
+        "1.0.0-beta.8: MetaFlix moved to metaflix.app. The built-in address and the module icon now use metaflix.app; metaflix.live/status.json (which now publishes metaflix.app) is still read on a failure. The site now hands out its MP4 on a CDN host (pro1.goliath.website) that answers a Cloudflare 403 block to any Referer: the site Referer is now sent only to MetaFlix's own host, and a hop that still gets 403 is retried once without it. The headers given to the player are the ones that answered. Local checks: live run on metaflix.app gives 12 home sections, Matrix and related search cards, Matrix details, 62 Breaking Bad episodes, Matrix MP4 (MetaFlix, no Referer, 206 Range) as default with the HLS server beside it, and Breaking Bad S1E1 MP4 1080p with 4 subtitles; a simulated old proxy hop that needs the Referer still redirects and yields the MP4.",
         "1.0.0-beta.7: Network failures are reported clearly and the module recovers as soon as the official address changes. metaflix.cc is suspended at its registrar since 24 December 2026 (DNS client hold) while the site itself still answers: a failed request now drops the cached host, re-reads metaflix.live/status.json (kept only twenty seconds when it fails, and its own HTTP 429 no longer locks the site) and retries once with the new address. A hostname that does not resolve now shows a French message instead of the raw iOS error. Cards, details and playback are unchanged. Local checks: simulated 429 directory plus dead DNS gives the explicit message on search and playback; recovery test picks the new host on the next call; live edge-IP test reads 12 home sections, Matrix card and MP4 (iso-media) and One Piece S1E1 HLS.",
         "1.0.0-beta.6: Cards and title pages now carry their real kind instead of the generic \"video\" label. Every discovery card, search result and title detail sends type and mediaType as movie or tv, following the kit reference example, so the app badge shows the actual content type (film or series) instead of video. Handlers and playback are unchanged. Local checks: film Matrix card type=movie, series La Cage hero card type=tv, and both details carry the same kind.",
         "1.0.0-beta.5: Playback works again after the site deleted metaflix.fr (HTTP 410, the 512-byte \"Site supprimé\" page in the app log) and moved to metaflix.cc, the address metaflix.live now publishes. The module reads the current official host from metaflix.live/status.json (cached 10 minutes, metaflix.cc as built-in fallback, cache cleared on a 410) and builds every route, Referer and stream header from it, so a later domain change does not need a rebuild. Intro markers are requested with the duration parameter the new API requires. Local checks on metaflix.cc: home 12 sections, search, details, 63 Better Call Saul episodes, feeds; Matrix and Better Call Saul return the signed goliath MP4 (iso-media signature sampled) and the direct HLS master; One Piece S1E1/E2 have no MP4 on the new site and use HLS, with its intro marker 67.57-119.4 s; the moviez partner fallback still resolves. The finepulfe HLS segment CDN answered Cloudflare 403 from this test network, and iOS player decode remains unverified.",
@@ -179,7 +180,7 @@
         "languages": [
           "dub"
         ],
-        "iconUrl": "https://metaflix.cc/apple-touch-icon.png"
+        "iconUrl": "https://metaflix.app/apple-touch-icon.png"
       },
       "signature": ""
     },
