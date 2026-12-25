@@ -246,22 +246,26 @@
     return { status: status, text: String(text == null ? '' : text) };
   }
 
-  /* Resolve the current official host from metaflix.live/status.json
-   * ({"current":"metaflix.app","old":[...],"status":{...}}) and cache it
-   * for ten minutes. Any failure keeps the built-in metaflix.app address. */
-  async function siteBase(deadline) {
-    if (siteInfo && siteInfo.exp > now()) return siteInfo.base;
+  /* The built-in address is used at once. metaflix.live/status.json is read
+   * only when a request to the site has failed, so a slow or blocked directory
+   * host can never delay or blank the home, search or playback screens. */
+  function siteBase() {
+    return siteInfo && siteInfo.exp > now() ? siteInfo.base : SITE;
+  }
+  /* Read the current official host from metaflix.live/status.json
+   * ({"current":"metaflix.app","old":[...],"status":{...}}). Any failure
+   * keeps the built-in metaflix.app address. A real answer is kept ten
+   * minutes, a failure twenty seconds; directory rate limits (HTTP 429) must
+   * not lock the site itself. */
+  async function refreshSiteBase(deadline) {
     var base = SITE, resolved = false;
     try {
       var r = await fetchJson(OFFICIAL_DIRECTORY + '/status.json', {
         'User-Agent': UA, 'Accept': 'application/json, text/plain, */*'
-      }, left(deadline, 1800), 'GET', null, { quiet: true });
+      }, left(deadline, 1200), 'GET', null, { quiet: true });
       var host = r && r.status === 200 && r.data ? String(r.data.current || '').trim().toLowerCase() : '';
       if (validHost(host)) { base = 'https://' + host; resolved = true; }
     } catch (_) { /* keep the built-in address */ }
-    /* A real answer is kept ten minutes; a failure only twenty seconds, so a
-     * new address is picked up quickly once the directory answers again.
-     * Directory rate limits (HTTP 429) must not lock the site itself. */
     siteInfo = { base: base, exp: now() + (resolved ? 600000 : 20000) };
     return base;
   }
@@ -417,10 +421,12 @@
     } else {
       var seasons = num(t.number_of_seasons), episodes = num(t.number_of_episodes);
       if (seasons) out.seasons = seasons;
-      if (episodes) out.episodes = episodes;
+      if (episodes) { out.episodes = episodes; out.episodeCount = episodes; }
       var run = Array.isArray(t.episode_run_time) && t.episode_run_time.length ? num(t.episode_run_time[0]) : 0;
       if (run) out.duration = run;
     }
+    out.isMovie = ref.type === 'movie';
+    out.languages = ['VF'];
     cacheSet(key, out, 180000);
     return out;
   }
@@ -444,9 +450,13 @@
       seen[number] = true;
       var entry = {
         number: number,
+        episodeNumber: number,
         href: 'tv-' + seriesId + '-s' + season + 'e' + number,
         title: clean(e.name) || ('Episode ' + number),
-        season: season
+        season: season,
+        /* MetaFlix publishes VF only: no VOSTFR edition exists on the site. */
+        subAvailable: false,
+        dubAvailable: true
       };
       var still = img(e.still_path, 'w300');
       if (still) entry.image = still;
@@ -479,7 +489,10 @@
     var ref = parseRef(seriesId);
     if (!ref) throw new Error('MetaFlix : identifiant invalide.');
     if (ref.type === 'movie') {
-      return [{ number: 1, href: 'movie-' + ref.id, title: 'Film', season: null }];
+      return [{
+        number: 1, episodeNumber: 1, href: 'movie-' + ref.id, title: 'Film',
+        season: null, isMovie: true, subAvailable: false, dubAvailable: true
+      }];
     }
     var key = 'episodes:' + ref.id;
     var cached = cacheGet(key);
@@ -1085,14 +1098,17 @@
 
   function sectionsFromHome(list) {
     var sections = [];
-    for (var i = 0; i < list.length && sections.length < 12; i++) {
+    /* 12 sections and 20 cards each made a 61 KB answer, close to the 64 KB
+     * a TV bridge can refuse; the working modules stay near 30 KB. Ten
+     * sections of twelve cards keep the same screen for a third of the size. */
+    for (var i = 0; i < list.length && sections.length < 10; i++) {
       var raw = list[i] || {};
       var id = String(raw.key || '');
       if (!/^[a-z0-9_-]{1,64}$/.test(id)) continue;
       var isHero = raw.layout === 'spotlight' || id === 'hero';
       var isTop = raw.layout === 'top' || id === 'trending';
       var items = cardsFrom(Array.isArray(raw.items) ? raw.items : [],
-        isHero ? 8 : (isTop ? 10 : 24),
+        isHero ? 8 : (isTop ? 10 : 12),
         isHero ? 'w780' : 'w500');
       if (!items.length) continue;
       var section = {
@@ -1113,12 +1129,12 @@
   async function catalogFallback(deadline, site) {
     var specs = [
       { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', style: 'top10', limit: 10 },
-      { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 18 },
-      { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', style: 'poster', limit: 18 }
+      { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 12 },
+      { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', style: 'poster', limit: 12 }
     ];
     var tasks = specs.map(function (spec) {
       return Promise.all(spec.kinds.map(function (kind) {
-        return catalogPage(site, kind, spec, 1, left(deadline, 2800)).catch(function () {
+        return catalogPage(site, kind, spec, 1, left(deadline, 1800)).catch(function () {
           return { items: [], totalPages: 0 };
         });
       })).then(function (pages) {
@@ -1146,27 +1162,59 @@
     return out.filter(function (section) { return !!section; });
   }
 
-  async function discoveryHome() {
-    var cached = cacheGet('home');
-    if (cached) return cached;
-    if (isLimited()) return { sections: [] };
+  async function homeFetch(site, timeoutMs) {
+    try { return await homeSections(site, timeoutMs); } catch (_) { return null; }
+  }
 
-    /* The app allows discoveryHome 8 s. Keep the whole handler below that:
-     * /api/home gets 4 s, then a short catalogue fallback. */
-    var deadline = now() + 7000;
-    var site = await siteBase(deadline);
-    var r = null;
-    try { r = await homeSections(site, left(deadline, 4000)); } catch (_) { r = null; }
-    if (r && r.status === 429) return { sections: [] };
+  /* The app allows discoveryHome 8 s, and a TV build can cut it shorter. The
+   * whole handler now fits in 5 s: the built-in address is used at once (no
+   * directory lookup on the normal path), /api/home gets 3 s, and a failed
+   * answer asks the directory and then falls back to the catalogue. */
+  async function discoveryHomeOnce() {
+    var deadline = now() + 5000;
+    var site = siteBase();
+    var r = await homeFetch(site, left(deadline, 3000));
+    var list = homeList(r);
+    if (!list && (deadline - now()) > 900) {
+      var alt = await refreshSiteBase(Math.min(deadline, now() + 1200));
+      if (alt && alt !== site && (deadline - now()) > 700) {
+        site = alt;
+        r = await homeFetch(site, left(deadline, 2200));
+        list = homeList(r);
+      }
+    }
 
-    var sections = sectionsFromHome(homeList(r) || []);
-    if (!sections.length) {
+    var sections = sectionsFromHome(list || []);
+    if (!sections.length && (deadline - now()) > 700) {
       var fallback = [];
       try { fallback = await catalogFallback(deadline, site); } catch (_) { fallback = []; }
       if (fallback.length) sections = fallback;
     }
-    if (sections.length) cacheSet('home', { sections: sections }, 300000);
     return { sections: sections };
+  }
+
+  /* A second home call while the first is still running (TV focus refresh,
+   * fast Retry presses) shares the same request instead of hitting the site
+   * twice. The last good home is kept and served if the site later fails. */
+  var homePending = null;
+  var lastHome = null;
+  function discoveryHome() {
+    var cached = cacheGet('home');
+    if (cached) return Promise.resolve(cached);
+    if (homePending) return homePending;
+    homePending = discoveryHomeOnce().then(function (res) {
+      homePending = null;
+      if (res && res.sections && res.sections.length) {
+        lastHome = res;
+        cacheSet('home', res, 300000);
+        return res;
+      }
+      return lastHome || res || { sections: [] };
+    }, function () {
+      homePending = null;
+      return lastHome || { sections: [] };
+    });
+    return homePending;
   }
 
   async function catalogPage(site, kind, feed, page, timeoutMs) {
@@ -1213,9 +1261,10 @@
       try { return await fn.apply(null, arguments); }
       catch (e) {
         if (!(e && e.net)) throw e;
-        /* The cached host may be stale: drop it, re-read the directory and
+        /* The built-in host may be stale: drop it, re-read the directory and
          * retry the same call once with the freshly published address. */
         siteInfo = null;
+        try { await refreshSiteBase(now() + 1500); } catch (_) { /* keep built-in */ }
         try { return await fn.apply(null, arguments); }
         catch (e2) { if (e2 && e2.net) siteInfo = null; throw e2; }
       }
