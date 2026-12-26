@@ -3,8 +3,8 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "bundleVersion": 54,
-  "bundleFile": "bundles/Ney-Source-Bundle-54.zip",
+  "bundleVersion": 55,
+  "bundleFile": "bundles/Ney-Source-Bundle-55.zip",
   "minAppVersion": "8.0.0",
   "modules": [
     {
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "file": "Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.9.zip",
+      "file": "Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.10.zip",
       "presentation": {
         "category": "Films & Series",
         "purpose": "Catalogue francophone (VF)",
@@ -113,6 +113,7 @@
         "iconUrl": "https://metaflix.app/apple-touch-icon.png"
       },
       "changelog": [
+        "1.0.0-beta.10: Another fix for the empty home on Apple TV (warning panel with Retry) while search and playback work. The home now uses the same shape as the two modules that already load on Apple TV (Franime, Mugiwara): only the hero and poster styles (no top10 row), 6 sections, 6 hero cards with a short synopsis and 10 cards per row, about 17 KB instead of 32 KB. Every fetch also passes maxBytesHint (256 KB for JSON, 1 MB for text), which the app runtime uses as its response-size cap. The beta.9 safeguards stay: built-in metaflix.app address used at once, 5 s budget, shared in-flight home request, last good home kept, and the catalogue fallback (now 10/8/8 poster cards) when /api/home fails or is empty. Local checks: live home 6 sections in 0.3 s with 17.5 KB, hero cards carry a synopsis, home forced to fail still returns the 3 poster fallback rows, dead directory adds no delay, card metadata and search are unchanged. Apple TV confirmation still requires a device test.",
         "1.0.0-beta.9: Fixes the empty home on Apple TV (warning panel with Retry) while search and playback already worked. The home no longer waits on metaflix.live/status.json before asking the site: the built-in metaflix.app address is used at once and the directory is read only after a failure. The whole discoveryHome handler now fits in 5 s (home request 3 s, optional directory check 1.2 s, catalogue fallback 1.8 s) instead of up to 9 s, a second home call shares the running request, and the last good home is kept if the site fails. The home payload is trimmed to 10 sections and 12 cards per row (hero 8, top 10), about 35 KB instead of 61 KB, close to the size of the modules that already load on Apple TV. Episodes and films now declare their language flags (dubAvailable=true, subAvailable=false) and details carry languages ['VF'], episodeCount and isMovie; MetaFlix publishes VF only, the site has no VOSTFR edition. Local checks: live home 10 sections under 5 s with a smaller payload, home forced to fail still falls back to the catalogue, a dead directory no longer delays home, episodes flags and Matrix/Breaking Bad metadata are correct, and stream resolution is unchanged.",
         "1.0.0-beta.8: MetaFlix moved to metaflix.app. The built-in address and the module icon now use metaflix.app; metaflix.live/status.json (which now publishes metaflix.app) is still read on a failure. The site now hands out its MP4 on a CDN host (pro1.goliath.website) that answers a Cloudflare 403 block to any Referer: the site Referer is now sent only to MetaFlix's own host, and a hop that still gets 403 is retried once without it. The headers given to the player are the ones that answered. Local checks: live run on metaflix.app gives 12 home sections, Matrix and related search cards, Matrix details, 62 Breaking Bad episodes, Matrix MP4 (MetaFlix, no Referer, 206 Range) as default with the HLS server beside it, and Breaking Bad S1E1 MP4 1080p with 4 subtitles; a simulated old proxy hop that needs the Referer still redirects and yields the MP4.",
         "1.0.0-beta.7: Network failures are reported clearly and the module recovers as soon as the official address changes. metaflix.cc is suspended at its registrar since 24 December 2026 (DNS client hold) while the site itself still answers: a failed request now drops the cached host, re-reads metaflix.live/status.json (kept only twenty seconds when it fails, and its own HTTP 429 no longer locks the site) and retries once with the new address. A hostname that does not resolve now shows a French message instead of the raw iOS error. Cards, details and playback are unchanged. Local checks: simulated 429 directory plus dead DNS gives the explicit message on search and playback; recovery test picks the new host on the next call; live edge-IP test reads 12 home sections, Matrix card and MP4 (iso-media) and One Piece S1E1 HLS.",
@@ -587,6 +588,13 @@
       "version": "1.0.0-beta.8",
       "sha256": "aedcb43aefc6939c27bd50ec1a89e57f3db51176ebe6b336be1540477f100bb6",
       "retiredAtMs": 1798234026042
+    },
+    {
+      "file": "Synthetiq-Module-Making-Kit/Metaflix/dist/MetaFlix-1.0.0-beta.9.zip",
+      "moduleId": "metaflix-v1",
+      "version": "1.0.0-beta.9",
+      "sha256": "34fd4ebd981dbd08ce7c952362617c37542a6fcf31ad1d6b35bf1bed83a98bda",
+      "retiredAtMs": 1798280594637
     }
   ]
 }

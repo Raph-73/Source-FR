@@ -198,7 +198,10 @@
   async function fetchJson(url, headers, timeoutMs, method, body, opts) {
     var res;
     try {
-      res = await fetchv2(url, headers || {}, method || 'GET', body == null ? null : body, { timeoutMs: timeoutMs });
+      res = await fetchv2(url, headers || {}, method || 'GET', body == null ? null : body, {
+        timeoutMs: timeoutMs,
+        maxBytesHint: (opts && opts.maxBytes) || 262144
+      });
     } catch (err) {
       if (isNetError(err)) { lastNetErrorAt = now(); throw netError(); }
       throw err;
@@ -230,7 +233,10 @@
   async function fetchText(url, headers, timeoutMs, opts) {
     var res;
     try {
-      res = await fetchv2(url, headers || {}, 'GET', null, { timeoutMs: timeoutMs });
+      res = await fetchv2(url, headers || {}, 'GET', null, {
+        timeoutMs: timeoutMs,
+        maxBytesHint: 1048576
+      });
     } catch (err) {
       if (isNetError(err)) { lastNetErrorAt = now(); throw netError(); }
       throw err;
@@ -311,7 +317,7 @@
   }
 
   /* ------------------------------------------------------------------ cards */
-  function cardOf(item, size) {
+  function cardOf(item, size, withDescription) {
     if (!item) return null;
     var kind = item.type === 'tv' ? 'tv' : 'movie';
     var id = String(item.id || '');
@@ -328,13 +334,20 @@
     if (year) card.year = year;
     var rating = num(item.vote_average);
     if (rating > 0) card.rating = Math.round(rating * 10) / 10;
+    /* The modules that load on Apple TV give their hero cards a synopsis;
+     * the home rows stay light and leave it out. */
+    if (withDescription) {
+      var desc = clean(item.overview || '');
+      if (desc.length > 280) desc = desc.slice(0, 277).replace(/\s+\S*$/, '') + '...';
+      if (desc) card.description = desc;
+    }
     return card;
   }
 
-  function cardsFrom(items, limit, size) {
+  function cardsFrom(items, limit, size, withDescription) {
     var out = [], seen = {}, i;
     for (i = 0; i < items.length && out.length < limit; i++) {
-      var card = cardOf(items[i], size);
+      var card = cardOf(items[i], size, withDescription);
       if (!card) continue;
       if (seen[card.href]) continue;
       seen[card.href] = true;
@@ -1098,23 +1111,24 @@
 
   function sectionsFromHome(list) {
     var sections = [];
-    /* 12 sections and 20 cards each made a 61 KB answer, close to the 64 KB
-     * a TV bridge can refuse; the working modules stay near 30 KB. Ten
-     * sections of twelve cards keep the same screen for a third of the size. */
-    for (var i = 0; i < list.length && sections.length < 10; i++) {
+    /* The two modules whose home loads on Apple TV use only the hero and
+     * poster styles, with a short hero and about 20-30 KB of cards in all.
+     * This home sticks to that shape: no top10 or landscape row, six sections,
+     * six hero cards and ten cards per row (about 16 KB instead of 61 KB). */
+    for (var i = 0; i < list.length && sections.length < 6; i++) {
       var raw = list[i] || {};
       var id = String(raw.key || '');
       if (!/^[a-z0-9_-]{1,64}$/.test(id)) continue;
       var isHero = raw.layout === 'spotlight' || id === 'hero';
-      var isTop = raw.layout === 'top' || id === 'trending';
       var items = cardsFrom(Array.isArray(raw.items) ? raw.items : [],
-        isHero ? 8 : (isTop ? 10 : 12),
-        isHero ? 'w780' : 'w500');
+        isHero ? 6 : 10,
+        isHero ? 'w780' : 'w500',
+        isHero);
       if (!items.length) continue;
       var section = {
         id: id,
         title: clean(raw.title) || id,
-        style: isHero ? 'hero' : (isTop ? 'top10' : 'poster'),
+        style: isHero ? 'hero' : 'poster',
         items: items
       };
       if (FEEDS[id]) section.viewAll = { mode: 'feed', feedId: id };
@@ -1128,9 +1142,9 @@
    * discovery budget; a partial answer is still better than a blank home. */
   async function catalogFallback(deadline, site) {
     var specs = [
-      { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', style: 'top10', limit: 10 },
-      { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 12 },
-      { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', style: 'poster', limit: 12 }
+      { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', style: 'poster', limit: 10 },
+      { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 8 },
+      { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', style: 'poster', limit: 8 }
     ];
     var tasks = specs.map(function (spec) {
       return Promise.all(spec.kinds.map(function (kind) {
