@@ -1,8 +1,8 @@
 /* ============================================================================
  * METAFLIX — Synthetiq Player (contract v4)
  * ----------------------------------------------------------------------------
- * Catalogue: MetaFlix's public JSON API (/api/home, /api/search,
- * /api/catalog, /api/title/<type>/<id>, /api/title/tv/<id>/season/<n>) in
+ * Catalogue: MetaFlix's public JSON API (/api/catalog, /api/search,
+ * /api/title/<type>/<id>, /api/title/tv/<id>/season/<n>) in
  * fr-FR. Posters come from the TMDB image host the site uses.
  *
  * Domain: MetaFlix moved to metaflix.app (published on metaflix.live/status.json
@@ -1079,130 +1079,69 @@
     'thriller-movie': { kinds: ['movie'], sort: 'popular', genre: 'thriller' }
   };
 
-  function homeSections(site, timeoutMs) {
-    return fetchJson(site + '/api/home', siteJsonHeaders(site), timeoutMs || 6500);
-  }
+  /* The home never reads /api/home: that route is one 62 KB JSON array, while
+   * every other route the module calls is a JSON object under 10 KB. An Apple
+   * TV app build caps responses below the /api/home size and ignores the
+   * maxBytesHint option, so /api/home fails there while search and playback
+   * work. The home is built only from /api/catalog pages (3.8 KB each, JSON
+   * object) as four poster rows: ten cards for Tendances and Nouveautes, eight
+   * for Films populaires and Series populaires, about 10 KB in all. */
+  var HOME_SPECS = [
+    { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', limit: 10 },
+    { id: 'recent', title: 'Nouveautes', kinds: ['tv', 'movie'], sort: 'recent', limit: 10 },
+    { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', limit: 8 },
+    { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', limit: 8 }
+  ];
 
-  /* /api/home is an array, but a runtime may hand back the same body as JSON
-   * text, under {sections}, {data} or {items}, or keyed by section id. Accept
-   * all of those so a transport difference cannot blank the home screen. */
-  function homeList(r) {
-    if (!r || r.status !== 200) return null;
-    var data = parseJsonText(r.data);
-    if (Array.isArray(data)) return data;
-    if (data && typeof data === 'object') {
-      if (Array.isArray(data.sections)) return data.sections;
-      if (Array.isArray(data.data)) return data.data;
-      if (Array.isArray(data.results)) return data.results;
-      if (Array.isArray(data.items)) {
-        return [{ key: 'home', title: 'A la une', layout: 'poster', items: data.items }];
+  function homeSectionOf(spec, pages) {
+    var merged = [], cursor = 0, p;
+    while (merged.length < spec.limit) {
+      var added = false;
+      for (p = 0; p < pages.length && merged.length < spec.limit; p++) {
+        if (cursor < pages[p].items.length) { merged.push(pages[p].items[cursor]); added = true; }
       }
-      var out = [], keys = Object.keys(data), i;
-      for (i = 0; i < keys.length; i++) {
-        var section = data[keys[i]];
-        if (!section || typeof section !== 'object' || !Array.isArray(section.items)) continue;
-        if (!section.key) section.key = keys[i];
-        out.push(section);
-      }
-      if (out.length) return out;
+      if (!added) break;
+      cursor++;
     }
-    return null;
+    var items = cardsFrom(merged, spec.limit, 'w500');
+    if (!items.length) return null;
+    return {
+      id: spec.id,
+      title: spec.title,
+      style: 'poster',
+      items: items,
+      viewAll: { mode: 'feed', feedId: spec.id }
+    };
   }
 
-  function sectionsFromHome(list) {
-    var sections = [];
-    /* The two modules whose home loads on Apple TV use only the hero and
-     * poster styles, with a short hero and about 20-30 KB of cards in all.
-     * This home sticks to that shape: no top10 or landscape row, six sections,
-     * six hero cards and ten cards per row (about 16 KB instead of 61 KB). */
-    for (var i = 0; i < list.length && sections.length < 6; i++) {
-      var raw = list[i] || {};
-      var id = String(raw.key || '');
-      if (!/^[a-z0-9_-]{1,64}$/.test(id)) continue;
-      var isHero = raw.layout === 'spotlight' || id === 'hero';
-      var items = cardsFrom(Array.isArray(raw.items) ? raw.items : [],
-        isHero ? 6 : 10,
-        isHero ? 'w780' : 'w500',
-        isHero);
-      if (!items.length) continue;
-      var section = {
-        id: id,
-        title: clean(raw.title) || id,
-        style: isHero ? 'hero' : 'poster',
-        items: items
-      };
-      if (FEEDS[id]) section.viewAll = { mode: 'feed', feedId: id };
-      sections.push(section);
-    }
-    return sections;
-  }
-
-  /* If /api/home is slow or answers an unusable shape, build three sections
-   * from the public catalogue route. Four requests run together inside the
-   * discovery budget; a partial answer is still better than a blank home. */
   async function catalogFallback(deadline, site) {
-    var specs = [
-      { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', style: 'poster', limit: 10 },
-      { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', style: 'poster', limit: 8 },
-      { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', style: 'poster', limit: 8 }
-    ];
-    var tasks = specs.map(function (spec) {
-      return Promise.all(spec.kinds.map(function (kind) {
-        return catalogPage(site, kind, spec, 1, left(deadline, 1800)).catch(function () {
+    /* Two rows are built at a time so the catalogue route never sees a burst. */
+    var out = await mapLimit(HOME_SPECS, 2, async function (spec) {
+      var pages = await Promise.all(spec.kinds.map(function (kind) {
+        return catalogPage(site, kind, spec, 1, left(deadline, 3000)).catch(function () {
           return { items: [], totalPages: 0 };
         });
-      })).then(function (pages) {
-        var merged = [], cursor = 0, p;
-        while (merged.length < spec.limit) {
-          var added = false;
-          for (p = 0; p < pages.length && merged.length < spec.limit; p++) {
-            if (cursor < pages[p].items.length) { merged.push(pages[p].items[cursor]); added = true; }
-          }
-          if (!added) break;
-          cursor++;
-        }
-        var items = cardsFrom(merged, spec.limit, 'w500');
-        if (!items.length) return null;
-        return {
-          id: spec.id,
-          title: spec.title,
-          style: spec.style,
-          items: items,
-          viewAll: { mode: 'feed', feedId: spec.id }
-        };
-      });
+      }));
+      return homeSectionOf(spec, pages);
     });
-    var out = await Promise.all(tasks);
     return out.filter(function (section) { return !!section; });
   }
 
-  async function homeFetch(site, timeoutMs) {
-    try { return await homeSections(site, timeoutMs); } catch (_) { return null; }
-  }
-
   /* The app allows discoveryHome 8 s, and a TV build can cut it shorter. The
-   * whole handler now fits in 5 s: the built-in address is used at once (no
-   * directory lookup on the normal path), /api/home gets 3 s, and a failed
-   * answer asks the directory and then falls back to the catalogue. */
+   * whole handler fits in 6 s: the built-in address is used at once (no
+   * directory lookup on the normal path) and the catalogue rows are read
+   * directly. When nothing arrives, the official directory is asked once and
+   * the catalogue is retried on a newly published host. */
   async function discoveryHomeOnce() {
-    var deadline = now() + 5000;
+    var deadline = now() + 6000;
     var site = siteBase();
-    var r = await homeFetch(site, left(deadline, 3000));
-    var list = homeList(r);
-    if (!list && (deadline - now()) > 900) {
+    var sections = [];
+    try { sections = await catalogFallback(deadline, site); } catch (_) { sections = []; }
+    if (!sections.length && (deadline - now()) > 900) {
       var alt = await refreshSiteBase(Math.min(deadline, now() + 1200));
       if (alt && alt !== site && (deadline - now()) > 700) {
-        site = alt;
-        r = await homeFetch(site, left(deadline, 2200));
-        list = homeList(r);
+        try { sections = await catalogFallback(deadline, alt); } catch (_) { sections = []; }
       }
-    }
-
-    var sections = sectionsFromHome(list || []);
-    if (!sections.length && (deadline - now()) > 700) {
-      var fallback = [];
-      try { fallback = await catalogFallback(deadline, site); } catch (_) { fallback = []; }
-      if (fallback.length) sections = fallback;
     }
     return { sections: sections };
   }
