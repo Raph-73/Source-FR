@@ -683,11 +683,15 @@
     return direct == null ? '' : String(direct);
   }
 
+  function hostOf(url) {
+    return String(url || '').replace(/^https?:\/\//i, '').split(/[\/?#]/)[0].toLowerCase();
+  }
+
   function hostRank(url) {
-    var host = String(url || '').replace(/^https?:\/\//i, '').split('/')[0].toLowerCase();
+    var host = hostOf(url);
     if (/^(?:[a-z0-9-]+\.)?(?:ansembed|voembed)\./.test(host)) return 0;
-    if (/uqload|yourupload|youpload|voe\.sx|streamtape|megankid/.test(host)) return 3;
-    return 1;
+    if (/^(?:[a-z0-9-]+\.)?uqload\./.test(host)) return 1;
+    return 2;
   }
 
   function laneTag(lang) {
@@ -939,6 +943,24 @@
     return Array.isArray(rows) ? embedAt(rows, episode) : [];
   }
 
+  /* Playback headers. The ansembed/voembed (Vidmoly) and uqload HLS hosts
+   * answer any client when no Referer is sent, and uqload serves a decoy
+   * 720p playlist when the Referer names another site. Headered HLS is also
+   * what the app relays through its local HLS proxy, which an AirPlay
+   * receiver cannot reach. So every resolved stream is checked without
+   * headers first and returned with none when that works; the fetch headers
+   * are kept only when the CDN really refuses a bare request. */
+  var PLAIN_EMBED_HEADERS = {
+    'User-Agent': UA,
+    'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8'
+  };
+  var PLAIN_STREAM_HEADERS = { 'User-Agent': UA, 'Accept': '*/*' };
+  var RANGE_HEADERS = { 'Range': 'bytes=0-1023' };
+
+  function stripBom(text) {
+    return String(text == null ? '' : text).replace(/^\uFEFF/, '').replace(/^\s+/, '');
+  }
+
   function masterFromHtml(html, base) {
     var text = String(html == null ? '' : html)
       .replace(/\\u0026/gi, '&')
@@ -954,12 +976,51 @@
     return m ? resolveUrl(base, m[0]) : '';
   }
 
-  function packLane(tag, masterUrl, playlist) {
-    var lines = String(playlist || '').replace(/^\uFEFF/, '').split(/\r?\n/);
-    var variants = [], seen = {}, i;
+  /* uqload packs its jwplayer setup with the Dean Edwards packer. The payload
+   * holds the only stream URL, so it is unpacked here as text: the packer is
+   * a numbered word-table substitution and needs no script execution. */
+  function unpackPacker(html) {
+    var block = String(html == null ? '' : html);
+    var at = block.indexOf('eval(function(p,a,c,k,e,d)');
+    if (at < 0) return '';
+    var end = block.indexOf('</script>', at);
+    if (end > at) block = block.slice(at, end);
+    var m = block.match(/\}\('((?:\\.|[^'\\])*)',(\d+),(\d+),'((?:\\.|[^'\\])*)'\.split\('\|'\)\)/);
+    if (!m) return '';
+    var p = m[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\');
+    var base = Number(m[2]), count = Number(m[3]), words = m[4].split('|');
+    if (!(base >= 2 && base <= 62) || !(count > 0 && count < 20000)) return '';
+    for (var i = count - 1; i >= 0; i--) {
+      if (words[i]) p = p.replace(new RegExp('\\b' + i.toString(base) + '\\b', 'g'), words[i]);
+    }
+    return p;
+  }
+
+  function m3u8In(text, base) {
+    var cleanText = String(text == null ? '' : text).replace(/\\\//g, '/');
+    var m = cleanText.match(/file\s*:\s*["']([^"']+\.m3u8[^"']*)["']/i)
+      || cleanText.match(/https?:\/\/[^\s'"\\<>]+\.m3u8[^\s'"\\<>]*/i);
+    if (!m) return '';
+    return resolveUrl(base, m[1] || m[0]);
+  }
+
+  function masterForEmbed(embedUrl, html) {
+    var host = hostOf(embedUrl);
+    if (/uqload\./.test(host)) {
+      var packed = unpackPacker(html);
+      return m3u8In(packed, embedUrl) || masterFromHtml(html, embedUrl);
+    }
+    var direct = masterFromHtml(html, embedUrl);
+    if (direct) return direct;
+    return m3u8In(unpackPacker(html), embedUrl);
+  }
+
+  function parseVariants(masterUrl, playlist) {
+    var lines = String(playlist || '').split(/\r?\n/), variants = [], seen = {}, i;
     for (i = 0; i < lines.length; i++) {
       if (!/^#EXT-X-STREAM-INF:/i.test(lines[i])) continue;
       var res = String(lines[i]).match(/RESOLUTION=(\d+)x(\d+)/i);
+      var bwm = String(lines[i]).match(/BANDWIDTH=(\d+)/i);
       var uri = '';
       for (var j = i + 1; j < lines.length; j++) {
         var line = lines[j].replace(/^\s+|\s+$/g, '');
@@ -970,56 +1031,187 @@
       var url = resolveUrl(masterUrl, uri);
       if (seen[url]) continue;
       seen[url] = true;
-      variants.push({ url: url, height: res ? Number(res[2]) : 0 });
+      variants.push({ url: url, height: res ? Number(res[2]) : 0, bandwidth: bwm ? Number(bwm[1]) : 0 });
     }
-    variants.sort(function (a, b) { return b.height - a.height; });
+    variants.sort(function (a, b) { return (b.height - a.height) || (b.bandwidth - a.bandwidth); });
+    return variants;
+  }
 
+  function firstSegmentUrl(playlist, baseUrl) {
+    var lines = String(playlist || '').split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/^\s+|\s+$/g, '');
+      if (!line || line.charAt(0) === '#') continue;
+      return resolveUrl(baseUrl, line);
+    }
+    return '';
+  }
+
+  /* A real first segment is an MPEG-TS sync byte 'G' or an ISO-BMFF box, with
+   * a media content type. The uqload decoy playlist answers a .m3u8 document
+   * to a segment request, which this rejects. */
+  async function segmentIsVideo(segUrl, headers, deadline) {
+    var res = await fetchText(segUrl, merge(headers || {}, RANGE_HEADERS), left(deadline, 5000));
+    if (res.status !== 200 && res.status !== 206) return false;
+    var ct = headerOf(res.headers, 'content-type').toLowerCase();
+    if (ct.indexOf('mpegurl') !== -1 || ct.indexOf('text/html') !== -1 || ct.indexOf('json') !== -1) return false;
+    var head = String(res.text == null ? '' : res.text).slice(0, 16);
+    if (head.charAt(0) === 'G') return true;
+    var box = head.slice(4, 8);
+    return box === 'ftyp' || box === 'styp' || box === 'moof' || box === 'sidx';
+  }
+
+  async function verifyStream(masterUrl, playlist, variants, headers, deadline) {
+    if (variants && variants.length) {
+      var variant = await fetchText(variants[0].url, headers, left(deadline, 6000));
+      if (variant.status !== 200) return false;
+      var media = stripBom(variant.text);
+      if (media.indexOf('#EXTM3U') !== 0) return false;
+      var seg = firstSegmentUrl(media, variants[0].url);
+      return seg ? segmentIsVideo(seg, headers, deadline) : false;
+    }
+    if (String(playlist || '').indexOf('#EXTINF') === -1) return false;
+    var directSeg = firstSegmentUrl(playlist, masterUrl);
+    return directSeg ? segmentIsVideo(directSeg, headers, deadline) : false;
+  }
+
+  function hostLabelOf(host) {
+    if (/ansembed/.test(host)) return 'Ansembed';
+    if (/voembed/.test(host)) return 'Voembed';
+    if (/uqload/.test(host)) return 'Uqload';
+    return 'Direct';
+  }
+
+  function packLane(tag, masterUrl, variants, headers, hostLabel) {
     var name = laneName(tag);
-    var streams = [], qualities = [];
+    var suffix = hostLabel ? (hostLabel + ' ' + name) : name;
+    var streams = [], qualities = [], i;
+    var autoLabel = tag + ' Auto (' + suffix + ')';
     if (!variants.length) {
-      var autoLabel = tag + ' Auto (' + name + ')';
       streams.push(autoLabel, masterUrl);
-      qualities.push({ label: autoLabel, url: masterUrl, headers: STREAM_HEADERS });
+      qualities.push({ label: autoLabel, url: masterUrl, headers: headers });
+      var autoQuality = 'Mugiwara \u00b7 Auto (' + suffix + ')';
       return {
-        lang: tag, url: masterUrl,
-        quality: 'Mugiwara \u00b7 Auto (' + name + ')',
-        defaultQuality: 'Mugiwara \u00b7 Auto (' + name + ')',
+        lang: tag, url: masterUrl, headers: headers, quality: autoQuality, defaultQuality: autoQuality,
         streams: streams, qualities: qualities,
-        server: { name: 'Mugiwara ' + name, label: 'Auto', url: masterUrl, headers: STREAM_HEADERS, streamType: 'hls', lang: tag }
+        server: {
+          name: 'Mugiwara ' + suffix, label: 'Auto', url: masterUrl, headers: headers,
+          streamType: 'hls', lang: tag, subtitles: [], qualities: qualities.slice()
+        }
       };
     }
 
     var best = variants[0];
     for (i = 0; i < variants.length; i++) {
       var q = variants[i].height ? (variants[i].height + 'p') : 'Auto';
-      var label = tag + ' ' + q + ' (' + name + ')';
+      var label = tag + ' ' + q + ' (' + suffix + ')';
       streams.push(label, variants[i].url);
-      qualities.push({ label: label, height: variants[i].height || undefined, url: variants[i].url, headers: STREAM_HEADERS });
+      qualities.push({ label: label, height: variants[i].height || undefined, url: variants[i].url, headers: headers });
     }
-    var quality = 'Mugiwara \u00b7 ' + (best.height ? (best.height + 'p') : 'Auto') + ' (' + name + ')';
+    qualities.push({ label: autoLabel, url: masterUrl, headers: headers });
+    var quality = 'Mugiwara \u00b7 ' + (best.height ? (best.height + 'p') : 'Auto') + ' (' + suffix + ')';
     return {
-      lang: tag, url: best.url, quality: quality, defaultQuality: quality,
+      lang: tag, url: best.url, headers: headers, quality: quality, defaultQuality: quality,
       streams: streams, qualities: qualities,
       server: {
-        name: 'Mugiwara ' + name, label: best.height ? (best.height + 'p') : 'Auto',
-        url: best.url, headers: STREAM_HEADERS, streamType: 'hls', lang: tag
+        name: 'Mugiwara ' + suffix, label: best.height ? (best.height + 'p') : 'Auto',
+        url: best.url, headers: headers, streamType: 'hls', lang: tag,
+        subtitles: [], qualities: qualities.slice()
       }
     };
   }
 
-  function firstOk(promises) {
+  async function resolveProvider(embedUrl, tag, deadline) {
+    try {
+      var host = hostOf(embedUrl);
+      var uq = /uqload\./.test(host);
+      var embed = await fetchText(embedUrl, uq ? PLAIN_EMBED_HEADERS : HTML_HEADERS, left(deadline, 7000));
+      if (embed.status !== 200) return null;
+      var masterUrl = masterForEmbed(embedUrl, embed.text);
+      if (!masterUrl) return null;
+      var fetchHeaders = uq ? PLAIN_STREAM_HEADERS : STREAM_HEADERS;
+      var master = await fetchText(masterUrl, fetchHeaders, left(deadline, 8000));
+      if (master.status !== 200) return null;
+      var masterText = stripBom(master.text);
+      if (masterText.indexOf('#EXTM3U') !== 0) return null;
+      var variants = parseVariants(masterUrl, masterText);
+      var headers = null;
+      if (await verifyStream(masterUrl, masterText, variants, {}, left(deadline, 8000))) headers = {};
+      else if (await verifyStream(masterUrl, masterText, variants, fetchHeaders, left(deadline, 8000))) headers = fetchHeaders;
+      if (!headers) return null;
+      return {
+        host: hostLabelOf(host), masterUrl: masterUrl, playlist: masterText,
+        variants: variants, headers: headers
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /* Waits for every probe, but once one host answers, the others only get a
+   * short grace window to join as verified backups. */
+  function collectProviders(promises, graceMs) {
     return new Promise(function (resolve) {
-      var pending = promises.length;
-      if (!pending) return resolve(null);
+      var pending = promises.length, results = new Array(promises.length), done = false, timer = null;
+      var canTime = typeof setTimeout === 'function' && typeof clearTimeout === 'function';
+      if (!pending) return resolve([]);
+      function finish() {
+        if (done) return;
+        done = true;
+        if (timer && canTime) clearTimeout(timer);
+        var out = [];
+        for (var i = 0; i < results.length; i++) if (results[i]) out.push(results[i]);
+        resolve(out);
+      }
       for (var i = 0; i < promises.length; i++) {
-        Promise.resolve(promises[i]).then(function (value) {
-          if (value) resolve(value);
-          else if (--pending === 0) resolve(null);
-        }, function () {
-          if (--pending === 0) resolve(null);
-        });
+        (function (idx) {
+          Promise.resolve(promises[idx]).then(function (value) {
+            if (done) return;
+            results[idx] = value || null;
+            if (value && !timer && canTime) timer = setTimeout(finish, graceMs);
+            if (--pending === 0) finish();
+          }, function () {
+            if (done) return;
+            if (--pending === 0) finish();
+          });
+        })(i);
       }
     });
+  }
+
+  function composeStream(tag, providers) {
+    var lanes = [], seenLabels = {}, i, j;
+    for (i = 0; i < providers.length; i++) {
+      var p = providers[i];
+      var lane = packLane(tag, p.masterUrl, p.variants, p.headers, i === 0 ? '' : p.host);
+      lanes.push(lane);
+    }
+    var primary = lanes[0];
+    var qualities = primary.qualities.slice();
+    for (j = 0; j < qualities.length; j++) seenLabels[qualities[j].label] = true;
+    for (i = 1; i < lanes.length; i++) {
+      var extra = lanes[i].qualities;
+      for (j = 0; j < extra.length; j++) {
+        var entry = { label: extra[j].label, url: extra[j].url, headers: extra[j].headers };
+        if (extra[j].height) entry.height = extra[j].height;
+        if (seenLabels[entry.label]) continue;
+        seenLabels[entry.label] = true;
+        qualities.push(entry);
+      }
+    }
+    return {
+      url: primary.url,
+      headers: primary.headers,
+      streamType: 'hls',
+      quality: primary.quality,
+      defaultQuality: primary.defaultQuality,
+      streams: primary.streams,
+      qualities: qualities,
+      servers: lanes.map(function (lane) { return lane.server; }),
+      subtitles: [],
+      lang: primary.lang,
+      provider: 'Mugiwara'
+    };
   }
 
   function filmIndexOf(names, ref) {
@@ -1048,54 +1240,48 @@
     var keys = languageKeysIn(films.lang, tag);
     if (!keys.length) return streamFail('Mugiwara : ce film n\'a pas de ' + name + '.', tag);
 
-    var primary = await firstOk(keys.map(function (key) {
-      return probeEmbeds(embedAt(films.lang[key], index + 1), tag, deadline).catch(function () { return null; });
-    }));
-    if (!primary) return streamFail('Mugiwara : aucun lecteur ' + name + ' n\'a fourni de flux pour ce film.', tag);
-
-    return {
-      url: primary.url,
-      headers: STREAM_HEADERS,
-      streamType: 'hls',
-      quality: primary.quality,
-      defaultQuality: primary.defaultQuality,
-      streams: primary.streams,
-      qualities: primary.qualities,
-      servers: [primary.server],
-      subtitles: [],
-      lang: primary.lang,
-      provider: 'Mugiwara'
-    };
+    var providers = [];
+    for (var ki = 0; ki < keys.length && !providers.length; ki++) {
+      providers = await probeEmbeds(embedAt(films.lang[keys[ki]], index + 1), tag, deadline).catch(function () { return []; });
+    }
+    if (!providers.length) return streamFail('Mugiwara : aucun lecteur ' + name + ' n\'a fourni de flux pour ce film.', tag);
+    return composeStream(tag, providers);
   }
 
-  async function resolveLane(season, key, tag, episode, deadline) {
-    var urls = embedCandidates(season, key, episode);
-    if (!urls.length) return null;
-    return probeEmbeds(urls, tag, deadline);
+  async function laneProviders(season, keys, tag, episode, deadline) {
+    for (var i = 0; i < (keys || []).length; i++) {
+      if (now() > deadline) return [];
+      var urls = embedCandidates(season, keys[i], episode);
+      if (!urls.length) continue;
+      var list = await probeEmbeds(urls, tag, deadline);
+      if (list && list.length) return list;
+    }
+    return [];
   }
 
+  function isSupportedEmbed(url) {
+    var host = hostOf(url);
+    return /(?:^|\.)(?:ansembed|voembed)\./.test(host) || /(?:^|\.)uqload\./.test(host);
+  }
+
+  /* The season rows list ansembed/voembed and uqload first for the hosts this
+   * module can resolve; the remaining hosts only get a try when neither is
+   * listed. Every supported host is probed together so verified backups reach
+   * the Servers picker and the app's automatic server fallback. */
   async function probeEmbeds(urls, tag, deadline) {
-    var picks = (urls || []).slice(0, 3);
-    if (!picks.length) return null;
-
-    /* The first row is often uqload (domain-restricted) while the working
-     * ansembed/voembed row sits behind it, so the known-good hosts are ranked
-     * first and the three best rows are probed together. */
-    var pending = picks.map(async function (embedUrl) {
-      try {
-        var embed = await fetchText(embedUrl, HTML_HEADERS, left(deadline, 7000));
-        if (embed.status !== 200) return null;
-        var masterUrl = masterFromHtml(embed.text, embedUrl);
-        if (!masterUrl) return null;
-        var playlist = await fetchText(masterUrl, STREAM_HEADERS, left(deadline, 8000));
-        var text = String(playlist.text == null ? '' : playlist.text).replace(/^\uFEFF/, '').replace(/^\s+/, '');
-        if (playlist.status !== 200 || text.indexOf('#EXTM3U') !== 0) return null;
-        return packLane(tag, masterUrl, text);
-      } catch (_) {
-        return null;
-      }
+    var known = [], other = [], i;
+    for (i = 0; i < (urls || []).length; i++) {
+      var u = urls[i];
+      if (!u) continue;
+      if (isSupportedEmbed(u)) known.push(u);
+      else other.push(u);
+    }
+    var picks = (known.length ? known : other).slice(0, known.length ? 3 : 2);
+    if (!picks.length) return [];
+    var pending = picks.map(function (embedUrl) {
+      return resolveProvider(embedUrl, tag, deadline).catch(function () { return null; });
     });
-    return firstOk(pending);
+    return collectProviders(pending, 1500);
   }
 
   function streamFail(message, tag) {
@@ -1382,22 +1568,20 @@
     /* Serve the language that was asked for; never silently substitute the
      * other audio track (a VF request must not come back as VOSTFR). */
     var keys = languageKeys(season, tag);
-    var primary = keys.length ? await firstOk(keys.map(function (k) {
-      return resolveLane(season, k, tag, episode, deadline).catch(function () { return null; });
-    })) : null;
+    var providers = keys.length ? await laneProviders(season, keys, tag, episode, deadline) : [];
 
     /* Airing seasons carry no lang rows in the flight payload; their released
      * episodes come from the public episodes-script feed instead. */
     var feedRows = [];
-    if (!primary) {
+    if (!providers.length) {
       var lecture = anime.options.EPISODES_OPTIONS ? anime.options.EPISODES_OPTIONS.lecture : '';
       feedRows = lecture
         ? await seasonScriptRows(lecture, String(seasonId), tag === 'dub' ? 'vf' : 'vostfr', deadline).catch(function () { return []; })
         : [];
-      primary = await probeEmbeds(embedAt(feedRows, episode), tag, deadline);
+      providers = await probeEmbeds(embedAt(feedRows, episode), tag, deadline);
     }
 
-    if (!primary) {
+    if (!providers.length) {
       /* A dubbed simulcast lags the subtitled one, so an episode listed for the
        * season may not exist in the requested language yet. */
       if (feedRows.length && !embedAt(feedRows, episode).length) {
@@ -1408,19 +1592,7 @@
     }
 
     var markers = await markerTask;
-    var result = {
-      url: primary.url,
-      headers: STREAM_HEADERS,
-      streamType: 'hls',
-      quality: primary.quality,
-      defaultQuality: primary.defaultQuality,
-      streams: primary.streams,
-      qualities: primary.qualities,
-      servers: [primary.server],
-      subtitles: [],
-      lang: primary.lang,
-      provider: 'Mugiwara'
-    };
+    var result = composeStream(tag, providers);
     if (markers && markers.intro) result.intro = markers.intro;
     if (markers && markers.outro) result.outro = markers.outro;
     return result;
