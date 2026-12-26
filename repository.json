@@ -3,13 +3,13 @@
   "repositoryId": "ney-source",
   "name": "Ney Source",
   "enabled": true,
-  "publishedAtMs": 1798288604784,
+  "publishedAtMs": 1798288740252,
   "bundle": {
-    "version": 56,
+    "version": 57,
     "minAppVersion": "8.0.0",
-    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-56.zip",
-    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-56.zip",
-    "sha256": "25bc354648fff4aabf50585bd28278e433d31867c2ccdf009272e315ad468227",
+    "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-57.zip",
+    "packagePath": "/Raph-73/Source-FR/main/bundles/Ney-Source-Bundle-57.zip",
+    "sha256": "51199227f7e6462693734e8aa9b37d07bf3f074a5160212ea68d89e79227c39b",
     "signature": ""
   },
   "modules": [
@@ -44,69 +44,6 @@
           "dub"
         ],
         "iconUrl": "https://franime.fr/logos/android-chrome-512x512.png"
-      },
-      "signature": ""
-    },
-    {
-      "moduleId": "nova-streaming",
-      "moduleFamilyId": "nova_streaming_v1",
-      "moduleIdentity": "SP-VID-9002-NOVA-STREAM",
-      "moduleIdentityNumber": 9002,
-      "contentType": "video",
-      "version": "1.0.0-beta.5",
-      "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.5.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/NOVA/dist/NovaStream-1.0.0-beta.5.zip",
-      "sha256": "d344a1a6197085b9e188232acdb1cbfaea7f732bb5bb4a3865cbb7265d1b2880",
-      "publishedAtMs": 1793213890865,
-      "changelog": [
-        "1.0.0-beta.5: Signed HLS masters carried by the catalogue are played directly, quality labels are normalised to standard tiers (1076p becomes 1080p) and deduplicated, and a title whose upload only offers 360p now lists every available quality with an explicit notice instead of silently capping playback. The maximum quality still depends on the uploaded file.",
-        "1.0.0-beta.4: Quality picker now lists every HLS rendition exposed by the uqload source, highest first, plus an adaptive Auto option; numeric title suffixes no longer trigger a false source-mismatch block. The maximum quality still depends on the uploaded file.",
-        "1.0.0-beta.3: Private repository identity SP-VID-9002-NOVA-STREAM allocated. No playback code change; the package was rebuilt so the repository index has unique module identities.",
-        "1.0.0-beta.2: Previous NOVA package (public catalogue with films, series, search, details, episodes and VF playback through public uqload embeds)."
-      ],
-      "presentation": {
-        "category": "Films & Series",
-        "purpose": "Catalogue francophone",
-        "recommended": false,
-        "language": "Francais",
-        "languages": [
-          "dub"
-        ],
-        "iconUrl": "https://watchnova.win/icon-192.png"
-      },
-      "signature": ""
-    },
-    {
-      "moduleId": "cineregal-v1",
-      "moduleFamilyId": "cineregal_v1",
-      "moduleIdentity": "SP-VID-9003-CINEREGAL",
-      "moduleIdentityNumber": 9003,
-      "contentType": "video",
-      "version": "1.0.0-beta.6",
-      "minAppVersion": "8.0.0",
-      "packageUrl": "https://raw.githubusercontent.com/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.6.zip",
-      "packagePath": "/Raph-73/Source-FR/main/Synthetiq-Module-Making-Kit/Cineregal/dist/CineRegal-1.0.0-beta.6.zip",
-      "sha256": "3dd75938c5426275ad8349b80a971967bc1f7c2cae37bf7af0fa5a4ecdc54149",
-      "publishedAtMs": 1794399603626,
-      "changelog": [
-        "1.0.0-beta.6: Highest checked quality is now the default. Vidzy's own files cap at 480p (its master carries a single 864x488 rendition), while the moviez source of the same catalogue exposes 1080p and 720p for many titles, so the picker was opening the 480p file while taller renditions sat unused. Every checked rendition from every reader is now listed highest first and the tallest one opens: L'Odyssee, Masterplan and Fall 2 start at Moviez 1080p, Vidzy 480p and Moviez 720p remain selectable, and a title where only Vidzy exists (Outer Banks S01E01/E02) still plays. Each entry keeps its player name and quality. The Vidzy Firefox-UA fix from beta.5 is unchanged.",
-        "1.0.0-beta.5: Outer Banks S01E01/E02 and every title that only exposes Vidzy now start. The Vidzy CDN answers a 176-byte self-looping decoy to Chrome/Edge fingerprints whose Accept-Encoding lacks br+zstd, which is what most player stacks send, and hard-blocks ExoPlayer/VLC/ffmpeg user agents, so the old headers left those episodes spinning on \"starting the video player\" forever while titles with an HD/Moviez fallback recovered. Vidzy requests now use a Firefox user agent with identity encoding: the CDN returns the real 488-byte master and its 330-segment media playlist whatever the player sends. The ladder is verified before returning; HD and Moviez fallbacks are unchanged.",
-        "1.0.0-beta.4: Vidzy is now the default player and always appears first. Its CDN filters non-browser clients, so the module no longer discards it when its own probe receives the 177-byte decoy: the signed HLS master is handed to the app's player, which uses the device network stack, and is parsed into a real ladder when the probe does return it. Every picker entry now carries its player name (Vidzy, HD, Moviez) because the app relabels height-bearing entries, and HD/Moviez stay as labelled fallbacks where they offer a taller rendition.",
-        "1.0.0-beta.3: Player and quality in one picker. Vidzy (the site's first player) is now the default reader: its page, embed, HLS key and playlist are resolved first, and it is only offered when its media playlist and first segment answer as real media. The HD reader and the moviez source are resolved in parallel and their renditions appear in the same Quality list (for example \"Moviez VOSTFR · 1080p\"), so the viewer switches player and quality from one menu.",
-        "1.0.0-beta.2: Playback now starts on the titles the HD reader does not index. The resolver reads the reader session id from its own script, tries every announced source in availability order (including the one it first flags unverified), waits out the warming answer instead of mistaking it for a failure, follows the HLS proxy player used by recent releases, and stops rejecting playable playlists because of a host-name check. When the HD reader has no usable lane, the moviez source of the same catalogue takes over in VF (VOSTFR when VF is missing). Popular titles that used to end on \"le lecteur HD n a pas fourni de flux lisible\" now play.",
-        "1.0.0-beta.1: New CineRegal module (cineregal.onl): French TMDB catalogue with multi search, details, seasons/episodes and discovery (trending, popular, top rated). Playback goes through the site's public HD reader (fluxora.sbs): the signed HLS gateway is resolved from the embed page, validated, and every available rendition is exposed highest first. Titles without an available source fail with an explicit message."
-      ],
-      "presentation": {
-        "category": "Films & Series",
-        "purpose": "Catalogue francophone (VF)",
-        "recommended": false,
-        "language": "Francais (VF)",
-        "languages": [
-          "dub",
-          "sub"
-        ],
-        "iconUrl": "https://cineregal.onl/images/cineregal_logo.png"
       },
       "signature": ""
     },
