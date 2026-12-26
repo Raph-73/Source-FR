@@ -68,10 +68,16 @@
     'User-Agent': UA,
     'Accept': '*/*', 'Accept-Encoding': 'identity'
   };
-  /* /api/v/ playlists are answered to a plain fingerprint; the CDN behind them
-   * returns 403 when a foreign Referer is attached. */
+  /* The HLS segment CDN (free.finepulfe.xyz) answers 403 to every non-Apple
+   * client (Chrome, VLC, Safari) and to any Referer or Origin, and 200 only to
+   * an AppleCoreMedia user agent without a Referer. The site's /api/v/
+   * playlists answer to that same fingerprint, so the HLS reader and the
+   * headers given to the player use AppleCoreMedia with no Referer. This is
+   * what lets HLS titles start in the Apple player, on Apple TV and over
+   * AirPlay; the Chrome fingerprint caused an endless loading screen. */
+  var APPLE_UA = 'AppleCoreMedia/1.0.0.21J62 (Apple TV; U; CPU OS 17_4 like Mac OS X; fr_fr)';
   var HLS_HEADERS = {
-    'User-Agent': UA, 'Accept': '*/*', 'Accept-Encoding': 'identity'
+    'User-Agent': APPLE_UA, 'Accept': '*/*'
   };
   var MOVIEZ_PAGE_HEADERS = {
     'User-Agent': UA,
@@ -84,6 +90,9 @@
   function hostOf(url) {
     var m = String(url == null ? '' : url).match(/^https?:\/\/([^\/?#:]+)/i);
     return m ? m[1].toLowerCase() : '';
+  }
+  function isMediaUrl(url) {
+    return /\.(?:mp4|m3u8)(?:$|[?#])/i.test(String(url == null ? '' : url));
   }
   /* A hop on the site's own host gets the site Referer; a foreign CDN host
    * (pro1.goliath.website) refuses it with 403. */
@@ -740,7 +749,26 @@
       var headers = (res && res.headers) || {};
       var loc = headers.location || headers.Location || '';
       if (status >= 300 && status < 400 && loc) {
-        cur = resolveUrl(cur, String(loc));
+        var next = resolveUrl(cur, String(loc));
+        /* The site's proxy hop (falzey.lol/api/video_proxy.php) returns the
+         * signed MP4 only when the request carries the site Referer; without
+         * it, it bounces to a Telegram page. A redirect to a non-media page
+         * gets one retry with the site Referer, and the retry target is used
+         * when it is a media file again. */
+        if (!isMediaUrl(next) && !mp4Headers.Referer) {
+          var retryHeaders = merge(MP4_HEADERS, { 'Referer': site + '/' });
+          var again = await probeHop(cur, retryHeaders);
+          if (again && !again.__err) {
+            var aStatus = num(again && (again.status || again.statusCode));
+            var aHeaders = (again && again.headers) || {};
+            var aLoc = aHeaders.location || aHeaders.Location || '';
+            if (aStatus >= 300 && aStatus < 400 && aLoc) {
+              var alt = resolveUrl(cur, String(aLoc));
+              if (isMediaUrl(alt)) { cur = alt; continue; }
+            }
+          }
+        }
+        cur = next;
         continue;
       }
       if (status !== 200 && status !== 206) return null;
