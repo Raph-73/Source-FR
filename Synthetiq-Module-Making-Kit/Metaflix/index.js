@@ -26,6 +26,12 @@
  *   - moviez (site label "Lecteur partenaire · VF et VO"): an embed resolved
  *     through the partner's own API, only tried when nothing else answered.
  *
+ * Home: five sections built from /api/catalog pages only (the 62 KB /api/home
+ * array is too large for the Apple TV build): a six-card hero row, whose cards
+ * carry the title's French genres (tags and genres) and synopsis (description)
+ * read from /api/title, then Tendances, Nouveautes, Films populaires and
+ * Series populaires as poster rows.
+ *
  * Default selection: the site keeps the MP4 first and switches to the HLS
  * when the title is flagged heavy, mixed-audio or low quality for that
  * season; the module applies the same rule. The MP4 is a progressive file
@@ -1112,25 +1118,68 @@
    * TV app build caps responses below the /api/home size and ignores the
    * maxBytesHint option, so /api/home fails there while search and playback
    * work. The home is built only from /api/catalog pages (3.8 KB each, JSON
-   * object) as four poster rows: ten cards for Tendances and Nouveautes, eight
-   * for Films populaires and Series populaires, about 10 KB in all. */
+   * object): a six-card hero row (the app paints it in the home header, with
+   * the title's genres and synopsis from /api/title) plus four poster rows:
+   * ten cards for Tendances and Nouveautes, eight for Films populaires and
+   * Series populaires, about 14 KB in all. */
+  var HERO_SIZE = 6;
+  var HERO_DESC_MAX = 280;
+  var TRENDING_FEED = { kinds: ['tv', 'movie'], sort: 'trending' };
   var HOME_SPECS = [
-    { id: 'trending', title: 'Tendances', kinds: ['tv', 'movie'], sort: 'trending', limit: 10 },
     { id: 'recent', title: 'Nouveautes', kinds: ['tv', 'movie'], sort: 'recent', limit: 10 },
     { id: 'popular-movies', title: 'Films populaires', kinds: ['movie'], sort: 'popular', limit: 8 },
     { id: 'popular-tv', title: 'Series populaires', kinds: ['tv'], sort: 'popular', limit: 8 }
   ];
 
-  function homeSectionOf(spec, pages) {
+  /* Alternates the pages (tv then movie) so a mixed row shows both kinds. */
+  function mergePages(pages, limit) {
     var merged = [], cursor = 0, p;
-    while (merged.length < spec.limit) {
+    while (merged.length < limit) {
       var added = false;
-      for (p = 0; p < pages.length && merged.length < spec.limit; p++) {
+      for (p = 0; p < pages.length && merged.length < limit; p++) {
         if (cursor < pages[p].items.length) { merged.push(pages[p].items[cursor]); added = true; }
       }
       if (!added) break;
       cursor++;
     }
+    return merged;
+  }
+
+  function catalogRef(item) {
+    var id = String((item && item.id) || '');
+    if (!id) return null;
+    return { type: item.type === 'tv' ? 'tv' : 'movie', id: id };
+  }
+
+  /* The app paints the home header (the hero section, six cards) with the
+   * card description and tags. Catalogue items carry neither, so the hero
+   * cards read /api/title/<type>/<id> (cached, two at a time) and expose the
+   * French genres as tags and genres, plus the synopsis as description. A
+   * missing detail only leaves the card without metadata. */
+  async function heroCardsFrom(site, picks, deadline) {
+    var cards = await mapLimit(picks, 2, async function (item) {
+      var card = cardOf(item, 'w780');
+      if (!card) return null;
+      var ref = catalogRef(item);
+      try {
+        if (ref && now() < deadline - 700) {
+          var t = await titleOf(ref, deadline, site);
+          if (t) {
+            var desc = clean(t.overview || '');
+            if (desc.length > HERO_DESC_MAX) desc = desc.slice(0, HERO_DESC_MAX - 3).replace(/\s+\S*$/, '') + '...';
+            if (desc) card.description = desc;
+            var genres = genresOf(t);
+            if (genres.length) { card.tags = genres; card.genres = genres.slice(); }
+          }
+        }
+      } catch (_) { /* keep the hero card without metadata */ }
+      return card;
+    });
+    return cards.filter(function (card) { return !!card; });
+  }
+
+  function homeSectionOf(spec, pages) {
+    var merged = mergePages(pages, spec.limit);
     var items = cardsFrom(merged, spec.limit, 'w500');
     if (!items.length) return null;
     return {
@@ -1143,6 +1192,36 @@
   }
 
   async function catalogFallback(deadline, site) {
+    /* The first six unique trending titles open the home as a hero row, and
+     * the Tendances row holds the next ten so the app's href dedupe keeps it
+     * full. */
+    var trendingPages = await Promise.all(TRENDING_FEED.kinds.map(function (kind) {
+      return catalogPage(site, kind, TRENDING_FEED, 1, left(deadline, 3000)).catch(function () {
+        return { items: [], totalPages: 0 };
+      });
+    }));
+    var merged = mergePages(trendingPages, 40);
+    var picks = [], rest = [], seen = {}, i;
+    for (i = 0; i < merged.length; i++) {
+      var ref = catalogRef(merged[i]);
+      if (!ref) continue;
+      var key = hrefOf(ref);
+      if (seen[key]) continue;
+      seen[key] = true;
+      if (picks.length < HERO_SIZE) picks.push(merged[i]);
+      else if (rest.length < 10) rest.push(merged[i]);
+      if (picks.length >= HERO_SIZE && rest.length >= 10) break;
+    }
+    var sections = [];
+    var hero = await heroCardsFrom(site, picks, deadline);
+    if (hero.length) sections.push({ id: 'hero', title: 'A la une', style: 'hero', items: hero });
+    var trendingCards = cardsFrom(rest, 10, 'w500');
+    if (trendingCards.length) {
+      sections.push({
+        id: 'trending', title: 'Tendances', style: 'poster',
+        items: trendingCards, viewAll: { mode: 'feed', feedId: 'trending' }
+      });
+    }
     /* Two rows are built at a time so the catalogue route never sees a burst. */
     var out = await mapLimit(HOME_SPECS, 2, async function (spec) {
       var pages = await Promise.all(spec.kinds.map(function (kind) {
@@ -1152,7 +1231,8 @@
       }));
       return homeSectionOf(spec, pages);
     });
-    return out.filter(function (section) { return !!section; });
+    for (i = 0; i < out.length; i++) if (out[i]) sections.push(out[i]);
+    return sections;
   }
 
   /* The app allows discoveryHome 8 s, and a TV build can cut it shorter. The
