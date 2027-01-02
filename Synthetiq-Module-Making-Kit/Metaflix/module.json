@@ -3,8 +3,8 @@
   "name": "MetaFlix",
   "contentType": "video",
   "contractVersion": 4,
-  "moduleVersion": "1.0.0-beta.13",
-  "version": "1.0.0-beta.13",
+  "moduleVersion": "1.0.0-beta.14",
+  "version": "1.0.0-beta.14",
   "moduleFamilyId": "metaflix_v1",
   "moduleIdentity": "SP-VID-9007-METAFLIX",
   "moduleIdentityNumber": 9007,
@@ -14,7 +14,7 @@
   "presentation": {
     "category": "Films & Series",
     "purpose": "Catalogue francophone (VF)",
-    "recommended": false,
+    "recommended": true,
     "language": "Francais (VF)",
     "languages": [
       "dub"
@@ -30,7 +30,7 @@
     "presentation": {
       "category": "Films & Series",
       "purpose": "Catalogue francophone (VF)",
-      "recommended": false,
+      "recommended": true,
       "language": "Francais (VF)",
       "iconUrl": "https://metaflix.app/apple-touch-icon.png"
     },

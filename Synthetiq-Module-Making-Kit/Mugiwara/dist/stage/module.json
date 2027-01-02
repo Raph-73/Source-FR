@@ -3,8 +3,8 @@
   "name": "Mugiwara",
   "contentType": "video",
   "contractVersion": 4,
-  "moduleVersion": "1.0.0-beta.14",
-  "version": "1.0.0-beta.14",
+  "moduleVersion": "1.0.0-beta.15",
+  "version": "1.0.0-beta.15",
   "moduleFamilyId": "mugiwara_v1",
   "moduleIdentity": "SP-VID-9005-MUGIWARA",
   "moduleIdentityNumber": 9005,
@@ -14,7 +14,7 @@
   "presentation": {
     "category": "Anime",
     "purpose": "French anime catalogue (VOSTFR / VF)",
-    "recommended": false,
+    "recommended": true,
     "language": "French (VOSTFR / VF)",
     "languages": [
       "sub",
@@ -31,7 +31,7 @@
     "presentation": {
       "category": "Anime",
       "purpose": "French anime catalogue (VOSTFR / VF)",
-      "recommended": false,
+      "recommended": true,
       "language": "French (VOSTFR / VF)",
       "languages": [
         "sub",
